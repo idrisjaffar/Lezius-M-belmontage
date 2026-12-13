@@ -1,0 +1,15 @@
+{
+  "name": "Raphis Möbelmontage",
+  "short_name": "Raphis",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8F6F1",
+  "theme_color": "#C2410C",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
