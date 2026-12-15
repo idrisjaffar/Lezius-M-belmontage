@@ -1,0 +1,310 @@
+/* ============================================================
+   05 · LEGAL SUBPAGES (Impressum, Datenschutz, AGB, Widerruf)
+   Depends on: css/01-tokens.css, css/02-base.css
+   ============================================================ */
+
+/* 05.01 · Page Shell */
+.legal-main {
+  padding-top: calc(var(--nav-h) + clamp(32px, 5vw, 56px));
+  padding-bottom: clamp(56px, 7vw, 96px);
+}
+
+.legal-shell {
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+/* 05.02 · Top Breadcrumb & 4-Page Switcher */
+.legal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 18px;
+  transition: color .2s var(--ease-out);
+}
+.legal-back:hover { color: var(--accent); }
+.legal-back .ico { transition: transform .22s var(--ease-out); }
+.legal-back:hover .ico { transform: translateX(-3px); }
+
+.legal-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 26px;
+}
+.legal-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: .54em 1.05em;
+  border-radius: var(--pill);
+  border: 1px solid var(--line-2);
+  background: var(--card);
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  transition: all .22s var(--ease-out);
+}
+.legal-tab:hover {
+  border-color: var(--ink-3);
+  color: var(--ink);
+}
+.legal-tab[aria-current="page"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--btn-ink);
+  box-shadow: var(--shadow-xs);
+}
+.legal-tab small {
+  font-family: var(--font-mono);
+  font-size: .62rem;
+  opacity: .7;
+}
+
+/* 05.03 · Document Card Header */
+.legal-head {
+  margin-bottom: 26px;
+  padding-bottom: 22px;
+  border-bottom: 1px dashed var(--line-2);
+}
+.legal-head h1 {
+  font-size: clamp(1.9rem, 4.2vw, 2.9rem);
+  margin-bottom: 10px;
+}
+.legal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+.legal-print-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--pill);
+  border: 1px solid var(--line-2);
+  background: var(--card);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: .66rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all .2s var(--ease-out);
+}
+.legal-print-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* 05.04 · Article Card & Typography */
+.legal-card {
+  background: var(--card);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-lg);
+  padding: clamp(22px, 4vw, 44px);
+  box-shadow: var(--shadow-sm);
+}
+
+.legal-section {
+  padding-block: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.legal-section:first-child { padding-top: 0; }
+.legal-section:last-child  { padding-bottom: 0; border-bottom: none; }
+
+.legal-section h2 {
+  font-size: clamp(1.12rem, 2vw, 1.38rem);
+  letter-spacing: -.02em;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+.legal-section h3 {
+  font-size: .96rem;
+  color: var(--ink);
+  margin-top: 16px;
+  margin-bottom: 6px;
+}
+.legal-section p {
+  font-size: .94rem;
+  color: var(--ink-2);
+  line-height: 1.72;
+  margin-bottom: 11px;
+}
+.legal-section p:last-child { margin-bottom: 0; }
+.legal-section strong { color: var(--ink); font-weight: 600; }
+.legal-section a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.legal-section a:hover { color: var(--accent-2); }
+
+.legal-list {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 12px;
+  padding-left: 18px;
+  list-style: disc;
+  font-size: .92rem;
+  color: var(--ink-2);
+  line-height: 1.65;
+}
+.legal-list--num { list-style: decimal; }
+
+/* 05.05 · Info / Callout / Warning Boxes */
+.legal-box {
+  padding: 15px 18px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  margin: 14px 0;
+  font-size: .9rem;
+  color: var(--ink-2);
+  line-height: 1.65;
+}
+.legal-box--trust {
+  border-color: var(--trust-a35);
+  background: color-mix(in srgb, var(--trust) 6%, var(--surface));
+  border-left: 3px solid var(--trust);
+}
+.legal-box--warn {
+  border-color: var(--accent-a40);
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+}
+.legal-box strong { color: var(--ink); }
+
+/* 05.06 · Structured Key-Value & Data Tables */
+.legal-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: .88rem;
+}
+.legal-table th,
+.legal-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.legal-table th {
+  width: 34%;
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.legal-table td { color: var(--ink-2); line-height: 1.55; }
+@media (max-width: 580px) {
+  .legal-table,
+  .legal-table tbody,
+  .legal-table tr,
+  .legal-table th,
+  .legal-table td { display: block; width: 100%; }
+  .legal-table th { padding-bottom: 2px; border-bottom: none; }
+  .legal-table td { padding-top: 0; }
+}
+
+/* 05.07 · Placeholder Highlight (remove once filled in) */
+.legal-todo {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--warning-soft);
+  border: 1px dashed var(--warning);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: .84em;
+  font-weight: 600;
+}
+
+/* 05.08 · Withdrawal Sample Form Box */
+.legal-form-box {
+  padding: 20px 22px;
+  border-radius: var(--r);
+  border: 1.5px dashed var(--line-3);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: .82rem;
+  line-height: 1.75;
+  color: var(--ink-2);
+  margin-top: 12px;
+}
+.legal-form-box p {
+  font-size: .82rem;
+  font-family: var(--font-mono);
+  margin-bottom: 10px;
+}
+
+/* 05.09 · Compact Subpage Footer */
+.legal-footer {
+  border-top: 1px solid var(--line-2);
+  background: var(--paper-2);
+  padding-block: 26px;
+}
+[data-theme="dark"] .legal-footer { background: var(--surface); }
+
+.legal-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  font-size: .82rem;
+  color: var(--ink-2);
+}
+.legal-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.legal-footer-links a {
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-3);
+  text-underline-offset: 3px;
+}
+.legal-footer-links a:hover,
+.legal-footer-links a[aria-current="page"] {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+/* 05.10 · Print Stylesheet */
+@media print {
+  .nav,
+  .scroll-progress,
+  .legal-back,
+  .legal-tabs,
+  .legal-print-btn,
+  .legal-footer,
+  .to-top,
+  .toast,
+  .f-reset-local {
+    display: none !important;
+  }
+  body { background: #FFFFFF; color: #000000; font-size: 11pt; }
+  .legal-main { padding-top: 0; }
+  .legal-card { border: none; box-shadow: none; padding: 0; }
+  .legal-box { break-inside: avoid; }
+}

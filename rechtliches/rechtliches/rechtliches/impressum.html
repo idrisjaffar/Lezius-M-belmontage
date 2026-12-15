@@ -2,57 +2,228 @@
 <html lang="de" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Impressum — Raphis Möbelmontage</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Impressum — Raphis Möbelmontage Augsburg &amp; München</title>
+  <meta name="description" content="Impressum und Pflichtangaben gemäß § 5 DDG für Raphis Möbelmontage in Augsburg." />
   <meta name="robots" content="noindex, follow" />
-  <link rel="stylesheet" href="legal.css" />
-  <script>try{var t=localStorage.getItem('raphis-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+  <meta name="theme-color" content="#F8F6F1" id="themeColor" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('raphis-theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:..." rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/00-fonts.css" />
+  <link rel="stylesheet" href="css/01-tokens.css" />
+  <link rel="stylesheet" href="css/01-tokens.css" />
+  <link rel="stylesheet" href="css/02-base.css" />
+  <link rel="stylesheet" href="css/05-legal.css" />
+
+  <script src="js/01-config.js" defer></script>
+  <script src="js/02-utils.js" defer></script>
+  <script src="js/04-sections.js" defer></script>
 </head>
-<body>
-  <header class="legal-top">
-    <div class="legal-top-inner">
-      <a href="../index.html" class="back-link">← Zurück zur Startseite</a>
-      <span class="legal-badge">§ 5 DDG</span>
+
+<body data-page="legal">
+
+<!-- Minimal Icon Sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</svg>
+
+<a href="#main" class="skip-link">Zum Hauptinhalt springen</a>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand" aria-label="Zurück zu Raphis Möbelmontage">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="rmGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" style="stop-color: var(--accent)"/>
+            <stop offset=".52" style="stop-color: var(--accent-2)"/>
+            <stop offset="1" style="stop-color: var(--accent-3)"/>
+          </linearGradient>
+        </defs>
+        <rect width="48" height="48" rx="13" fill="url(#rmGrad)"/>
+        <g stroke="var(--accent-on)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="M11 12 V36"/>
+          <path d="M11 12 H17.5 Q21.5 12 21.5 17 Q21.5 21.5 17.5 21.5 H11"/>
+          <path d="M17.5 21.5 L21.5 36"/>
+          <path d="M26.5 36 V12 L32.5 25 L38.5 12 V36"/>
+        </g>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">Raphis</span>
+        <span class="brand-sub">Möbelmontage</span>
+      </span>
+    </a>
+
+    <div class="nav-actions">
+      <a href="index.html#konfigurator" class="btn btn-primary btn-sm">Zum Rechner</a>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Farbmodus wechseln">
+        <svg class="ico" id="themeIcon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
     </div>
-  </header>
-  <main class="legal-wrap">
-    <article class="legal-card">
-      <h1>Impressum</h1>
-      <p class="legal-meta">Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG) · Stand: 2026</p>
+  </div>
+</header>
 
-      <h2>Diensteanbieter</h2>
-      <p>
-        <strong>Raphis Möbelmontage</strong><br />
-        Inhaber: <span class="placeholder">[Vollständiger Vor- und Nachname]</span><br />
-        <span class="placeholder">[Straße und Hausnummer]</span><br />
-        <span class="placeholder">[PLZ]</span> Augsburg, Deutschland
-      </p>
+<main id="main" class="legal-main">
+  <div class="container">
+    <div class="legal-shell">
 
-      <h2>Kontakt</h2>
-      <p>
-        Telefon: <a href="tel:+491608194018">+49 160 8194018</a><br />
-        E-Mail: <a href="mailto:r.lezius@gmail.com">r.lezius@gmail.com</a>
-      </p>
+      <a href="index.html" class="legal-back">
+        <svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+        Zurück zur Startseite
+      </a>
 
-      <h2>Umsatzsteuer-Hinweis</h2>
-      <p>
-        <span class="placeholder">[Option A: Kleinunternehmer gemäß § 19 UStG — es wird keine Umsatzsteuer ausgewiesen.]</span><br />
-        <span class="placeholder">[Option B: Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: DE...]</span>
-      </p>
-
-      <h2>Verbraucherstreitbeilegung (§ 36 VSBG)</h2>
-      <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
-
-      <h2>Markenhinweis</h2>
-      <p>Raphis Möbelmontage ist ein herstellerunabhängiger Montageservice. Alle genannten Marken- und Herstellernamen (z. B. IKEA, OTTO, JYSK, Nobilia, Nolte) sind Eigentum der jeweiligen Rechteinhaber und dienen ausschließlich der Beschreibung unserer Leistungen.</p>
-
-      <nav class="legal-foot">
-        <a href="impressum.html">Impressum</a>
-        <a href="datenschutz.html">Datenschutz</a>
-        <a href="agb.html">AGB</a>
-        <a href="widerruf.html">Widerruf</a>
+      <nav class="legal-tabs" aria-label="Rechtliche Seiten">
+        <a href="impressum.html" class="legal-tab" aria-current="page">Impressum <small>§ 5 DDG</small></a>
+        <a href="datenschutz.html" class="legal-tab">Datenschutz <small>DSGVO</small></a>
+        <a href="agb.html" class="legal-tab">AGB <small>Montage</small></a>
+        <a href="widerruf.html" class="legal-tab">Widerruf <small>§ 312d BGB</small></a>
       </nav>
-    </article>
-  </main>
+
+      <header class="legal-head">
+        <span class="eyebrow">Rechtliche Pflichtangaben</span>
+        <h1>Impressum</h1>
+        <p class="lead">Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG) und § 18 Abs. 2 Medienstaatsvertrag (MStV).</p>
+        <div class="legal-meta">
+          <span>Stand: Dezember 2026</span>
+          <button type="button" class="legal-print-btn" onclick="window.print()">Seite drucken</button>
+        </div>
+      </header>
+
+      <article class="legal-card">
+
+        <section class="legal-section">
+          <h2>1. Anbieter &amp; ladungsfähige Anschrift</h2>
+          <table class="legal-table">
+            <tbody>
+              <tr>
+                <th>Geschäftsbezeichnung</th>
+                <td><strong>Raphis Möbelmontage</strong></td>
+              </tr>
+              <tr>
+                <th>Inhaber</th>
+                <td><mark class="legal-todo">[Raphael Nachname — vollständiger bürgerlicher Name]</mark> (Einzelunternehmen)</td>
+              </tr>
+              <tr>
+                <th>Anschrift</th>
+                <td>
+                  <mark class="legal-todo">[Straße und Hausnummer]</mark><br />
+                  <mark class="legal-todo">[861XX]</mark> Augsburg<br />
+                  Deutschland
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="legal-section">
+          <h2>2. Kontakt</h2>
+          <table class="legal-table">
+            <tbody>
+              <tr>
+                <th>Telefon &amp; WhatsApp</th>
+                <td><a href="tel:+491608194018">+49 160 8194018</a></td>
+              </tr>
+              <tr>
+                <th>E-Mail</th>
+                <td><a href="mailto:r.lezius@gmail.com">r.lezius@gmail.com</a></td>
+              </tr>
+              <tr>
+                <th>Website</th>
+                <td><a href="https://raphis-moebelmontage.de">https://raphis-moebelmontage.de</a></td>
+              </tr>
+              <tr>
+                <th>Erreichbarkeit</th>
+                <td>Montag bis Freitag, 08:00 – 20:00 Uhr (Samstagstermine nach Vereinbarung)</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="legal-section">
+          <h2>3. Umsatzsteuer &amp; Gewerbeangaben</h2>
+          <p>
+            <mark class="legal-todo">[Option A: Gemäß § 19 UStG wird keine Umsatzsteuer berechnet und ausgewiesen (Kleinunternehmerregelung).]</mark><br />
+            <mark class="legal-todo">[Option B — falls vorhanden: Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: DE XXXXXXXXX]</mark>
+          </p>
+          <p>
+            <strong>Tätigkeitsbereich:</strong> Herstellungsunabhängige Möbel- und Küchenmontage (Einbau von genormten Baufertigteilen / Möbelmontageservice), zertifizierter Wasseranschluss an vorhandene Eckventile sowie steckerfertige 230V-Geräte. Keine zulassungspflichtigen Elektro-Starkstrom- (400V) oder Gasinstallationen.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>4. Betriebshaftpflichtversicherung</h2>
+          <p>
+            <strong>Versicherer:</strong> <mark class="legal-todo">[Name und Anschrift Ihrer Betriebshaftpflichtversicherung]</mark><br />
+            <strong>Räumlicher Geltungsbereich:</strong> Deutschland / EU
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>5. Redaktionell verantwortlich (§ 18 Abs. 2 MStV)</h2>
+          <p>
+            <mark class="legal-todo">[Raphael Nachname]</mark>, Anschrift wie unter Punkt 1 angegeben.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>6. Verbraucherstreitbeilegung (§ 36 VSBG)</h2>
+          <p>
+            Wir sind weder bereit noch verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen. Bei Fragen oder Beanstandungen zu einer Montage finden wir im direkten Gespräch schnell und unkompliziert eine Lösung.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>7. Marken- &amp; Urheberrechtshinweis</h2>
+          <div class="legal-box">
+            <strong>Herstellerunabhängiger Montageservice:</strong> Alle auf dieser Website genannten Marken-, Produkt- und Herstellernamen (z. B. IKEA, METOD, PAX, BESTÅ, Nobilia, Nolte, OTTO, JYSK, XXXLutz, Segmüller, Bora, Blanco, Weber u. a.) sind eingetragene Marken der jeweiligen Rechteinhaber. Ihre Nennung dient ausschließlich der Beschreibung unserer herstellerunabhängigen Montage- und Serviceleistungen. Es besteht keine vertragliche Partnerschaft mit den genannten Unternehmen.
+          </div>
+          <p>
+            Die durch den Seitenbetreiber erstellten Inhalte, Texte, Grafiken und Strukturen auf dieser Website unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung und Verbreitung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung.
+          </p>
+        </section>
+
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer class="legal-footer">
+  <div class="container legal-footer-inner">
+    <span>© <span id="year">2026</span> Raphis Möbelmontage · Augsburg</span>
+    <nav class="legal-footer-links" aria-label="Rechtliches">
+      <a href="index.html">Startseite</a>
+      <a href="impressum.html" aria-current="page">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+      <a href="agb.html">AGB</a>
+      <a href="widerruf.html">Widerruf</a>
+    </nav>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Nach oben">
+  <svg class="ico" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 </body>
 </html>

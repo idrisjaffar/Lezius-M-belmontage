@@ -2,52 +2,229 @@
 <html lang="de" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Datenschutzerklärung — Raphis Möbelmontage</title>
+  <meta name="description" content="Datenschutzerklärung gemäß DSGVO für Raphis Möbelmontage — ohne Werbe-Cookies, lokale Speicherung im Browser." />
   <meta name="robots" content="noindex, follow" />
-  <link rel="stylesheet" href="legal.css" />
-  <script>try{var t=localStorage.getItem('raphis-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+  <meta name="theme-color" content="#F8F6F1" id="themeColor" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('raphis-theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/01-tokens.css" />
+  <link rel="stylesheet" href="css/02-base.css" />
+  <link rel="stylesheet" href="css/05-legal.css" />
+
+  <script src="js/01-config.js" defer></script>
+  <script src="js/02-utils.js" defer></script>
+  <script src="js/04-sections.js" defer></script>
 </head>
-<body>
-  <header class="legal-top">
-    <div class="legal-top-inner">
-      <a href="../index.html" class="back-link">← Zurück zur Startseite</a>
-      <span class="legal-badge">DSGVO</span>
+
+<body data-page="legal">
+
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</svg>
+
+<a href="#main" class="skip-link">Zum Hauptinhalt springen</a>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand" aria-label="Zurück zu Raphis Möbelmontage">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="rmGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" style="stop-color: var(--accent)"/>
+            <stop offset=".52" style="stop-color: var(--accent-2)"/>
+            <stop offset="1" style="stop-color: var(--accent-3)"/>
+          </linearGradient>
+        </defs>
+        <rect width="48" height="48" rx="13" fill="url(#rmGrad)"/>
+        <g stroke="var(--accent-on)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="M11 12 V36"/>
+          <path d="M11 12 H17.5 Q21.5 12 21.5 17 Q21.5 21.5 17.5 21.5 H11"/>
+          <path d="M17.5 21.5 L21.5 36"/>
+          <path d="M26.5 36 V12 L32.5 25 L38.5 12 V36"/>
+        </g>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">Raphis</span>
+        <span class="brand-sub">Möbelmontage</span>
+      </span>
+    </a>
+
+    <div class="nav-actions">
+      <a href="index.html#konfigurator" class="btn btn-primary btn-sm">Zum Rechner</a>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Farbmodus wechseln">
+        <svg class="ico" id="themeIcon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
     </div>
-  </header>
-  <main class="legal-wrap">
-    <article class="legal-card">
-      <h1>Datenschutzerklärung</h1>
-      <p class="legal-meta">Informationen gemäß Art. 13 DSGVO · Stand: 2026</p>
+  </div>
+</header>
 
-      <h2>1. Verantwortlicher</h2>
-      <p>
-        Raphis Möbelmontage · <span class="placeholder">[Vor- und Nachname]</span><br />
-        <span class="placeholder">[Straße, Hausnummer, PLZ Augsburg]</span><br />
-        E-Mail: <a href="mailto:r.lezius@gmail.com">r.lezius@gmail.com</a> · Tel.: +49 160 8194018
-      </p>
+<main id="main" class="legal-main">
+  <div class="container">
+    <div class="legal-shell">
 
-      <h2>2. Hosting & Server-Logfiles</h2>
-      <p>Diese Website wird über <span class="placeholder">[z. B. Cloudflare Pages / GitHub Pages]</span> bereitgestellt. Beim Aufruf werden technisch notwendige Verbindungsdaten (IP-Adresse, Zeitpunkt, Browsertyp) kurzzeitig verarbeitet, um die sichere Auslieferung zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO).</p>
+      <a href="index.html" class="legal-back">
+        <svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+        Zurück zur Startseite
+      </a>
 
-      <h2>3. Keine Werbe-Cookies · Lokale Speicherung (localStorage)</h2>
-      <div class="legal-box">
-        Diese Website setzt <strong>keine Tracking- oder Werbe-Cookies</strong> ein. Ihre Auswahl im Auftragsrechner, Sprache und Hell/Dunkel-Modus werden ausschließlich lokal in Ihrem Browser (<code>localStorage</code>) gespeichert und können jederzeit über den Button im Footer gelöscht werden.
-      </div>
-
-      <h2>4. Kontaktaufnahme per WhatsApp, E-Mail & Telefon</h2>
-      <p>Wenn Sie uns per WhatsApp, E-Mail oder Telefon kontaktieren, verarbeiten wir Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage und Angebotserstellung (Art. 6 Abs. 1 lit. b DSGVO). Bei Nutzung von WhatsApp gelten zusätzlich die Datenschutzbestimmungen der WhatsApp Ireland Limited.</p>
-
-      <h2>5. Ihre Rechte</h2>
-      <p>Sie haben jederzeit das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung (Art. 18) sowie Beschwerde bei der zuständigen Aufsichtsbehörde (Bayerisches Landesamt für Datenschutzaufsicht, BayLDA, Ansbach).</p>
-
-      <nav class="legal-foot">
-        <a href="impressum.html">Impressum</a>
-        <a href="datenschutz.html">Datenschutz</a>
-        <a href="agb.html">AGB</a>
-        <a href="widerruf.html">Widerruf</a>
+      <nav class="legal-tabs" aria-label="Rechtliche Seiten">
+        <a href="impressum.html" class="legal-tab">Impressum <small>§ 5 DDG</small></a>
+        <a href="datenschutz.html" class="legal-tab" aria-current="page">Datenschutz <small>DSGVO</small></a>
+        <a href="agb.html" class="legal-tab">AGB <small>Montage</small></a>
+        <a href="widerruf.html" class="legal-tab">Widerruf <small>§ 312d BGB</small></a>
       </nav>
-    </article>
-  </main>
+
+      <header class="legal-head">
+        <span class="eyebrow">Datenschutz · DSGVO</span>
+        <h1>Datenschutzerklärung</h1>
+        <p class="lead">Transparent, sparsam und ohne Werbe-Tracking: Hier erfahren Sie genau, welche Daten beim Besuch dieser Website und bei einer Anfrage verarbeitet werden.</p>
+        <div class="legal-meta">
+          <span>Stand: Dezember 2026</span>
+          <button type="button" class="legal-print-btn" onclick="window.print()">Seite drucken</button>
+        </div>
+      </header>
+
+      <article class="legal-card">
+
+        <section class="legal-section">
+          <h2>1. Verantwortliche Stelle</h2>
+          <p>
+            Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:<br />
+            <strong>Raphis Möbelmontage</strong> — <mark class="legal-todo">[Raphael Nachname]</mark><br />
+            <mark class="legal-todo">[Straße Hausnummer, 861XX Augsburg]</mark><br />
+            Telefon: <a href="tel:+491608194018">+49 160 8194018</a> · E-Mail: <a href="mailto:r.lezius@gmail.com">r.lezius@gmail.com</a>
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>2. Hosting &amp; Server-Logfiles</h2>
+          <p>
+            Diese Website wird extern gehostet bei: <mark class="legal-todo">[Name &amp; Anschrift Ihres Hosting-Anbieters, z. B. Cloudflare Inc. / IONOS SE / STRATO AG]</mark>.
+          </p>
+          <p>
+            Beim Aufruf der Website erfasst der Webserver automatisch technisch notwendige Zugriffsdaten (Server-Logfiles), wie IP-Adresse (gekürzt/anonymisiert), Datum und Uhrzeit des Abrufs, aufgerufene Datei, Browsertyp und Betriebssystem. Diese Daten dienen ausschließlich dem sicheren und stabilen Betrieb der Website (Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO) und werden nicht mit anderen Datenquellen zusammengeführt.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>3. Keine Werbe-Cookies &amp; lokale Browser-Speicherung</h2>
+          <div class="legal-box legal-box--trust">
+            <strong>100 % ohne Tracking:</strong> Diese Website verwendet keine Analyse-Tools (kein Google Analytics, kein Meta-Pixel) und setzt keine Werbe- oder Marketing-Cookies.
+          </div>
+          <p>
+            Für den Komfort im Auftragsrechner speichert Ihr Browser technisch erforderliche Einstellungen ausschließlich lokal auf Ihrem eigenen Endgerät (<code>localStorage</code> nach § 25 Abs. 2 Nr. 2 TDDDG). Es findet keine Übermittlung dieser Werte an unseren Server statt:
+          </p>
+          <table class="legal-table">
+            <tbody>
+              <tr>
+                <th><code>raphis-theme</code></th>
+                <td>Speichert Ihre gewählte Darstellung (Hell- oder Dunkelmodus).</td>
+              </tr>
+              <tr>
+                <th><code>raphis-lang</code></th>
+                <td>Speichert Ihre gewählte Sprache (DE / EN).</td>
+              </tr>
+              <tr>
+                <th><code>raphis-basket-v7</code></th>
+                <td>Speichert Ihre im Auftragsrechner ausgewählten Positionen, damit Ihr Entwurf beim Neuladen erhalten bleibt.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            Sie können alle lokal gespeicherten Einträge jederzeit mit einem Klick entfernen:
+          </p>
+          <button type="button" class="btn btn-ghost btn-sm" id="footerResetStorage">
+            🗑️ Lokale Browser-Daten jetzt löschen
+          </button>
+        </section>
+
+        <section class="legal-section">
+          <h2>4. Kontaktaufnahme per WhatsApp, E-Mail &amp; Telefon</h2>
+          <h3>E-Mail &amp; Telefon</h3>
+          <p>
+            Wenn Sie uns per E-Mail oder Telefon kontaktieren oder uns Pläne/Fotos zur Angebotserstellung senden, verarbeiten wir Ihre Angaben (Name, Kontaktdaten, Projektbeschreibung, Adresse) ausschließlich zur Bearbeitung Ihrer Anfrage sowie zur Durchführung eines ggf. anschließenden Montageauftrags (Art. 6 Abs. 1 lit. b DSGVO).
+          </p>
+          <h3>WhatsApp-Direktkontakt</h3>
+          <p>
+            Auf dieser Website sind Links zu WhatsApp (WhatsApp Ireland Limited, 4 Grand Canal Square, Grand Canal Harbour, Dublin 2, Irland) eingebunden. <strong>Erst wenn Sie aktiv auf einen WhatsApp-Button klicken</strong>, verlassen Sie unsere Website und öffnen WhatsApp. Dabei gelten zusätzlich die Datenschutzbestimmungen von WhatsApp. Eine Datenübermittlung in Drittländer (USA) auf Basis von Standardvertragsklauseln bzw. des EU-US Data Privacy Frameworks ist bei Nutzung von WhatsApp möglich. Wenn Sie dies nicht wünschen, nutzen Sie gerne E-Mail oder Telefon.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>5. Zahlungsabwicklung (Bargeldlos)</h2>
+          <p>
+            Unsere Abrechnung erfolgt ausschließlich bargeldlos nach Abnahme (Rechnung/Überweisung, Kreditkarte oder PayPal). Bei Zahlung über externe Zahlungsdienstleister (z. B. PayPal (Europe) S.à r.l. et Cie, S.C.A., Luxemburg, oder Ihren Karten-/Zahlungsanbieter) werden die zur Zahlungsabwicklung erforderlichen Daten an den jeweiligen Dienstleister auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO übermittelt. Rechnungsdaten bewahren wir gemäß gesetzlicher Aufbewahrungspflichten (HGB / AO) in der Regel 8 bzw. 10 Jahre auf.
+          </p>
+        </section>
+
+        <section class="legal-section">
+  <h2>6. Schriftarten (Lokale Webfonts)</h2>
+  <p>
+    Diese Website bindet Schriftarten (Space Grotesk, Plus Jakarta Sans, JetBrains Mono) ausschließlich <strong>lokal über unseren eigenen Webserver</strong> ein. Beim Laden der Schriftarten wird keine Verbindung zu Servern von Google oder anderen Drittanbietern hergestellt und keine IP-Adresse an Dritte übermittelt.
+  </p>
+</section>
+
+        <section class="legal-section">
+          <h2>7. Ihre Rechte &amp; Aufsichtsbehörde</h2>
+          <p>Sie haben jederzeit folgende Rechte hinsichtlich der Sie betreffenden personenbezogenen Daten:</p>
+          <ul class="legal-list">
+            <li><strong>Auskunft</strong> (Art. 15 DSGVO) über Ihre gespeicherten Daten</li>
+            <li><strong>Berichtigung</strong> (Art. 16 DSGVO) unrichtiger Daten</li>
+            <li><strong>Löschung</strong> (Art. 17 DSGVO) bzw. <strong>Einschränkung der Verarbeitung</strong> (Art. 18 DSGVO)</li>
+            <li><strong>Datenübertragbarkeit</strong> (Art. 20 DSGVO)</li>
+            <li><strong>Widerspruch</strong> (Art. 21 DSGVO) gegen Verarbeitungen aus berechtigtem Interesse</li>
+            <li><strong>Widerruf</strong> einer erteilten Einwilligung (Art. 7 Abs. 3 DSGVO) mit Wirkung für die Zukunft</li>
+          </ul>
+          <p>
+            Zudem haben Sie das Recht auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde. Für Bayern ist zuständig:<br />
+            <strong>Bayerisches Landesamt für Datenschutzaufsicht (BayLDA)</strong>, Promenade 18, 91522 Ansbach (<a href="https://www.lda.bayern.de" target="_blank" rel="noopener noreferrer">www.lda.bayern.de</a>).
+          </p>
+        </section>
+
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer class="legal-footer">
+  <div class="container legal-footer-inner">
+    <span>© <span id="year">2026</span> Raphis Möbelmontage · Augsburg</span>
+    <nav class="legal-footer-links" aria-label="Rechtliches">
+      <a href="index.html">Startseite</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html" aria-current="page">Datenschutz</a>
+      <a href="agb.html">AGB</a>
+      <a href="widerruf.html">Widerruf</a>
+    </nav>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Nach oben">
+  <svg class="ico" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 </body>
 </html>

@@ -2,49 +2,234 @@
 <html lang="de" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AGB & Montagebedingungen — Raphis Möbelmontage</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AGB &amp; Montagebedingungen — Raphis Möbelmontage</title>
+  <meta name="description" content="Allgemeine Geschäfts- und Montagebedingungen von Raphis Möbelmontage (Augsburg, Umland &amp; München)." />
   <meta name="robots" content="noindex, follow" />
-  <link rel="stylesheet" href="legal.css" />
-  <script>try{var t=localStorage.getItem('raphis-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+  <meta name="theme-color" content="#F8F6F1" id="themeColor" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('raphis-theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/01-tokens.css" />
+  <link rel="stylesheet" href="css/02-base.css" />
+  <link rel="stylesheet" href="css/05-legal.css" />
+
+  <script src="js/01-config.js" defer></script>
+  <script src="js/02-utils.js" defer></script>
+  <script src="js/04-sections.js" defer></script>
 </head>
-<body>
-  <header class="legal-top">
-    <div class="legal-top-inner">
-      <a href="../index.html" class="back-link">← Zurück zur Startseite</a>
-      <span class="legal-badge">B2C / B2B</span>
+
+<body data-page="legal">
+
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</svg>
+
+<a href="#main" class="skip-link">Zum Hauptinhalt springen</a>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand" aria-label="Zurück zu Raphis Möbelmontage">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="rmGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" style="stop-color: var(--accent)"/>
+            <stop offset=".52" style="stop-color: var(--accent-2)"/>
+            <stop offset="1" style="stop-color: var(--accent-3)"/>
+          </linearGradient>
+        </defs>
+        <rect width="48" height="48" rx="13" fill="url(#rmGrad)"/>
+        <g stroke="var(--accent-on)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="M11 12 V36"/>
+          <path d="M11 12 H17.5 Q21.5 12 21.5 17 Q21.5 21.5 17.5 21.5 H11"/>
+          <path d="M17.5 21.5 L21.5 36"/>
+          <path d="M26.5 36 V12 L32.5 25 L38.5 12 V36"/>
+        </g>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">Raphis</span>
+        <span class="brand-sub">Möbelmontage</span>
+      </span>
+    </a>
+
+    <div class="nav-actions">
+      <a href="index.html#konfigurator" class="btn btn-primary btn-sm">Zum Rechner</a>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Farbmodus wechseln">
+        <svg class="ico" id="themeIcon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
     </div>
-  </header>
-  <main class="legal-wrap">
-    <article class="legal-card">
-      <h1>AGB & Montagebedingungen</h1>
-      <p class="legal-meta">Raphis Möbelmontage · Stand: 2026</p>
+  </div>
+</header>
 
-      <h2>1. Geltungsbereich & Vertragsschluss</h2>
-      <p>Die Angaben auf unserer Website und im Auftragsrechner sind unverbindliche Richtwerte. Ein verbindlicher Vertrag kommt erst durch unsere schriftliche Festpreis-Bestätigung (z. B. per WhatsApp oder E-Mail) und Ihre Annahme zustande.</p>
+<main id="main" class="legal-main">
+  <div class="container">
+    <div class="legal-shell">
 
-      <h2>2. Leistungsumfang & klare Grenzen</h2>
-      <ul>
-        <li>Montage von Küchen, Arbeitsplatten (ausschließlich Laminat & Massivholz), Möbeln und Wandhalterungen sowie zertifizierter Wasseranschluss an vorhandene Eckventile.</li>
-        <li><strong>Ausdrücklich nicht enthalten:</strong> 400V-Starkstromanschlüsse (Herd/Backofen), Gasleitungen, Zuschnitt von Granit-/Naturstein-/Keramikplatten, Mauer-Kernbohrungen sowie Möbeltransporte oder Altmöbel-Abfuhr.</li>
-      </ul>
+      <a href="index.html" class="legal-back">
+        <svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+        Zurück zur Startseite
+      </a>
 
-      <h2>3. Preise & bargeldlose Zahlung</h2>
-      <p>Es wird <strong>keine Vorkasse</strong> verlangt. Die Bezahlung erfolgt nach gemeinsamer Abnahme ausschließlich <strong>bargeldlos</strong> per Rechnung (Überweisung), Kreditkarte oder PayPal. Barzahlung ist ausgeschlossen.</p>
-
-      <h2>4. Terminverschiebung & Vorbereitung</h2>
-      <p>Bis 24 Stunden vor dem vereinbarten Termin ist eine Verschiebung (z. B. bei Lieferverzug) kostenlos möglich. Der Kunde stellt freien Zugang, eine 230V-Steckdose und vollständige Pakete im Montageraum sicher.</p>
-
-      <h2>5. Gewährleistung</h2>
-      <p>Es gelten die gesetzlichen Gewährleistungsrechte für unsere Montageleistung. Material-, Hersteller- oder Transportschäden der angelieferten Möbel sind von der Montage-Gewährleistung ausgeschlossen.</p>
-
-      <nav class="legal-foot">
-        <a href="impressum.html">Impressum</a>
-        <a href="datenschutz.html">Datenschutz</a>
-        <a href="agb.html">AGB</a>
-        <a href="widerruf.html">Widerruf</a>
+      <nav class="legal-tabs" aria-label="Rechtliche Seiten">
+        <a href="impressum.html" class="legal-tab">Impressum <small>§ 5 DDG</small></a>
+        <a href="datenschutz.html" class="legal-tab">Datenschutz <small>DSGVO</small></a>
+        <a href="agb.html" class="legal-tab" aria-current="page">AGB <small>Montage</small></a>
+        <a href="widerruf.html" class="legal-tab">Widerruf <small>§ 312d BGB</small></a>
       </nav>
-    </article>
-  </main>
+
+      <header class="legal-head">
+        <span class="eyebrow">B2C &amp; B2B · Montagebedingungen</span>
+        <h1>Allgemeine Geschäftsbedingungen (AGB)</h1>
+        <p class="lead">Klare, faire Spielregeln für Küchen-, Arbeitsplatten- und Möbelmontagen durch Raphis Möbelmontage in Augsburg, Umland und München.</p>
+        <div class="legal-meta">
+          <span>Stand: Dezember 2026</span>
+          <button type="button" class="legal-print-btn" onclick="window.print()">AGB drucken</button>
+        </div>
+      </header>
+
+      <article class="legal-card">
+
+        <section class="legal-section">
+          <h2>§ 1 Geltungsbereich &amp; Vertragsschluss</h2>
+          <p>
+            (1) Diese Allgemeinen Geschäftsbedingungen gelten für alle Montage-, Anpassungs-, Anschluss- und Demontageleistungen von <strong>Raphis Möbelmontage</strong> (nachfolgend „Auftragnehmer“) gegenüber Verbrauchern (§ 13 BGB) und Unternehmern (§ 14 BGB).
+          </p>
+          <p>
+            (2) Die im Online-Auftragsrechner dargestellten Preise sind <strong>unverbindliche Richtwerte</strong>. Ein verbindlicher Vertrag kommt erst zustande, wenn der Auftragnehmer nach Prüfung der Kundenangaben (z. B. Auftragsbon, Fotos oder Küchenplan) ein konkretes Festpreis-Angebot per WhatsApp oder E-Mail abgibt und der Kunde dieses bestätigt.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>§ 2 Leistungsumfang &amp; klare Leistungsgrenzen</h2>
+          <p>
+            (1) Der genaue Leistungsumfang ergibt sich aus dem individuell bestätigten Angebot. Der Auftragnehmer bringt eigenes Profi-Werkzeug, Staubabsaugung, Leitungssucher sowie Standard-Befestigungsmaterial (Marken-Dübel für Beton/Ziegel) mit.
+          </p>
+          <p>
+            (2) Der zertifizierte Wasseranschluss umfasst das Anschließen von Spülen, Armaturen, Niederdruck-Boilern, Siphons, Geschirrspülern und Waschmaschinen an <strong>vorhandene, intakte Eckventile und Abflussanschlüsse</strong> inklusive Dichtheitstest sowie den Anschluss steckerfertiger 230V-Geräte.
+          </p>
+          <div class="legal-box legal-box--warn">
+            <strong>Ausdrücklich nicht Bestandteil unserer Leistungen sind:</strong>
+            <ul class="legal-list" style="margin-bottom:0">
+              <li>400V-Starkstromanschlüsse (Herd/Kochfeld/Backofen) sowie feste 230V-Unterputz-Elektroinstallationen</li>
+              <li>Gasanschlüsse und feste Unterputz-Sanitär- oder Wasserleitungsumbauten</li>
+              <li>Bearbeitung und Ausschnitte in Granit-, Naturstein-, Quarz- oder Keramik-Arbeitsplatten</li>
+              <li>Mauer-Kernbohrungen (z. B. für Abluftkanäle)</li>
+              <li>Möbeltransporte, Umzüge sowie Altmöbel-Entsorgung (Demontage erfolgt stets ohne Abtransport)</li>
+            </ul>
+          </div>
+          <p>
+            (3) Verpackungen und Kartonagen werden ordentlich gefaltet am Einsatzort belassen. Eine Verpackungsentsorgung erfolgt nur bei ausdrücklicher Zubuchung (+90 €).
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>§ 3 Preise, Mindestauftrag &amp; Anfahrtspauschalen</h2>
+          <p>
+            (1) Maßgeblich ist der vorab vereinbarte Festpreis. Für Kleinaufträge unter 95 € Arbeitswert gilt ein Mindestauftragswert von <strong>95 €</strong> zzgl. etwaiger Anfahrtspauschale.
+          </p>
+          <p>
+            (2) Für Hin- und Rückfahrt gelten feste Pauschalen ab Standort Augsburg: <strong>Augsburg &amp; Nahbereich (0–15 km): 0 €</strong> · <strong>Umland (15–45 km): +25 €</strong> · <strong>München &amp; Region (45–80 km): +45 €</strong>. Optionale Samstagstermine werden mit einer Wochenend-Pauschale von <strong>+60 €</strong> berechnet.
+          </p>
+          <p>
+            (3) Zusatzleistungen, die erst vor Ort durch vom Kunden nicht mitgeteilte Gegebenheiten (z. B. bröckeliger Altbau-Putz, nicht genannter Rigips-Trockenbau, unvollständige Vorarbeiten) erforderlich werden, werden vor Ausführung transparent mit dem Kunden abgestimmt.
+          </p>
+          <p>
+            (4) <mark class="legal-todo">[Steuerhinweis anpassen: Gemäß § 19 UStG erfolgt kein Ausweis der Umsatzsteuer (Kleinunternehmerregelung) / ODER: Alle Preise verstehen sich inklusive der gesetzlichen MwSt.]</mark>
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>§ 4 Mitwirkungspflichten des Kunden</h2>
+          <p>Damit die Montage zügig und sicher durchgeführt werden kann, stellt der Kunde am vereinbarten Termin sicher:</p>
+          <ul class="legal-list">
+            <li>Freier Zugang zum Montageort und ausreichende freie Arbeitsfläche zum Auslegen der Pakete</li>
+            <li>Vollständige, unbeschädigte Anlieferung aller zu montierenden Möbel, Geräte und Teile im Montageraum</li>
+            <li>Zugängliche 230V-Stromversorgung, ausreichend Beleuchtung sowie erreichbare, funktionsfähige Eckventile und Abflüsse (bei Wasseranschluss)</li>
+            <li>Vorliegen etwaiger Küchen- bzw. Aufbaupläne (z. B. IKEA-Plan)</li>
+          </ul>
+          <p>
+            Fehlen Herstellerteile oder sind Teile transportbeschädigt, dokumentiert der Auftragnehmer den Mangel per Foto und montiert alle davon unabhängigen Teile fertig. Ein gegebenenfalls erforderlicher Nachtermin wird gesondert abgestimmt.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>§ 5 Terminverschiebung &amp; Stornierung</h2>
+          <p>
+            Verzögert sich eine Möbellieferung oder kommt etwas dazwischen, kann der vereinbarte Montagetermin bis <strong>24 Stunden vor Terminbeginn kostenlos</strong> verschoben oder storniert werden. Bei kurzfristiger Absage unter 24 Stunden oder vergeblicher Anfahrt (z. B. nicht anwesend oder Ware nicht geliefert) behält sich der Auftragnehmer vor, die vereinbarte Anfahrtspauschale sowie eine Ausfallpauschale von 50 € zu berechnen, sofern der Kunde keinen geringeren Schaden nachweist.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>§ 6 Abnahme &amp; Zahlungsbedingungen (Bargeldlos)</h2>
+          <div class="legal-box legal-box--trust">
+            <strong>Keine Vorkasse · 100 % bargeldlos:</strong> Die Bezahlung erfolgt erst nach fertiggestellter Montage und gemeinsamer Abnahme. Sie erhalten eine ordentliche Rechnung mit separatem Ausweis von Arbeits- und Anfahrtskosten (§ 35a EStG).
+          </div>
+          <p>
+            (1) Akzeptierte Zahlungsarten sind <strong>Überweisung (Rechnung), Kreditkarte und PayPal</strong>. Barzahlung wird nicht akzeptiert.
+          </p>
+          <p>
+            (2) Rechnungen sind innerhalb von <strong>7 Tagen</strong> ab Rechnungsdatum ohne Abzug fällig, sofern im Angebot kein anderes Zahlungsziel vereinbart wurde.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>§ 7 Gewährleistung &amp; Haftung</h2>
+          <p>
+            (1) Es gelten die gesetzlichen Mängelrechte. Die Gewährleistung bezieht sich ausschließlich auf die erbrachte Montageleistung, nicht auf Material-, Konstruktions- oder Herstellerfehler der vom Kunden bereitgestellten Möbel und Geräte. Sollte sich nach der Montage eine Tür oder ein Auszug setzen, justiert der Auftragnehmer im Rahmen der Gewährleistung kostenlos nach.
+          </p>
+          <p>
+            (2) Für Schäden haftet der Auftragnehmer unbeschränkt bei Vorsatz, grober Fahrlässigkeit sowie bei Verletzung von Leben, Körper oder Gesundheit. Bei leicht fahrlässiger Verletzung wesentlicher Vertragspflichten ist die Haftung auf den vertragstypischen, vorhersehbaren Schaden begrenzt. Für verdeckte, normwidrig verlegte oder vom Leitungssucher nicht erkennbare Leitungen in Wänden übernimmt der Auftragnehmer bei Beachtung der branchenüblichen Sorgfalt (Wand-Scan vor jeder Bohrung) keine Haftung, sofern der Kunde nicht vorab auf besondere Leitungsverläufe hingewiesen hat.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>§ 8 Schlussbestimmungen</h2>
+          <p>
+            Es gilt das Recht der Bundesrepublik Deutschland. Sollten einzelne Bestimmungen dieser AGB unwirksam sein oder werden, bleibt die Wirksamkeit der übrigen Bestimmungen unberührt.
+          </p>
+        </section>
+
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer class="legal-footer">
+  <div class="container legal-footer-inner">
+    <span>© <span id="year">2026</span> Raphis Möbelmontage · Augsburg</span>
+    <nav class="legal-footer-links" aria-label="Rechtliches">
+      <a href="index.html">Startseite</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+      <a href="agb.html" aria-current="page">AGB</a>
+      <a href="widerruf.html">Widerruf</a>
+    </nav>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Nach oben">
+  <svg class="ico" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 </body>
 </html>

@@ -2,48 +2,208 @@
 <html lang="de" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Widerrufsbelehrung — Raphis Möbelmontage</title>
+  <meta name="description" content="Widerrufsbelehrung und Muster-Widerrufsformular für Verbraucher gemäß § 312d BGB bei Raphis Möbelmontage." />
   <meta name="robots" content="noindex, follow" />
-  <link rel="stylesheet" href="legal.css" />
-  <script>try{var t=localStorage.getItem('raphis-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+  <meta name="theme-color" content="#F8F6F1" id="themeColor" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('raphis-theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/01-tokens.css" />
+  <link rel="stylesheet" href="css/02-base.css" />
+  <link rel="stylesheet" href="css/05-legal.css" />
+
+  <script src="js/01-config.js" defer></script>
+  <script src="js/02-utils.js" defer></script>
+  <script src="js/04-sections.js" defer></script>
 </head>
-<body>
-  <header class="legal-top">
-    <div class="legal-top-inner">
-      <a href="../index.html" class="back-link">← Zurück zur Startseite</a>
-      <span class="legal-badge">§ 312d BGB</span>
+
+<body data-page="legal">
+
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</svg>
+
+<a href="#main" class="skip-link">Zum Hauptinhalt springen</a>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand" aria-label="Zurück zu Raphis Möbelmontage">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="rmGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" style="stop-color: var(--accent)"/>
+            <stop offset=".52" style="stop-color: var(--accent-2)"/>
+            <stop offset="1" style="stop-color: var(--accent-3)"/>
+          </linearGradient>
+        </defs>
+        <rect width="48" height="48" rx="13" fill="url(#rmGrad)"/>
+        <g stroke="var(--accent-on)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="M11 12 V36"/>
+          <path d="M11 12 H17.5 Q21.5 12 21.5 17 Q21.5 21.5 17.5 21.5 H11"/>
+          <path d="M17.5 21.5 L21.5 36"/>
+          <path d="M26.5 36 V12 L32.5 25 L38.5 12 V36"/>
+        </g>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">Raphis</span>
+        <span class="brand-sub">Möbelmontage</span>
+      </span>
+    </a>
+
+    <div class="nav-actions">
+      <a href="index.html#konfigurator" class="btn btn-primary btn-sm">Zum Rechner</a>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Farbmodus wechseln">
+        <svg class="ico" id="themeIcon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
     </div>
-  </header>
-  <main class="legal-wrap">
-    <article class="legal-card">
-      <h1>Widerrufsbelehrung</h1>
-      <p class="legal-meta">Für Verbraucher bei Fernabsatzverträgen (WhatsApp, E-Mail, Telefon)</p>
+  </div>
+</header>
 
-      <h2>Widerrufsrecht</h2>
-      <p>Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsabschlusses.</p>
-      <p>Um Ihr Widerrufsrecht auszuüben, informieren Sie uns mittels einer eindeutigen Erklärung (z. B. E-Mail an <a href="mailto:r.lezius@gmail.com">r.lezius@gmail.com</a> oder per Post an <span class="placeholder">[Adresse aus Impressum]</span>) über Ihren Entschluss.</p>
+<main id="main" class="legal-main">
+  <div class="container">
+    <div class="legal-shell">
 
-      <h2>Vorzeitiges Erlöschen des Widerrufsrechts</h2>
-      <p>Das Widerrufsrecht erlischt bei einem Vertrag zur Erbringung von Dienstleistungen, wenn wir die Montage vollständig erbracht haben und mit der Ausführung erst begonnen haben, nachdem Sie dazu Ihre ausdrückliche Zustimmung gegeben und bestätigt haben, dass Sie Ihr Widerrufsrecht bei vollständiger Vertragserfüllung verlieren.</p>
+      <a href="index.html" class="legal-back">
+        <svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+        Zurück zur Startseite
+      </a>
 
-      <h2>Muster-Widerrufsformular</h2>
-      <div class="legal-box">
-        An: Raphis Möbelmontage, <span class="placeholder">[Adresse]</span>, E-Mail: r.lezius@gmail.com<br /><br />
-        Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über die Erbringung der folgenden Dienstleistung (*): _______________<br />
-        Bestellt am (*): _______________<br />
-        Name des/der Verbraucher(s): _______________<br />
-        Anschrift des/der Verbraucher(s): _______________<br />
-        Datum / Unterschrift (nur bei Mitteilung auf Papier): _______________
-      </div>
-
-      <nav class="legal-foot">
-        <a href="impressum.html">Impressum</a>
-        <a href="datenschutz.html">Datenschutz</a>
-        <a href="agb.html">AGB</a>
-        <a href="widerruf.html">Widerruf</a>
+      <nav class="legal-tabs" aria-label="Rechtliche Seiten">
+        <a href="impressum.html" class="legal-tab">Impressum <small>§ 5 DDG</small></a>
+        <a href="datenschutz.html" class="legal-tab">Datenschutz <small>DSGVO</small></a>
+        <a href="agb.html" class="legal-tab">AGB <small>Montage</small></a>
+        <a href="widerruf.html" class="legal-tab" aria-current="page">Widerruf <small>§ 312d BGB</small></a>
       </nav>
-    </article>
-  </main>
+
+      <header class="legal-head">
+        <span class="eyebrow">Verbraucherrecht · § 312d / § 355 BGB</span>
+        <h1>Widerrufsbelehrung</h1>
+        <p class="lead">Informationen zum gesetzlichen Widerrufsrecht für Verbraucher bei Fernabsatzverträgen (z. B. Auftragsbestätigung per WhatsApp, E-Mail oder Telefon).</p>
+        <div class="legal-meta">
+          <span>Stand: Dezember 2026</span>
+          <button type="button" class="legal-print-btn" onclick="window.print()">Belehrung drucken</button>
+        </div>
+      </header>
+
+      <article class="legal-card">
+
+        <section class="legal-section">
+          <h2>Widerrufsrecht</h2>
+          <p>
+            Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsabschlusses.
+          </p>
+          <p>
+            Um Ihr Widerrufsrecht auszuüben, müssen Sie uns:
+          </p>
+          <div class="legal-box">
+            <strong>Raphis Möbelmontage</strong> — <mark class="legal-todo">[Raphael Nachname]</mark><br />
+            <mark class="legal-todo">[Straße Hausnummer, 861XX Augsburg]</mark><br />
+            Telefon: <a href="tel:+491608194018">+49 160 8194018</a><br />
+            E-Mail: <a href="mailto:r.lezius@gmail.com">r.lezius@gmail.com</a>
+          </div>
+          <p>
+            mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder eine E-Mail) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren. Sie können dafür das beigefügte Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist.
+          </p>
+          <p>
+            Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absenden.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>Folgen des Widerrufs</h2>
+          <p>
+            Wenn Sie diesen Vertrag widerrufen, haben wir Ihnen alle Zahlungen, die wir von Ihnen erhalten haben, unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über Ihren Widerruf dieses Vertrags bei uns eingegangen ist. Für diese Rückzahlung verwenden wir dasselbe Zahlungsmittel, das Sie bei der ursprünglichen Transaktion eingesetzt haben, es sei denn, mit Ihnen wurde ausdrücklich etwas anderes vereinbart; in keinem Fall werden Ihnen wegen dieser Rückzahlung Entgelte berechnet.
+          </p>
+          <p>
+            Haben Sie verlangt, dass die Dienstleistungen während der Widerrufsfrist beginnen sollen, so haben Sie uns einen angemessenen Betrag zu zahlen, der dem Anteil der bis zu dem Zeitpunkt, zu dem Sie uns von der Ausübung des Widerrufsrechts hinsichtlich dieses Vertrags unterrichten, bereits erbrachten Dienstleistungen im Vergleich zum Gesamtumfang der im Vertrag vorgesehenen Dienstleistungen entspricht.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>Besonderer Hinweis zum vorzeitigen Erlöschen (§ 356 Abs. 4 BGB)</h2>
+          <div class="legal-box legal-box--trust">
+            Das Widerrufsrecht erlischt bei einem Vertrag zur Erbringung von Dienstleistungen vorzeitig, wenn wir die Dienstleistung vollständig erbracht haben und mit der Ausführung der Dienstleistung erst begonnen haben, nachdem Sie dazu Ihre ausdrückliche Zustimmung gegeben und gleichzeitig Ihre Kenntnis davon bestätigt haben, dass Sie Ihr Widerrufsrecht bei vollständiger Vertragserfüllung durch uns verlieren.
+          </div>
+          <p>
+            Unabhängig davon gilt bei uns selbstverständlich: Termine können bis <strong>24 Stunden vor Beginn</strong> völlig unkompliziert und kostenlos verschoben oder abgesagt werden (siehe <a href="agb.html">AGB § 5</a>).
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>Muster-Widerrufsformular</h2>
+          <p>(Wenn Sie den Vertrag widerrufen wollen, füllen Sie bitte dieses Formular aus und senden Sie es per E-Mail oder Post zurück.)</p>
+
+          <div class="legal-form-box">
+            <p>
+              An:<br />
+              Raphis Möbelmontage — <mark class="legal-todo">[Raphael Nachname]</mark><br />
+              <mark class="legal-todo">[Straße Hausnummer, 861XX Augsburg]</mark><br />
+              E-Mail: r.lezius@gmail.com
+            </p>
+            <p>
+              Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über die Erbringung der folgenden Dienstleistung (*):<br />
+              ____________________________________________________________
+            </p>
+            <p>
+              Bestellt am (*) / erhalten am (*): ___________________________<br />
+              Name des/der Verbraucher(s): ________________________________<br />
+              Anschrift des/der Verbraucher(s): ___________________________<br />
+              ____________________________________________________________
+            </p>
+            <p>
+              Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier):<br />
+              ____________________________________________________________
+            </p>
+            <p style="margin-bottom:0">
+              Datum: ________________________<br />
+              <small>(*) Unzutreffendes streichen.</small>
+            </p>
+          </div>
+        </section>
+
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer class="legal-footer">
+  <div class="container legal-footer-inner">
+    <span>© <span id="year">2026</span> Raphis Möbelmontage · Augsburg</span>
+    <nav class="legal-footer-links" aria-label="Rechtliches">
+      <a href="index.html">Startseite</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+      <a href="agb.html">AGB</a>
+      <a href="widerruf.html" aria-current="page">Widerruf</a>
+    </nav>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Nach oben">
+  <svg class="ico" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 </body>
 </html>
