@@ -1,7 +1,7 @@
 /* =====================================================================
-   01 · CONFIG, I18N, CATALOG SCHEMA & PRESETS
+   01 · CONFIG, FULL BILINGUAL I18N (DE/EN), CATALOG SCHEMA & PRESETS
    Shared namespace: window.RaphisApp
-   Load order: 1 of 4 (must load before 02-utils, 03-configurator, 04-sections)
+   Load order:       1 of 4 (must load before 02-utils, 03-configurator, 04-sections)
    ===================================================================== */
 (function (window) {
   'use strict';
@@ -9,22 +9,30 @@
   var App = window.RaphisApp = window.RaphisApp || {};
 
   /* ═══════════════════════════════════════════════════════════════
-     01.01 · CORE CONFIGURATION
+     01.01 · CORE CONFIGURATION (Single Source of Truth)
      ═══════════════════════════════════════════════════════════════ */
   App.CONFIG = {
     phoneIntl: '491608194018',
+    phoneDisplay: '+49 160 8194018',
     email: 'r.lezius@gmail.com',
     themeKey: 'raphis-theme',
     langKey: 'raphis-lang',
     basketKey: 'raphis-basket-v7',
-    navOffset: 80
+    navOffset: 80,
+    hours: {
+      days: [1, 2, 3, 4, 5],
+      openHour: 18,
+      closeHour: 20
+    }
   };
 
   /* ═══════════════════════════════════════════════════════════════
-     01.02 · INTERNATIONALIZATION (DE / EN)
+     01.02 · COMPLETE INTERNATIONALIZATION (DE / EN)
+     Covers 100% of data-i18n & data-i18n-ph attributes across all sections
      ═══════════════════════════════════════════════════════════════ */
   App.I18N = {
     de: {
+      /* Accessibility & Navigation */
       'a11y.skip': 'Zum Hauptinhalt springen',
       'nav.services': 'Leistungen',
       'nav.calc': 'Festpreis',
@@ -36,19 +44,502 @@
       'nav.ctaLong': 'Festpreis berechnen',
       'bar.call': 'Anrufen',
       'bar.book': 'Angebot',
+
+      /* Hero */
+      'hero.badge': 'Augsburg · Umland · München',
+      'hero.badgeSlot': 'Termine frei',
+      'hero.h1': 'Küchen &amp; Möbel.<br />Sauber <span class="accent-word">aufgebaut</span>.',
+      'hero.lead': 'Sie bestellen – ich kümmere mich um den Aufbau. Verlässliche Küchen-, Arbeitsplatten- und Möbelmontage zum klaren Festpreis, direkt von mir persönlich.',
       'hero.cta1': 'Auftragsbon zusammenstellen',
       'hero.cta2': 'Plan per WhatsApp senden',
-      'mk.clear': 'Leeren',
-      'mk.item.add': 'Hinzufügen',
-      'mk.item.added': 'Gewählt',
+      'hero.quickLink': 'Oder in 30 Sek. zur Schnellanfrage',
+      'hero.proof1': '0 € Anfahrt in Augsburg',
+      'hero.proofWater': 'Zertifizierter Wasseranschluss',
+      'hero.proof2': 'Bargeldlos (Rechnung, Karte, PayPal)',
+      'hero.proof3': '20 % Steuerbonus (§ 35a EStG)',
+      'hero.chatSub': 'Persönlicher Kontakt · Kein Callcenter',
+      'hero.msgIn': 'Hi Raphael, nächste Woche kommen unsere neue IKEA-Küche und ein PAX-Schrank in Augsburg. Hast du da noch Zeit?',
+      'hero.msgFile': 'kuechenplan_foto.jpg',
+      'hero.msgOut': 'Hi! Klar, danke fürs Foto – ich rechne es kurz durch und schicke dir heute noch den Festpreis. Donnerstag passt super.',
+      'hero.f1': 'Plan / Foto senden',
+      'hero.f2': 'Festpreis fix',
+      'hero.f3': 'Fertig montiert',
+      'hero.r1k': 'Küche',
+      'hero.r1s': 'Festpreis-Meter',
+      'hero.r2k': 'Möbel &amp; PAX',
+      'hero.r2s': 'IKEA, OTTO, JYSK',
+      'hero.r3k': 'Wasser',
+      'hero.r3v': 'Zertifiziert',
+      'hero.r3s': 'Inkl. Dicht-Test',
+
+      /* Founder */
+      'founder.name': 'Raphael · Gründer &amp; Monteur',
+      'founder.role': 'Augsburg &amp; München',
+      'founder.text': 'Ein Ansprechpartner von der ersten Nachricht bis zur Übergabe. Kein Callcenter, keine Subunternehmer – ich montiere persönlich vor Ort und Sie wissen genau, wer vor Ihrer Tür steht.',
+      'founder.p1': 'Profi-Werkzeug &amp; Dübel dabei',
+      'founder.p2': '0 € Vorkasse',
+      'founder.p3': 'Bargeldlos auf Rechnung',
+      'founder.badge': '1:1 · direkt',
+      'founder.btn': 'Direkt schreiben',
+
+      /* Services Grid */
+      'svc.eyebrow': 'Leistungen',
+      'svc.title': 'Was ich für Sie montiere – komplett oder einzeln',
+      'svc.lead': 'Vom kompletten Küchenaufbau nach Metern über Sonderzuschnitte bis zu einzelnen Restarbeiten für Selbstaufbauer. Tippen Sie auf einen Bereich, um direkt zu den passenden Optionen &amp; Preisen zu springen.',
+      'filter.all': 'Alle',
+      'filter.kueche': 'Küche, Platte &amp; Wasser',
+      'filter.moebel': 'Möbel &amp; PAX',
+      'filter.wand': 'Wand &amp; Bad',
+      'filter.service': 'Reparatur &amp; Abbau',
+      'filter.gewerbe': 'Büro &amp; Garten',
+      'svc.badgeMeter': 'Meterpreis',
+      'svc.badgeNewUsed': 'Neu &amp; Gebraucht',
+      'svc.badgeSwap': 'Alt → Neu',
+      'svc.badgeWater': 'Wasser zertifiziert',
+      'svc.badgeDiy': 'Für Selbstaufbauer',
+      'svc.badgeModular': 'Ohne Pflichtpaket',
+      'svc.badgeFlex': 'Privat &amp; Objekt',
+      'svc.tag.moebel': 'Möbel',
+      'svc.tag.wand': 'Wand &amp; Bohren',
+      'svc.tag.bad': 'Bad &amp; Wasser',
+      'svc.tag.service': 'Kleinauftrag',
+      'svc.tag.abbau': 'Nur Abbau',
+      'svc.tag.gewerbe': 'Büro &amp; Gewerbe',
+      'svc.tag.aussen': 'Garten &amp; Balkon',
+      'svc.from': 'ab',
+      'svc.min1h': 'ab 1 Std.',
+      'svc.openOpt': 'Optionen wählen',
+
+      'svc1.title': 'Komplette Küchenmontage',
+      'svc1.text': 'Einbauküchen von IKEA METOD, Nobilia, Nolte, Pino oder gebrauchte Kleinanzeigen-Küchen – transparent pro laufendem Meter berechnet statt offenem Stundenlohn.',
+      'svc1.c1': 'Korpusse, Fronten, Griffe &amp; Sockel',
+      'svc1.c2': 'Insel, Hochschränke &amp; LeMans-Ecken',
+      'svc1.c3': 'Wasser, Geräte &amp; Zuschnitte kombinierbar',
+      'svc1.c4': 'Kein 400V-Starkstromanschluss',
+      'svc1.dur': 'ab 1 Laufmeter',
+
+      'svc2.title': 'Arbeitsplatten-Tausch &amp; Sonderzuschnitte',
+      'svc2.text': 'Alte Platte raus, neue Laminat- oder Massivholzplatte rein: Fensterbank-Einlauf, Rohrkasten-Ausklinkung, Eckverbindung, Bora &amp; 35 mm Hahnloch.',
+      'svc2.p1': 'Fensterbank / Rohrkasten',
+      'svc2.p2': 'Spüle, Kochfeld &amp; Bora',
+      'svc2.p3': 'Kein Stein/Granit',
+
+      'svc3.title': 'Wasser, Silikon &amp; Nischenrückwand',
+      'svc3.text': 'Dichtheitsgeprüfter Anschluss für Spüle, Armatur, Niederdruck-Boiler, Siphon, Geschirrspüler &amp; Waschmaschine plus Silikonfugen &amp; Rückwände.',
+      'svc3.p1': 'Spüle, Boiler &amp; GS',
+      'svc3.p2': 'Silikon &amp; Wandleiste',
+      'svc3.p3': 'Rückwand + Steckdose',
+
+      'svc4.title': 'Hängeschränke, Dunstabzug, Geräte &amp; Finish',
+      'svc4.text': 'Unterschränke schon selbst aufgebaut? Wählen Sie gezielt nur die kniffligen Restarbeiten – nach Schrankbreite, Wandtyp, Haube &amp; Einbaugerät.',
+      'svc4.c1': 'Hängeschränke 40–100 cm &amp; Klappenschränke',
+      'svc4.c2': 'Dunstabzugshaube (Umluft / Abluft-Kanal)',
+      'svc4.c3': 'Kühlschrank (Fest-/Schlepptür) &amp; VÅGLIG-GS',
+      'svc4.c4': 'Griffe bohren, Passblenden &amp; 230V-LED',
+      'svc4.dur': 'Nur was noch fehlt',
+
+      'svc5.title': 'IKEA &amp; Systemmöbel',
+      'svc5.text': 'PAX-Kleiderschränke inkl. Schiebetüren, KOMPLEMENT-Innenausbau &amp; Stehend-Aufbau, BESTÅ, MALM, PLATSA, HEMNES &amp; KALLAX.',
+      'svc5.p1': 'PAX &amp; Schiebetüren',
+      'svc5.p2': 'ÖVERSIDAN LED',
+      'svc5.p3': 'Wandanker inkl.',
+
+      'svc6.title': 'Betten, Kinder- &amp; Wohnzimmer',
+      'svc6.text': 'Boxspring- &amp; Stauraumbetten (Gasdruckfeder), Schwebetürenschränke, Hochbetten, Sofas &amp; Wohnwände von XXXLutz, Segmüller, Höffner &amp; Home24.',
+      'svc6.p1': 'Boxspring &amp; Bettkasten',
+      'svc6.p2': 'Wohnwand &amp; Sofa',
+      'svc6.p3': 'Alle Möbelhäuser',
+
+      'svc7.title': 'TV, Akustikpaneele, Gardinen &amp; Regale',
+      'svc7.text': 'Schwenkbare TV-Halterungen, Akustik-Holzpaneele inkl. Steckdosenausschnitt, Betondecken-Gardinen, Plissees, Spiegel &amp; Treppenschutzgitter.',
+      'svc7.p1': 'Akustikpaneele',
+      'svc7.p2': 'TV &amp; Soundbar',
+      'svc7.p3': 'Kippschutz &amp; Gitter',
+
+      'svc8.title': 'Badmöbel &amp; Spiegelschränke',
+      'svc8.text': 'Waschtischunterschränke, Hochschränke, Spiegelschränke und Raumsparsiphons – sauber gebohrt in Fliesen oder bohrfrei geklebt für Mietwohnungen.',
+      'svc8.p1': 'Waschtisch &amp; Spiegel',
+      'svc8.p2': 'Kleben statt Bohren',
+      'svc8.p3': 'Raumsparsiphon',
+
+      'svc9.title': 'Reparatur &amp; Nachjustierung',
+      'svc9.text': 'Hängende PAX- oder Küchentüren einstellen, ausgerissene Topfbänder mit Metall-Reparaturplatte retten, Schubladenschienen &amp; wackelnde Betten fixen.',
+      'svc9.p1': 'Scharnier-Rettung',
+      'svc9.p2': 'Türen ausrichten',
+      'svc9.p3': 'Griffe-Update',
+
+      'svc10.title': 'Möbel- &amp; Küchen-Demontage',
+      'svc10.text': 'Schonender Abbau vor Ort für Umzug, Kleinanzeigen-Verkauf oder Sperrmüll-Vorbereitung – alle Schrauben sauber sortiert &amp; beschriftet.',
+      'svc10.p1': 'Ohne Transport',
+      'svc10.p2': 'Schrauben beschriftet',
+      'svc10.p3': 'Küche &amp; PAX',
+
+      'svc11.title': 'Büro, Homeoffice &amp; Arbeitsplätze',
+      'svc11.text': 'Elektrische Steh-Sitz-Schreibtische (auch mit Fremd-Tischplatte), Monitorarme, sauberes Kabelmanagement, Kabeldurchlass &amp; Aktenschränke.',
+      'svc11.c1': 'Elektrische Steh-Sitz-Tische',
+      'svc11.c2': 'Kabelwannen &amp; Monitorarme',
+      'svc11.c3': 'Aktenschränke &amp; Whiteboards',
+      'svc11.c4': 'Auch abends oder samstags möglich',
+
+      'svc12.title': 'Garten, Gasgrill &amp; Outdoor',
+      'svc12.text': 'Weber/Napoleon Gasgrills, Terrassen-Lounges, Gerätehäuser, Pavillons, Hochbeete, Balkon-Sichtschutz und Ampelschirme – stabil aufgebaut.',
+      'svc12.p1': 'Gasgrill-Aufbau',
+      'svc12.p2': 'Gerätehäuser &amp; Pavillon',
+      'svc12.p3': 'Lounge &amp; Hochbeet',
+
+      'svc.certTitle': 'Zertifizierter Wasseranschluss mit Dichtheitstest',
+      'svc.certText': 'Anschluss von Spülen, Armaturen, Niederdruck-Boilern, Siphons, Geschirrspülern und Waschmaschinen an vorhandene Eckventile – fachgerecht, dichtheitsgeprüft und auch einzeln für Selbstaufbauer buchbar.',
+      'svc.limitTitle': 'Klare Grenzen: Kein Starkstrom, kein Stein, kein Transport',
+      'svc.limitText': 'Steckerfertige 230V-Geräte schließe ich an. 400V-Starkstrom (Herd/Backofen), Gasleitungen, Granit-/Steinplatten, Kernbohrungen sowie Möbeltransporte bleiben beim jeweiligen Fachbetrieb.',
+      'svc.customTitle': 'Kombination aus mehreren Räumen oder Spezialwunsch?',
+      'svc.customText': 'Schicken Sie kurz ein Foto, den IKEA-Plan oder Ihren Warenkorb per WhatsApp – Sie bekommen schnell einen fairen Festpreis.',
+      'svc.customWa': 'Foto per WhatsApp senden',
+      'svc.customBtn': 'Unten selbst zusammenstellen',
+
+      /* Configurator & Receipt */
+      'mk.eyebrow': 'Auftragsrechner · Einkaufsliste',
+      'mk.title': 'Wählen Sie nur das, was Sie wirklich brauchen',
+      'mk.lead': 'Wie im Supermarkt: Nichts ist vorgegeben. Öffnen Sie nur die Schubladen, die zu Ihrem Projekt passen, haken Sie einzelne Aufgaben ab und senden Sie Ihren Auftragsbon direkt per WhatsApp.',
+      'mk.searchPh': 'Aufgabe sofort finden … (z. B. Fensterbank, Hahnloch, Bora, VÅGLIG, Akustik, PAX, Boiler)',
+      'mk.presetLbl': 'Schnellstart:',
+      'mk.pre1': 'Arbeitsplatte Alt → Neu',
+      'mk.pre2': 'Selbstaufbauer-Finish',
+      'mk.pre3': 'Küche 3 m + Wasser',
+      'mk.pre4': 'Einzug: PAX + Bett + TV',
+      'mk.pre5': 'Akustikwand + Bad',
+      'mk.flTitle': 'IKEA-Plan, Küchenzeichnung oder Fotos schon fertig?',
+      'mk.flText': 'Sie müssen nicht jedes Einzelteil anklicken – schicken Sie den Plan direkt per WhatsApp für Ihren schnellen Festpreis.',
+      'mk.flBtn': 'Plan senden',
+      'mk.aisleLbl': '01 · Bereich wählen (frei kombinierbar)',
+      'mk.a.kueche': 'Küche komplett',
+      'mk.a.platte': 'Arbeitsplatte &amp; Zuschnitt',
+      'mk.as.platte': 'Alt → Neu · Sonderform',
+      'mk.a.wasser': 'Wasser, Silikon &amp; Wand',
+      'mk.as.wasser': 'Zertifiziert · Boiler · GS',
+      'mk.a.diy': 'Schränke, Geräte &amp; DIY',
+      'mk.as.diy': 'Abzug · Kühlschrank · LED',
+      'mk.a.moebel': 'Möbel, PAX, Büro &amp; Garten',
+      'mk.a.wand': 'TV, Wand, Bad, Rep. &amp; Abbau',
+      'mk.as.wand': '75–95 € · o. Transport',
+      'mk.stageLbl': '02 · Schubladen öffnen &amp; Aufgaben abhaken',
       'mk.expandAll': 'Alle öffnen',
       'mk.collapseAll': 'Alle schließen',
       'mk.searchResults': 'Treffer für',
+      'mk.conflictText': '<strong>Tipp (kein Doppelzahlen):</strong> Standard-Hängeschränke, Griffe &amp; Sockel sind bei Ihrer kompletten Küchenmontage (200 €/lfm) schon dabei – wählen Sie hier nur echte Zusatzleistungen wie Geräte, Dunstabzug, Wasser oder Sonderzuschnitte.',
+      'mk.receiptSub': 'AUFTRAGSBON · RM-2026',
+      'mk.clear': 'Leeren',
+      'mk.empty': 'Noch nichts im Bon – öffnen Sie links eine Schublade und tippen Sie bei den gewünschten Aufgaben auf <strong>+</strong>.',
+      'mk.minTitle': 'Mindestauftrag 95 €:',
+      'mk.minText': 'Unter 95 € Arbeitswert gilt die Mindestpauschale von 95 € (zzgl. Anfahrt) – kombinieren Sie gern eine zweite Kleinigkeit dazu.',
+      'mk.zoneLbl': 'Anfahrtszone (Hin- &amp; Rückfahrt)',
+      'mk.z.umland': '<svg class="ico" style="width:.9em;height:.9em;vertical-align:-.1em;margin-right:2px" aria-hidden="true"><use href="#i-route"/></svg>Umland',
+      'mk.z.muc': '<svg class="ico" style="width:.9em;height:.9em;vertical-align:-.1em;margin-right:2px" aria-hidden="true"><use href="#i-building"/></svg>München',
+      'mk.extraLbl': 'Optionale Extras',
+      'mk.ex.trash': '<svg class="ico" style="width:.95em;height:.95em;vertical-align:-.15em;margin-right:4px" aria-hidden="true"><use href="#i-recycle"/></svg>Verpackungsentsorgung',
+      'mk.ex.sat': '<svg class="ico" style="width:.95em;height:.95em;vertical-align:-.15em;margin-right:4px" aria-hidden="true"><use href="#i-calendar"/></svg>Samstagstermin',
+      'mk.detToggle': '<svg class="ico" style="width:.95em;height:.95em;vertical-align:-.15em;margin-right:4px" aria-hidden="true"><use href="#i-clipboard"/></svg>Projekt-Details ergänzen (optional)',
+      'mk.det.plan': 'Plan / Fotos vorhanden?',
+      'mk.det.p1': '<svg class="ico" style="width:.9em;height:.9em;vertical-align:-.12em;margin-right:3px" aria-hidden="true"><use href="#i-clipboard"/></svg>IKEA-Plan / PDF',
+      'mk.det.p2': '<svg class="ico" style="width:.9em;height:.9em;vertical-align:-.12em;margin-right:3px" aria-hidden="true"><use href="#i-camera"/></svg>Fotos bereit',
+      'mk.det.p3': 'Noch offen',
+      'mk.det.floor': 'Etage &amp; Zugang',
+      'mk.det.elev': 'Aufzug vorhanden?',
+      'mk.det.yes': 'Ja',
+      'mk.det.no': 'Nein',
+      'mk.det.time': 'Wunschzeitraum',
+      'mk.det.t1': 'Diese Woche',
+      'mk.det.t2': 'Nächste Woche',
+      'mk.det.t3': 'Flexibel',
+      'mk.det.brand': 'Marke / Hersteller',
+      'mk.det.other': 'Andere',
+      'mk.det.city': 'PLZ / Ort',
+      'mk.det.cityPh': 'z. B. 86150 Augsburg',
+      'mk.det.note': 'Kurzer Hinweis',
+      'mk.det.notePh': 'z. B. Dienstag ab 18 Uhr, Altbau mit schiefer Wand',
+      'mk.totalLbl': 'Richtpreis',
+      'mk.note': 'Unverbindlicher Richtwert · Verbindlicher Festpreis nach kurzer Abstimmung · Keine Vorkasse · Rechnung (§ 35a EStG)',
       'mk.sendWa': 'Anfrage per WhatsApp senden',
-      'mk.btnCopy': 'Kopieren',
       'mk.btnPreview': 'Ansehen',
+      'mk.btnCopy': 'Kopieren',
       'mk.previewTitle': 'Nachrichten-Vorschau',
+      'mk.item.add': 'Hinzufügen',
+      'mk.item.added': 'Gewählt',
+
+      /* Coverage Area (0–10 / 10–40 / 40–80 km) */
+      'cov.eyebrow': 'Einsatzgebiet &amp; Anfahrt',
+      'cov.title': 'Ab Augsburg in alle Richtungen – bis München',
+      'cov.lead': 'In Augsburg und dem direkten Nahbereich (0–10 km) ist die Anfahrt kostenlos. Für das Umland in alle Himmelsrichtungen sowie München gelten faire, feste Pauschalen für Hin- und Rückfahrt.',
+      'cov.checkLabel': 'PLZ- &amp; Orts-Check',
+      'cov.baseTag': 'Standort: Augsburg',
+      'cov.checkPh': 'PLZ oder Ort eingeben (z. B. 86150, München, Landsberg)',
+      'cov.checkBtn': 'Prüfen',
+      'cov.examples': 'Beispiele:',
+      'cov.resBook': 'Festpreis starten',
+      'cov.resCalc': 'In Rechner übernehmen',
+      'cov.resWa': 'Per WhatsApp anfragen',
+      'cov.leg1': '0–10 km · 0 €',
+      'cov.leg2': '10–40 km · +25 €',
+      'cov.leg3': '40–80 km · +45 €',
+      'cov.tab1.name': 'Augsburg',
+      'cov.tab1.km': '0 – 10 km',
+      'cov.tab2.name': 'Umland (alle R.)',
+      'cov.tab2.km': '10 – 40 km',
+      'cov.tab3.name': 'München &amp; Reg.',
+      'cov.tab3.km': '40 – 80 km',
+      'cov.feeLbl': 'Anfahrt',
+      'cov.roundTrip': 'Hin &amp; Rückfahrt',
+      'cov.response': 'Antwort in 24 h',
+      'cov.toCalc': 'Im Rechner wählen',
+      'cov.select': 'Auftrag starten',
+      'cov.dirN': 'Norden',
+      'cov.dirE': 'Osten (Richtung A8)',
+      'cov.dirS': 'Süden',
+      'cov.dirW': 'Westen',
+
+      'cov.p1.title': 'Augsburg &amp; direkter Nahbereich (0 – 10 km)',
+      'cov.p1.desc': 'Unser Heimatgebiet – Anfahrt, Werkzeug-Transport und Parkplatzsuche sind komplett im Festpreis enthalten.',
+      'cov.p1.sub': 'Inklusive',
+      'cov.p1.d1t': 'Augsburg Stadt',
+      'cov.p1.d1': 'Innenstadt, Lechhausen, Göggingen, Haunstetten, Pfersee, Kriegshaber, Oberhausen, Hochzoll',
+      'cov.p1.d2t': 'Nord &amp; West',
+      'cov.p1.d2': 'Gersthofen, Neusäß, Stadtbergen, Diedorf, Gessertshausen, Täfertingen',
+      'cov.p1.d3t': 'Ost',
+      'cov.p1.d3': 'Friedberg, Kissing, Affing, Dasing (Nahbereich)',
+      'cov.p1.d4t': 'Süd',
+      'cov.p1.d4': 'Königsbrunn, Bobingen, Inningen, Bergheim',
+      'cov.p1.note': '<strong>Schnellste Verfügbarkeit:</strong> Kleinere Montagen (PAX, TV-Wandhalterung, Badmöbel) klappen in Augsburg oft kurzfristig noch in derselben Woche.',
+
+      'cov.p2.title': 'Umland · Alle Himmelsrichtungen (10 – 40 km)',
+      'cov.p2.desc': 'Ob Richtung Norden, Süden, Osten oder Westen ab Augsburg – ein fairer Pauschalbetrag für Hin- und Rückfahrt.',
+      'cov.p2.d1': 'Meitingen, Wertingen, Donauwörth, Mertingen, Aichach, Schrobenhausen (Süd)',
+      'cov.p2.d2': 'Mering, Adelzhausen, Odelzhausen, Fürstenfeldbruck (FFB), Olching, Dachau',
+      'cov.p2.d3': 'Schwabmünchen, Untermeitingen, Kaufering, Landsberg am Lech, Buchloe',
+      'cov.p2.d4': 'Zusmarshausen, Dinkelscherben, Burgau, Jettingen-Scheppach, Krumbach',
+      'cov.p2.note': '<strong>Festpauschale statt Kilometerzähler:</strong> Die +25 € gelten einmalig pro Einsatz – unabhängig von Verkehr oder Auftragsdauer.',
+
+      'cov.p3.title': 'München &amp; Metropolregion (40 – 80 km)',
+      'cov.p3.desc': 'Regelmäßig auf der A8 in ganz München sowie Richtung Ulm, Ingolstadt und Starnberg – kalkulierbar mit fester Transportpauschale.',
+      'cov.p3.d1t': 'München Stadt',
+      'cov.p3.d1': 'Alle Stadtteile: Pasing, Laim, Schwabing, Neuhausen, Sendling, Bogenhausen, Trudering',
+      'cov.p3.d2t': 'München Umland',
+      'cov.p3.d2': 'Germering, Puchheim, Starnberg, Gauting, Unterhaching, Taufkirchen, Garching, Haar',
+      'cov.p3.d3t': 'West &amp; Nord',
+      'cov.p3.d3': 'Günzburg, Neu-Ulm, Ulm, Ingolstadt, Neuburg a. d. Donau',
+      'cov.p3.d4t': 'Süd &amp; über 80 km',
+      'cov.p3.d4': 'Kaufbeuren, Weilheim, Mindelheim · Größere Küchenprojekte über 80 km auf Anfrage',
+      'cov.p3.note': '<strong>Fair kalkuliert:</strong> Die +45 € decken die komplette Hin- &amp; Rückfahrt ab Augsburg inklusive Werkzeug-Transporter – kein Stundenzuschlag bei Stau.',
+
+      'cov.pol1t': 'Pauschale = Hin- &amp; Rückfahrt',
+      'cov.pol1': 'Kein Kilometerzähler, kein Stauzuschlag. Der Anfahrtspreis steht vorab fest auf Ihrem Angebot.',
+      'cov.pol2t': 'Nur Augsburg komplett 0 €',
+      'cov.pol2': 'Im Stadtgebiet Augsburg &amp; direkten Nahbereich (0–10 km) berechnen wir keinerlei Transportkosten.',
+      'cov.pol3t': 'Steuerlich absetzbar (§ 35a EStG)',
+      'cov.pol3': 'Anfahrtskosten werden auf der Rechnung separat ausgewiesen – 20 % bei Überweisung absetzbar.',
+
+      /* Craft Architecture */
+      'craft.eyebrow': 'Arbeitsweise',
+      'craft.title': 'Durchdacht vorbereitet, sauber übergeben',
+      'craft.lead': 'Fünf Dinge, die bei meinem Einsatz selbstverständlich dazugehören – realistisch, transparent und ohne böse Überraschungen.',
+      'craft.c1k': '01 · Ausrüstung',
+      'craft.c1b': 'Alles an Bord',
+      'craft.s1': 'Profi-Bits &amp; Bohrer',
+      'craft.s2': 'Beton- &amp; Ziegeldübel',
+      'craft.s3': 'Rigips- &amp; Hohlraum',
+      'craft.s4': 'Platten-Zuschnitt',
+      'craft.c1t': 'Komplett ausgerüstet – ohne Baumarkt-Pause',
+      'craft.c1d': 'Ein fehlender Spezialbohrer oder zu schwache Standard-Dübel legen viele Montagen lahm. Ich komme mit komplettem Profi-Werkzeug, Führungsschiene für Laminat- &amp; Massivholzplatten und abgestimmten Marken-Dübeln direkt zu Ihnen.',
+      'craft.c2k': '02 · Zertifiziert',
+      'craft.c2h': 'Geprüft',
+      'craft.c2s': 'Dichtheitstest inkl.',
+      'craft.c2t': 'Wasseranschluss aus einer Hand',
+      'craft.c2d': 'Spüle, Armatur, Niederdruck-Boiler, Siphon, Geschirrspüler und Waschmaschine schließe ich fachgerecht an vorhandene Eckventile an und prüfe direkt auf Dichtheit.',
+      'craft.c3k': '03 · Mechanik',
+      'craft.c3b': 'Soft-Close',
+      'craft.c3t': 'Türen &amp; Auszüge eingestellt',
+      'craft.c3d': 'Zum Schluss stelle ich Scharniere, Fronten und Schubladen ruhig und gleichmäßig ein – damit alles leicht gleitet und nichts klemmt oder schleift.',
+      'craft.c4k': '04 · Wand-Check',
+      'craft.c4b': 'Leitungssucher',
+      'craft.c4s': 'Bohrpunkt geprüft',
+      'craft.c4t': 'Leitungen prüfen, sicher befestigen',
+      'craft.c4d': 'Vor jedem Loch für Hängeschränke, PAX oder TV-Halterungen scanne ich die Wand nach Strom- und Wasserleitungen – für sicheren Halt im Alltag.',
+      'craft.c5k': '05 · Ordnung',
+      'craft.c5b': 'Besenrein',
+      'craft.c5t': 'Staub abgesaugt &amp; Kartons gefaltet',
+      'craft.c5d': 'Bohrstaub sauge ich direkt beim Arbeiten ab. Alle Kartonagen falte ich ordentlich zusammen und übergebe Ihren Raum sauber und bereit zum Einräumen.',
+      'craft.b1': 'Laminat &amp; Massivholz',
+      'craft.b2': 'Zertifiziertes Wasser &amp; 230V',
+      'craft.b3': 'Kein 400V-Starkstrom · Kein Stein/Granit · Keine Kernbohrung · Kein Transport',
+      'craft.cta': 'Zum Auftragsrechner',
+
+      /* Process & Prep Checklist */
+      'process.eyebrow': 'Ablauf',
+      'process.title': 'In drei Schritten zur fertigen Montage',
+      'process.lead': 'Klar, persönlich und planbar – von Ihrer ersten Nachricht bis zur gemeinsamen Abnahme.',
+      'process1.time': '~2 Min. Aufwand',
+      'process1.title': 'Auftragsbon oder Foto senden',
+      'process1.text': 'Stellen Sie oben Ihre Aufgaben zusammen oder schicken Sie einfach den IKEA-Plan bzw. Fotos per WhatsApp. Sie erhalten schnell ein klares Festpreis-Angebot.',
+      'process1.foot': 'Verbindlicher Festpreis vorab',
+      'process2.time': 'Am Wunschtermin',
+      'process2.title': 'Saubere Montage vor Ort',
+      'process2.text': 'Ich komme pünktlich mit komplettem Profi-Werkzeug, bohre staubarm mit Absaugung, justiere alle Türen &amp; Auszüge und prüfe Wasseranschlüsse auf Dichtheit.',
+      'process2.foot': '1:1 persönlich vom Gründer',
+      'process3.time': '0 € Vorkasse',
+      'process3.title': 'Abnahme &amp; Rechnung',
+      'process3.text': 'Wir prüfen gemeinsam alle Türen, Auszüge und Anschlüsse. Erst wenn alles sitzt, erhalten Sie Ihre ordentliche Rechnung (§ 35a EStG) – ohne Anzahlung.',
+      'process3.foot': 'Kostenlose Nachjustierung bei Bedarf',
+
+      'prep.title': 'Kurz-Check vor dem Termin (optional abhaken)',
+      'prep.i1t': 'Freie Arbeitsfläche',
+      'prep.i1d': 'Raum zugänglich &amp; Platz zum Auslegen der Pakete.',
+      'prep.i2t': '230V Strom &amp; Licht',
+      'prep.i2d': 'Steckdose für Säge, Sauger &amp; Ladegerät vorhanden.',
+      'prep.i3t': 'Pakete &amp; Plan da',
+      'prep.i3d': 'Lieferung komplett im Raum (IKEA-Plan griffbereit).',
+      'prep.i4t': 'Eckventile erreichbar',
+      'prep.i4d': 'Bei Wasseranschluss: Eckventile &amp; Abfluss frei.',
+
+      /* Quality & § 35a Tax Calculator */
+      'qual.eyebrow': 'Qualitätsversprechen',
+      'qual.title': 'Worauf Sie sich verlassen können',
+      'qual.lead': 'Keine erfundenen Bewertungszahlen – sondern vier verbindliche Zusagen und echte Steuerersparnis auf jeder Rechnung.',
+      'qual1.title': 'Festpreis vorab',
+      'qual1.text': 'Angebot = Endpreis. Keine Nachforderungen bei korrekt beschriebener Leistung.',
+      'qual2.title': 'Keine Vorkasse',
+      'qual2.text': 'Rechnung erst nach gemeinsamer Abnahme. Keine Anzahlung, kein Risiko.',
+      'qual3.title': 'Schnelle Antwort',
+      'qual3.text': 'In der Regel melde ich mich am selben Tag mit einem konkreten Vorschlag.',
+      'qual4.title': 'Ein Ansprechpartner',
+      'qual4.text': 'Von Ihrer WhatsApp-Nachricht bis zur fertigen Montage – kein Callcenter.',
+      'tax.title': '20 % direkt über die Steuer zurück',
+      'tax.text': 'Als Privatperson können Sie 20 % der Arbeits- &amp; Anfahrtskosten von der Einkommensteuer absetzen – ganz einfach mit meiner ordentlichen Rechnung per Überweisung.',
+      'tax.inputLbl': 'Beispiel-Auftrag (Arbeit + Anfahrt)',
+      'tax.resLbl': 'Möglicher Steuervorteil (20 %)',
+      'tax.effLbl': 'Effektiv nur ca.',
+      'tax.note': 'Gilt für Privathaushalte in Deutschland bei unbarer Zahlung (Überweisung) bis max. 1.200 € Steuerermäßigung/Jahr. Keine Steuerberatung.',
+
+      /* FAQ */
+      'faq.eyebrow': 'Häufige Fragen',
+      'faq.title': 'Klare Antworten vor dem Start',
+      'faq.lead': 'Alles zu Festpreis, Arbeitsplatten, zertifiziertem Wasseranschluss, IKEA-Systemen und Rechnung – ohne Kleingedrucktes.',
+      'faq.cardTitle': 'Ihre Frage ist nicht dabei?',
+      'faq.cardSpeed': 'Antwort meist in 2–4 Std.',
+      'faq.cardText': 'Schicken Sie mir kurz ein Foto vom Raum, vom Möbelstück oder Ihren IKEA-Plan – ich sage Ihnen direkt, was möglich ist und was es kostet.',
+      'faq.cardWa': 'Kurz per WhatsApp fragen',
+      'faq.cardCalc': 'Zum Auftragsrechner',
+      'faq.meta1': 'Unverbindlich',
+      'faq.meta2': 'Direkt mit Raphael',
+      'faq.search': 'Stichwort suchen … (z. B. Arbeitsplatte, Wasser, VÅGLIG, Steuer, Abbau)',
+      'faq.popular': 'Beliebt:',
+      'faq.hint2': 'Arbeitsplatte',
+      'faq.hintWater': 'Wasseranschluss',
+      'faq.hint3': 'Steuer § 35a',
+      'faq.hint4': 'Staubarm',
+      'faq.cat.all': 'Alle',
+      'faq.cat.preise': 'Preise &amp; Rechnung',
+      'faq.cat.montage': 'Küche &amp; Montage',
+      'faq.cat.ablauf': 'Termin &amp; Ablauf',
+      'faq.cat.garantie': 'Sicherheit &amp; Garantie',
       'faq.expandAll': 'Alle öffnen',
+
+      'faq.q1': 'Wie entsteht der Festpreis – und was kostet die Anfahrt?',
+      'faq.a1': 'Komplette Küchen rechne ich transparent nach Laufmetern (<strong>200 € / lfm</strong>), Möbel &amp; Wandmontagen nach klarem Richtwert (<strong>95 € / Std.</strong>, Reparatur <strong>75 € / Std.</strong>, reiner Abbau <strong>85 € / Std.</strong>; Mindestauftrag 95 €). Nach Ihrem Auftragsbon oder Foto erhalten Sie einen <strong>verbindlichen Festpreis vorab</strong>. Die Anfahrt (Hin- &amp; Rückfahrt) beträgt in <strong>Augsburg 0 €</strong>, im <strong>Umland (10–40 km) +25 €</strong> und in <strong>München &amp; Region +45 €</strong>.',
+      'faq.a1Link': 'Jetzt im Auftragsrechner zusammenstellen',
+      'faq.q2': 'Wann und wie zahle ich – kann ich die Montage von der Steuer absetzen?',
+      'faq.a2': 'Bezahlt wird <strong>erst nach gemeinsamer Abnahme</strong> – keine Vorkasse, keine Anzahlung. Sie erhalten eine ordentliche Rechnung und zahlen bequem <strong>bargeldlos per Überweisung, Kreditkarte oder PayPal</strong> (keine Barzahlung).',
+      'faq.a2Note': '<strong>Steuer-Tipp (§ 35a EStG):</strong> Bei unbarer Zahlung auf Rechnung können Privatpersonen 20 % der Arbeits- und Anfahrtskosten als haushaltsnahe Handwerkerleistung in der Einkommensteuererklärung geltend machen.',
+      'faq.q3': 'Sind Profi-Werkzeug, Wand-Scan und Dübel im Preis enthalten?',
+      'faq.a3': 'Ja. Ich bringe mein komplettes Profi-Werkzeug, Leitungssucher, Laser und Marken-Dübel für Beton &amp; Ziegel mit. Die sichere Wandverankerung bei PAX, Hängeschränken und TV-Halterungen ist direkt dabei. Nur bei Rigips/Trockenbau-Hohlraumdübeln (bei Hängeschränken +15 € Pauschale) oder sehr bröckeligem Altbau-Putz stimmen wir das Spezialmaterial vorab transparent ab.',
+      'faq.q4': 'Welche Marken montieren Sie – auch IKEA METOD mit Fremd-Geschirrspüler?',
+      'faq.a4': 'Herstellerunabhängig: <strong>IKEA</strong> (METOD, PAX inkl. Schiebetüren &amp; Stehend-Aufbau, BESTÅ, PLATSA, MALM, HEMNES), Küchen von <strong>Nobilia, Nolte, Pino</strong> sowie Möbel von <strong>XXXLutz, Segmüller, Höffner, Home24 &amp; Westwing</strong>. Auch knifflige Kombinationen wie ein <strong>Fremd-Geschirrspüler in IKEA METOD (VÅGLIG / Gleitscharnier)</strong> oder ungebohrte IKEA-Griffe setze ich sauber um.',
+      'faq.q5': 'Schneiden Sie Arbeitsplatten zu &amp; schließen Wasser und Geräte an?',
+      'faq.a5': 'Ja – ich übernehme den Zuschnitt von <strong>Laminat- &amp; Massivholzplatten</strong> (Alt → Neu, Fensterbank-Einlauf, Ausklinkungen, Spüle, Kochfeld, Bora, 35 mm Hahnloch), den <strong>zertifizierten Wasseranschluss mit Dichtheitstest</strong> (Spüle, Armatur, Niederdruck-Boiler, Siphon, Geschirrspüler, Waschmaschine) sowie <strong>steckerfertige 230V-Geräte</strong>.',
+      'faq.a5Note': '<strong>Klare Grenzen:</strong> 400V-Starkstrom (Herd/Backofen), Gasleitungen, feste Unterputz-Wasserumbauten, Granit-/Stein-/Keramikplatten, Mauer-Kernbohrungen sowie Möbeltransporte bleiben beim jeweiligen Fachbetrieb.',
+      'faq.a5Link': 'Alle Arbeitsplatten- &amp; Wasseroptionen ansehen',
+      'faq.q6': 'Wie sauber arbeiten Sie – und nehmen Sie Kartons oder Altmöbel mit?',
+      'faq.a6': 'Beim Bohren und Sägen arbeite ich mit <strong>direkter Staubabsaugung (staubarm)</strong> und übergebe Ihren Raum besenrein. Alle Kartonagen falte ich ordentlich zusammen. Auf Wunsch können Sie die <strong>Verpackungs- &amp; Kartonentsorgung (+90 €)</strong> direkt im Auftragsrechner dazubuchen. <strong>Hinweis:</strong> Reiner Möbel-/Küchen-Abbau (85 € / Std.) erfolgt immer ohne Altmöbel-Abfuhr und ohne Umzugstransport.',
+      'faq.q7': 'Wie schnell bekomme ich einen Termin – auch abends oder samstags?',
+      'faq.a7': 'Sie erhalten meist innerhalb von 24 Stunden ein Angebot mit konkreten Terminvorschlägen – kleinere Montagen klappen in Augsburg oft noch <strong>in derselben Woche</strong>. Regulär montiere ich Mo–Fr von 18:00 bis 20:00 Uhr; <strong>Samstagstermine</strong> sind auf Wunsch mit Wochenend-Pauschale (<strong>+60 €</strong>) möglich.',
+      'faq.q8': 'Was muss ich vorbereiten – und was, wenn meine Lieferung sich verspätet?',
+      'faq.a8': 'Bitte sorgen Sie für freien Zugang, ausreichend Fläche zum Auslegen der Pakete, eine 230V-Steckdose und idealerweise eine Parkmöglichkeit in der Nähe. <strong>Lieferung verzögert sich?</strong> Kein Problem – bis 24 Stunden vor dem Termin verschieben wir kostenlos auf ein neues Datum.',
+      'faq.q9': 'Was passiert, wenn beim Auspacken ein Herstellerteil fehlt oder beschädigt ist?',
+      'faq.a9': 'Ich dokumentiere den Mangel sofort per Foto für Ihre Reklamation beim Händler und baue alles auf, was ohne das Fehlteil sicher möglich ist. Sobald das Ersatzteil geliefert wurde, vereinbaren wir unkompliziert einen kurzen Nachtermin zur Fertigstellung.',
+      'faq.q10': 'Wie läuft die Abnahme – und was gilt bei berechtigter Beanstandung?',
+      'faq.a10': 'Am Ende prüfen wir gemeinsam alle Türen, Auszüge, Befestigungen und Wasseranschlüsse. Sollte sich danach bei meiner Montageleistung noch etwas setzen oder klemmen, komme ich <strong>kostenlos nach und justiere nach</strong>. Die Gewährleistung gilt für die Montageleistung, nicht für Material- oder Herstellerfehler.',
+      'faq.emptyTitle': 'Keine passende Antwort gefunden',
+      'faq.empty': 'Schicken Sie Ihre Frage direkt per WhatsApp – ich antworte persönlich.',
+      'faq.emptyBtn': 'Diese Frage per WhatsApp stellen',
+
+      /* Closing CTA */
+      'cta.kicker': 'Augsburg · Umland · München · Termine frei',
+      'cta.title': 'Bereit für eine Montage, die sitzt?',
+      'cta.text': 'Stellen Sie Ihre Aufgaben wie auf einer Einkaufsliste zusammen oder schicken Sie einfach Ihren IKEA-Plan per WhatsApp – schnell, fair und ohne Vorkasse.',
+      'cta.btn1': 'Auftragsbon zusammenstellen',
+      'cta.btn2': 'Plan per WhatsApp senden',
+      'cta.t1': 'Festpreis vorab',
+      'cta.t2': 'Keine Vorkasse',
+      'cta.t3': 'Rechnung (§ 35a EStG)',
+      'cta.t4': 'Direkt mit Raphael',
+
+      /* Footer (Complete live DE translation) */
+      'footer.brandsKicker': 'Herstellerunabhängige Montage · Erfahrung mit allen gängigen Marken',
+      'footer.brandsCount': '25+ Möbel- &amp; Küchensysteme',
+      'footer.brandsDisclaimer': 'Unabhängiger Montageservice: Alle genannten Marken- und Herstellernamen sind Eigentum der jeweiligen Rechteinhaber und dienen ausschließlich der Beschreibung unserer herstellerunabhängigen Montageleistungen.',
+      'footer.statusOpen': 'Jetzt erreichbar',
+      'footer.statusAway': 'Aktuell außer Haus · WhatsApp 24/7',
+      'footer.desc': 'Küchen- und Möbelmontage ab Augsburg in alle Richtungen bis München. Festpreis vorab, zertifizierter Wasseranschluss, staubarm und 1:1 persönlich montiert.',
+      'footer.payTitle': 'Bezahlung nach Abnahme',
+      'footer.noCash': '🚫 Keine Barzahlung',
+      'footer.payBill': 'Rechnung (Überweisung)',
+      'footer.payCard': 'Kreditkarte',
+      'footer.payTax': '✓ 100 % bargeldlos &amp; mit ordentlicher Rechnung – direkt steuerlich absetzbar (§ 35a EStG).',
+      'footer.col4': 'Direktkontakt',
+      'footer.reply24': 'Antwort &lt; 24 h',
+      'footer.waSub': 'Schnellster Weg · Fotos &amp; IKEA-Plan senden',
+      'footer.phoneSub': 'Anrufen · Rückruf möglich',
+      'footer.mailSub': 'Für PDF-Pläne, Angebote &amp; Anfragen',
+      'footer.hours': 'Mo – Fr · 18:00 – 20:00 Uhr',
+      'footer.hoursSub': 'Samstagstermine auf Anfrage (+60 €) · Keine Vorkasse',
+      'footer.colArea': 'Einsatzgebiet',
+      'footer.baseShort': 'Standort Augsburg',
+      'footer.z1Label': 'Augsburg &amp; Nahbereich',
+      'footer.freeTravel': '0 € Anfahrt',
+      'footer.z2Label': 'Umland (10–40 km · alle R.)',
+      'footer.z3Label': 'München &amp; Region',
+      'footer.areaNote': 'Tippen Sie eine Zone an, um sie direkt in den Auftragsrechner zu übernehmen. Pauschale gilt immer für Hin- &amp; Rückfahrt.',
+      'footer.col1': 'Leistungen &amp; Preise',
+      'footer.link.kueche': 'Küchenmontage komplett',
+      'footer.link.platte': 'Arbeitsplatten &amp; Zuschnitte',
+      'footer.link.bad': 'Wasser, Silikon &amp; Rückwand',
+      'footer.link.diy': 'Hängeschränke, Haube &amp; DIY',
+      'footer.link.pax': 'IKEA PAX, OTTO, JYSK &amp; Möbel',
+      'footer.link.wand': 'TV, Akustikwand &amp; Bad',
+      'footer.link.repair': 'Reparatur &amp; Nachjustierung',
+      'footer.link.demontage': 'Nur Demontage (o. Transport)',
+      'footer.col2': 'Übersicht',
+      'footer.link.calc': 'Auftragsrechner',
+      'footer.link.coverage': 'Einsatzgebiet &amp; Anfahrt',
+      'footer.link.ba': 'Arbeitsweise &amp; Standard',
+      'footer.link.process': 'Ablauf &amp; Vorbereitung',
+      'footer.link.quality': 'Qualität &amp; § 35a Steuer-Tipp',
+      'footer.link.faq': 'Häufige Fragen (FAQ)',
+      'footer.colScope': 'Klare Grenzen &amp; Datenschutz',
+      'footer.boundsTitle': 'Leistungsgrenzen',
+      'footer.boundsText': 'Kein 400V-Starkstrom, kein Gas, kein Naturstein/Granit, keine Kernbohrungen und kein Möbeltransport.',
+      'footer.privTitle': '🔒 Kein Tracking · 100 % lokal',
+      'footer.privText': 'Diese Website setzt keine Werbe-Cookies. Ihr Auftragsbon wird nur lokal auf Ihrem Gerät gespeichert.',
+      'footer.resetLocal': 'Lokale Browser-Daten löschen',
+      'footer.colLegal': 'Rechtliches (DE)',
+      'footer.link.impressum': 'Impressum',
+      'footer.link.datenschutz': 'Datenschutzerklärung',
+      'footer.link.agb': 'AGB &amp; Montagebedingungen',
+      'footer.link.widerruf': 'Widerrufsbelehrung',
+      'footer.link.agbShort': 'AGB',
+      'footer.link.widerrufShort': 'Widerruf',
+      'footer.priceLegal': 'Preisangaben sind unverbindliche Endpreise (Richtwerte) inkl. gesetzlicher MwSt. bzw. ohne Ausweis der Umsatzsteuer gemäß § 19 UStG (Kleinunternehmerregelung) – maßgeblich ist das individuelle Festpreis-Angebot.',
+      'footer.cashlessLegal': 'Abrechnung ausschließlich bargeldlos (Rechnung/Überweisung, Kreditkarte oder PayPal).',
+      'footer.bottomNote': 'Augsburg, Umland &amp; München',
+
+      /* Modals, Toasts & Floating Pill */
       'toast.copied': 'Kopiert',
       'toast.listCopied': 'Auftragsliste kopiert',
       'toast.zoneApplied': 'Anfahrtszone übernommen',
@@ -64,11 +555,11 @@
       'modal.addLbl': 'Zum Bon hinzufügen',
       'modal.calc': 'Zum Rechner',
       'modal.close': 'Schließen',
-      'float.label': 'Positionen',
-      'footer.statusOpen': 'Jetzt erreichbar',
-      'footer.statusAway': 'Aktuell außer Haus · WhatsApp 24/7'
+      'float.label': 'Positionen'
     },
+
     en: {
+      /* Accessibility & Navigation */
       'a11y.skip': 'Skip to main content',
       'nav.services': 'Services',
       'nav.calc': 'Pricing',
@@ -80,42 +571,523 @@
       'nav.ctaLong': 'Calculate price',
       'bar.call': 'Call',
       'bar.book': 'Quote',
+
+      /* Hero */
+      'hero.badge': 'Augsburg · Surrounding Area · Munich',
+      'hero.badgeSlot': 'Slots available',
+      'hero.h1': 'Kitchens &amp; Furniture.<br />Cleanly <span class="accent-word">assembled</span>.',
+      'hero.lead': 'You order — I handle the installation. Reliable kitchen, countertop, and furniture assembly at a transparent fixed price, done personally by me.',
       'hero.cta1': 'Build order sheet',
       'hero.cta2': 'Send plan via WhatsApp',
-      'mk.clear': 'Clear',
-      'mk.item.add': 'Add',
-      'mk.item.added': 'Selected',
+      'hero.quickLink': 'Or jump straight to a quick quote',
+      'hero.proof1': '0 € travel in Augsburg',
+      'hero.proofWater': 'Certified water hookup',
+      'hero.proof2': 'Cashless (Invoice, Card, PayPal)',
+      'hero.proof3': '20% tax deduction (§ 35a EStG)',
+      'hero.chatSub': 'Direct contact · No call center',
+      'hero.msgIn': 'Hi Raphael, our new IKEA kitchen and a PAX wardrobe arrive in Augsburg next week. Do you still have availability?',
+      'hero.msgFile': 'kitchen_plan_photo.jpg',
+      'hero.msgOut': 'Hi! Sure, thanks for the photo — I will calculate it shortly and send your fixed quote today. Thursday works great.',
+      'hero.f1': 'Send plan / photo',
+      'hero.f2': 'Fixed price locked',
+      'hero.f3': 'Cleanly installed',
+      'hero.r1k': 'Kitchen',
+      'hero.r1s': 'Fixed meter rate',
+      'hero.r2k': 'Furniture &amp; PAX',
+      'hero.r2s': 'IKEA, OTTO, JYSK',
+      'hero.r3k': 'Water',
+      'hero.r3v': 'Certified',
+      'hero.r3s': 'Incl. leak test',
+
+      /* Founder */
+      'founder.name': 'Raphael · Founder &amp; Installer',
+      'founder.role': 'Augsburg &amp; Munich',
+      'founder.text': 'One point of contact from your first message to final handover. No call center, no subcontractors — I assemble personally on site so you know exactly who is at your door.',
+      'founder.p1': 'Pro tools &amp; wall anchors included',
+      'founder.p2': '0 € upfront',
+      'founder.p3': 'Cashless invoice',
+      'founder.badge': '1:1 · direct',
+      'founder.btn': 'Message directly',
+
+      /* Services Grid */
+      'svc.eyebrow': 'Services',
+      'svc.title': 'What I assemble for you — complete or single tasks',
+      'svc.lead': 'From full fitted kitchen builds by the meter and custom worktop cuts to individual finishing tasks for DIY builders. Tap any category to inspect options &amp; prices.',
+      'filter.all': 'All',
+      'filter.kueche': 'Kitchen, Worktop &amp; Water',
+      'filter.moebel': 'Furniture &amp; PAX',
+      'filter.wand': 'Wall &amp; Bath',
+      'filter.service': 'Repair &amp; Teardown',
+      'filter.gewerbe': 'Office &amp; Garden',
+      'svc.badgeMeter': 'Per meter',
+      'svc.badgeNewUsed': 'New &amp; Pre-owned',
+      'svc.badgeSwap': 'Old → New',
+      'svc.badgeWater': 'Water certified',
+      'svc.badgeDiy': 'For DIY builders',
+      'svc.badgeModular': 'No forced bundle',
+      'svc.badgeFlex': 'Home &amp; Commercial',
+      'svc.tag.moebel': 'Furniture',
+      'svc.tag.wand': 'Wall &amp; Drilling',
+      'svc.tag.bad': 'Bath &amp; Water',
+      'svc.tag.service': 'Small job',
+      'svc.tag.abbau': 'Teardown only',
+      'svc.tag.gewerbe': 'Office &amp; Commercial',
+      'svc.tag.aussen': 'Garden &amp; Balcony',
+      'svc.from': 'from',
+      'svc.min1h': 'from 1 hr',
+      'svc.openOpt': 'Pick options',
+
+      'svc1.title': 'Complete Kitchen Installation',
+      'svc1.text': 'Fitted kitchens from IKEA METOD, Nobilia, Nolte, Pino, or pre-owned kitchens — transparently priced per running meter instead of open-ended hourly billing.',
+      'svc1.c1': 'Cabinets, fronts, handles &amp; plinths',
+      'svc1.c2': 'Islands, tall towers &amp; LeMans corners',
+      'svc1.c3': 'Combine water, appliances &amp; custom cuts',
+      'svc1.c4': 'No 400V high-voltage electrical hookups',
+      'svc1.dur': 'from 1 running meter',
+
+      'svc2.title': 'Countertop Swap &amp; Custom Cutouts',
+      'svc2.text': 'Old worktop out, new laminate or solid-wood top in: window-sill integration, pipe-box notches, corner joints, Bora &amp; 35 mm tap holes.',
+      'svc2.p1': 'Window sill / pipe box',
+      'svc2.p2': 'Sink, hob &amp; Bora',
+      'svc2.p3': 'No stone / granite',
+
+      'svc3.title': 'Water Hookup, Silicone &amp; Backsplash',
+      'svc3.text': 'Leak-tested connections for sinks, faucets, low-pressure water heaters, siphons, dishwashers &amp; washing machines plus silicone seals &amp; backsplash panels.',
+      'svc3.p1': 'Sink, boiler &amp; dishwasher',
+      'svc3.p2': 'Silicone &amp; wall trim',
+      'svc3.p3': 'Backsplash + outlets',
+
+      'svc4.title': 'Wall Cabinets, Range Hood, Appliances &amp; Finish',
+      'svc4.text': 'Already built your base cabinets yourself? Pick only the tricky finishing tasks — by cabinet width, wall type, extractor hood &amp; built-in appliance.',
+      'svc4.c1': 'Wall cabinets 40–100 cm &amp; lift-up units',
+      'svc4.c2': 'Range hood (recirculating / ducted)',
+      'svc4.c3': 'Built-in fridge &amp; VÅGLIG dishwasher front',
+      'svc4.c4': 'Handle drilling, filler strips &amp; 230V LED',
+      'svc4.dur': 'Only what is left',
+
+      'svc5.title': 'IKEA &amp; System Furniture',
+      'svc5.text': 'PAX wardrobes incl. sliding doors, KOMPLEMENT interior organizers &amp; upright builds, BESTÅ, MALM, PLATSA, HEMNES &amp; KALLAX.',
+      'svc5.p1': 'PAX &amp; sliding doors',
+      'svc5.p2': 'ÖVERSIDAN LED',
+      'svc5.p3': 'Wall anchors incl.',
+
+      'svc6.title': 'Beds, Kids &amp; Living Room',
+      'svc6.text': 'Box-spring &amp; gas-lift storage beds, sliding-door wardrobes, loft beds, sectionals &amp; living walls from XXXLutz, Segmüller, Höffner &amp; Home24.',
+      'svc6.p1': 'Box-spring &amp; storage beds',
+      'svc6.p2': 'Living wall &amp; sofa',
+      'svc6.p3': 'All furniture stores',
+
+      'svc7.title': 'TV Mounts, Acoustic Panels, Curtains &amp; Shelves',
+      'svc7.text': 'Full-motion TV mounts, wood slat acoustic panels incl. socket cutouts, concrete-ceiling curtain rails, pleated blinds, mirrors &amp; baby safety gates.',
+      'svc7.p1': 'Acoustic panels',
+      'svc7.p2': 'TV &amp; soundbar',
+      'svc7.p3': 'Anti-tip &amp; safety gates',
+
+      'svc8.title': 'Bathroom Furniture &amp; Mirror Cabinets',
+      'svc8.text': 'Vanity cabinets, tall bath units, mirror cabinets &amp; space-saving siphons — crack-free tile drilling or renter-friendly no-drill adhesive mounting.',
+      'svc8.p1': 'Vanity &amp; mirror cabinet',
+      'svc8.p2': 'No-drill adhesive option',
+      'svc8.p3': 'Space-saving siphon',
+
+      'svc9.title': 'Repair &amp; Fine Adjustment',
+      'svc9.text': 'Realign sagging PAX or kitchen doors, rescue ripped-out hinges with steel repair plates, replace drawer runners &amp; stabilize wobbly beds.',
+      'svc9.p1': 'Hinge plate rescue',
+      'svc9.p2': 'Door alignment',
+      'svc9.p3': 'Handle refresh',
+
+      'svc10.title': 'Furniture &amp; Kitchen Disassembly',
+      'svc10.text': 'Careful on-site teardown for moves, second-hand resale, or bulky-waste prep — all screws &amp; hardware neatly bagged and labeled.',
+      'svc10.p1': 'No transport / haul-away',
+      'svc10.p2': 'Labeled hardware',
+      'svc10.p3': 'Kitchen &amp; PAX',
+
+      'svc11.title': 'Office, Home Office &amp; Workstations',
+      'svc11.text': 'Electric sit-stand desks (incl. custom tabletops), monitor arms, clean under-desk cable management, cable grommets &amp; filing cabinets.',
+      'svc11.c1': 'Electric sit-stand desks',
+      'svc11.c2': 'Cable trays &amp; monitor arms',
+      'svc11.c3': 'Filing cabinets &amp; whiteboards',
+      'svc11.c4': 'Evening or Saturday slots available',
+
+      'svc12.title': 'Garden, Gas Grill &amp; Outdoor',
+      'svc12.text': 'Weber/Napoleon gas grills, patio lounges, garden sheds, gazebos, raised beds, balcony privacy screens &amp; cantilever umbrellas — built solid.',
+      'svc12.p1': 'Gas grill assembly',
+      'svc12.p2': 'Sheds &amp; gazebos',
+      'svc12.p3': 'Lounge &amp; raised beds',
+
+      'svc.certTitle': 'Certified Water Hookup with Leak Test',
+      'svc.certText': 'Professional connection of sinks, faucets, low-pressure water heaters, siphons, dishwashers, and washing machines to existing shut-off valves — leak-tested and also bookable standalone for DIY builders.',
+      'svc.limitTitle': 'Clear Boundaries: No High-Voltage, No Stone, No Transport',
+      'svc.limitText': 'I connect plug-in 230V appliances. 400V three-phase wiring (ovens/hobs), gas lines, granite/stone worktops, masonry core drilling, and furniture transport remain with licensed specialists.',
+      'svc.customTitle': 'Multi-room combination or custom request?',
+      'svc.customText': 'Send a quick photo, your IKEA plan, or shopping list via WhatsApp — you will receive a fair fixed price promptly.',
+      'svc.customWa': 'Send photo via WhatsApp',
+      'svc.customBtn': 'Build your own list below',
+
+      /* Configurator & Receipt */
+      'mk.eyebrow': 'Order Calculator · Shopping List',
+      'mk.title': 'Pick only what you truly need',
+      'mk.lead': 'Just like a grocery list: nothing is pre-selected. Open only the drawers that match your project, check off individual tasks, and send your order sheet directly via WhatsApp.',
+      'mk.searchPh': 'Find any task instantly … (e.g. window sill, tap hole, Bora, VÅGLIG, acoustic, PAX, boiler)',
+      'mk.presetLbl': 'Quick start:',
+      'mk.pre1': 'Countertop Old → New',
+      'mk.pre2': 'DIY Builder Finish',
+      'mk.pre3': '3 m Kitchen + Water',
+      'mk.pre4': 'Move-in: PAX + Bed + TV',
+      'mk.pre5': 'Acoustic Wall + Bath',
+      'mk.flTitle': 'IKEA plan, kitchen drawing, or photos already ready?',
+      'mk.flText': 'No need to click every single item — send your plan directly via WhatsApp for a fast fixed quote.',
+      'mk.flBtn': 'Send plan',
+      'mk.aisleLbl': '01 · Choose area (freely combinable)',
+      'mk.a.kueche': 'Full kitchen',
+      'mk.a.platte': 'Countertop &amp; cuts',
+      'mk.as.platte': 'Old → New · Custom shapes',
+      'mk.a.wasser': 'Water, silicone &amp; wall',
+      'mk.as.wasser': 'Certified · Boiler · Dishwasher',
+      'mk.a.diy': 'Cabinets, appliances &amp; DIY',
+      'mk.as.diy': 'Hood · Fridge · LED',
+      'mk.a.moebel': 'Furniture, PAX, office &amp; garden',
+      'mk.a.wand': 'TV, wall, bath, repair &amp; teardown',
+      'mk.as.wand': '75–95 € · no transport',
+      'mk.stageLbl': '02 · Open drawers &amp; check off tasks',
       'mk.expandAll': 'Expand all',
       'mk.collapseAll': 'Collapse all',
       'mk.searchResults': 'results for',
-      'mk.sendWa': 'Send via WhatsApp',
-      'mk.btnCopy': 'Copy',
+      'mk.conflictText': '<strong>Tip (avoid double-paying):</strong> Standard wall cabinets, handles &amp; plinths are already included in your full kitchen installation (200 €/m) — only add extras like appliances, range hood, water hookup, or custom cuts here.',
+      'mk.receiptSub': 'ORDER SHEET · RM-2026',
+      'mk.clear': 'Clear',
+      'mk.empty': 'Nothing in your sheet yet — open a drawer on the left and tap <strong>+</strong> on the tasks you need.',
+      'mk.minTitle': 'Minimum order 95 €:',
+      'mk.minText': 'A 95 € minimum labor charge applies below 95 € (plus travel) — feel free to combine a second small task.',
+      'mk.zoneLbl': 'Travel zone (round trip)',
+      'mk.z.umland': '<svg class="ico" style="width:.9em;height:.9em;vertical-align:-.1em;margin-right:2px" aria-hidden="true"><use href="#i-route"/></svg>Surrounding',
+      'mk.z.muc': '<svg class="ico" style="width:.9em;height:.9em;vertical-align:-.1em;margin-right:2px" aria-hidden="true"><use href="#i-building"/></svg>Munich',
+      'mk.extraLbl': 'Optional extras',
+      'mk.ex.trash': '<svg class="ico" style="width:.95em;height:.95em;vertical-align:-.15em;margin-right:4px" aria-hidden="true"><use href="#i-recycle"/></svg>Packaging disposal',
+      'mk.ex.sat': '<svg class="ico" style="width:.95em;height:.95em;vertical-align:-.15em;margin-right:4px" aria-hidden="true"><use href="#i-calendar"/></svg>Saturday slot',
+      'mk.detToggle': '<svg class="ico" style="width:.95em;height:.95em;vertical-align:-.15em;margin-right:4px" aria-hidden="true"><use href="#i-clipboard"/></svg>Add project details (optional)',
+      'mk.det.plan': 'Plan / photos ready?',
+      'mk.det.p1': '<svg class="ico" style="width:.9em;height:.9em;vertical-align:-.12em;margin-right:3px" aria-hidden="true"><use href="#i-clipboard"/></svg>IKEA plan / PDF',
+      'mk.det.p2': '<svg class="ico" style="width:.9em;height:.9em;vertical-align:-.12em;margin-right:3px" aria-hidden="true"><use href="#i-camera"/></svg>Photos ready',
+      'mk.det.p3': 'Not yet',
+      'mk.det.floor': 'Floor &amp; access',
+      'mk.det.elev': 'Elevator available?',
+      'mk.det.yes': 'Yes',
+      'mk.det.no': 'No',
+      'mk.det.time': 'Preferred timeframe',
+      'mk.det.t1': 'This week',
+      'mk.det.t2': 'Next week',
+      'mk.det.t3': 'Flexible',
+      'mk.det.brand': 'Brand / manufacturer',
+      'mk.det.other': 'Other',
+      'mk.det.city': 'ZIP / City',
+      'mk.det.cityPh': 'e.g. 86150 Augsburg',
+      'mk.det.note': 'Short note',
+      'mk.det.notePh': 'e.g. Tuesday from 6 PM, older building with uneven wall',
+      'mk.totalLbl': 'Estimate',
+      'mk.note': 'Non-binding estimate · Binding fixed quote after brief review · 0 € upfront · Invoice (§ 35a EStG)',
+      'mk.sendWa': 'Send request via WhatsApp',
       'mk.btnPreview': 'Preview',
+      'mk.btnCopy': 'Copy',
       'mk.previewTitle': 'Message preview',
+      'mk.item.add': 'Add',
+      'mk.item.added': 'Selected',
+
+      /* Coverage Area (0–10 / 10–40 / 40–80 km) */
+      'cov.eyebrow': 'Coverage Area &amp; Travel',
+      'cov.title': 'From Augsburg in all directions — up to Munich',
+      'cov.lead': 'In Augsburg and the immediate area (0–10 km), travel is completely free. For surrounding towns in all directions as well as Munich, fair flat round-trip travel fees apply.',
+      'cov.checkLabel': 'ZIP &amp; City Checker',
+      'cov.baseTag': 'Base: Augsburg',
+      'cov.checkPh': 'Enter ZIP or town (e.g. 86150, Munich, Landsberg)',
+      'cov.checkBtn': 'Check',
+      'cov.examples': 'Examples:',
+      'cov.resBook': 'Start fixed quote',
+      'cov.resCalc': 'Apply to calculator',
+      'cov.resWa': 'Ask via WhatsApp',
+      'cov.leg1': '0–10 km · 0 €',
+      'cov.leg2': '10–40 km · +25 €',
+      'cov.leg3': '40–80 km · +45 €',
+      'cov.tab1.name': 'Augsburg',
+      'cov.tab1.km': '0 – 10 km',
+      'cov.tab2.name': 'Surrounding (all dir.)',
+      'cov.tab2.km': '10 – 40 km',
+      'cov.tab3.name': 'Munich &amp; Region',
+      'cov.tab3.km': '40 – 80 km',
+      'cov.feeLbl': 'Travel',
+      'cov.roundTrip': 'Round trip',
+      'cov.response': 'Reply within 24 h',
+      'cov.toCalc': 'Select in calculator',
+      'cov.select': 'Start request',
+      'cov.dirN': 'North',
+      'cov.dirE': 'East (toward A8)',
+      'cov.dirS': 'South',
+      'cov.dirW': 'West',
+
+      'cov.p1.title': 'Augsburg &amp; immediate area (0 – 10 km)',
+      'cov.p1.desc': 'Our home base — travel, tool transport, and parking are 100% included in your fixed quote.',
+      'cov.p1.sub': 'Included',
+      'cov.p1.d1t': 'Augsburg City',
+      'cov.p1.d1': 'Innenstadt, Lechhausen, Göggingen, Haunstetten, Pfersee, Kriegshaber, Oberhausen, Hochzoll',
+      'cov.p1.d2t': 'North &amp; West',
+      'cov.p1.d2': 'Gersthofen, Neusäß, Stadtbergen, Diedorf, Gessertshausen, Täfertingen',
+      'cov.p1.d3t': 'East',
+      'cov.p1.d3': 'Friedberg, Kissing, Affing, Dasing (close range)',
+      'cov.p1.d4t': 'South',
+      'cov.p1.d4': 'Königsbrunn, Bobingen, Inningen, Bergheim',
+      'cov.p1.note': '<strong>Fastest availability:</strong> Smaller builds (PAX, TV wall mounts, bath cabinets) can often be scheduled in Augsburg within the same week.',
+
+      'cov.p2.title': 'Surrounding Area · All Directions (10 – 40 km)',
+      'cov.p2.desc': 'Whether north, south, east, or west of Augsburg — one fair flat fee covers the entire round trip.',
+      'cov.p2.d1': 'Meitingen, Wertingen, Donauwörth, Mertingen, Aichach, Schrobenhausen (South)',
+      'cov.p2.d2': 'Mering, Adelzhausen, Odelzhausen, Fürstenfeldbruck (FFB), Olching, Dachau',
+      'cov.p2.d3': 'Schwabmünchen, Untermeitingen, Kaufering, Landsberg am Lech, Buchloe',
+      'cov.p2.d4': 'Zusmarshausen, Dinkelscherben, Burgau, Jettingen-Scheppach, Krumbach',
+      'cov.p2.note': '<strong>Flat fee instead of a mileage meter:</strong> The +25 € applies once per visit — regardless of traffic or job duration.',
+
+      'cov.p3.title': 'Munich &amp; Metro Region (40 – 80 km)',
+      'cov.p3.desc': 'Regularly on the A8 across all of Munich as well as Ulm, Ingolstadt, and Starnberg — predictable with a fixed travel fee.',
+      'cov.p3.d1t': 'Munich City',
+      'cov.p3.d1': 'All districts: Pasing, Laim, Schwabing, Neuhausen, Sendling, Bogenhausen, Trudering',
+      'cov.p3.d2t': 'Munich Suburbs',
+      'cov.p3.d2': 'Germering, Puchheim, Starnberg, Gauting, Unterhaching, Taufkirchen, Garching, Haar',
+      'cov.p3.d3t': 'West &amp; North',
+      'cov.p3.d3': 'Günzburg, Neu-Ulm, Ulm, Ingolstadt, Neuburg a. d. Donau',
+      'cov.p3.d4t': 'South &amp; over 80 km',
+      'cov.p3.d4': 'Kaufbeuren, Weilheim, Mindelheim · Larger kitchen projects over 80 km on request',
+      'cov.p3.note': '<strong>Fairly priced:</strong> The +45 € covers the full round trip from Augsburg with the tool van — no hourly traffic surcharge.',
+
+      'cov.pol1t': 'Flat fee = Round trip',
+      'cov.pol1': 'No mileage meter, no traffic surcharge. Your travel fee is locked upfront in your quote.',
+      'cov.pol2t': 'Augsburg completely 0 €',
+      'cov.pol2': 'Within Augsburg city &amp; immediate area (0–10 km) we charge zero transport fees.',
+      'cov.pol3t': 'Tax-deductible (§ 35a EStG)',
+      'cov.pol3': 'Travel costs are itemized separately on your invoice — 20% deductible when paid by bank transfer.',
+
+      /* Craft Architecture */
+      'craft.eyebrow': 'How I Work',
+      'craft.title': 'Thoughtfully prepared, cleanly handed over',
+      'craft.lead': 'Five standards that come included on every job — realistic, transparent, and with zero unpleasant surprises.',
+      'craft.c1k': '01 · Equipment',
+      'craft.c1b': 'Everything on board',
+      'craft.s1': 'Pro bits &amp; drills',
+      'craft.s2': 'Concrete &amp; brick anchors',
+      'craft.s3': 'Drywall &amp; cavity anchors',
+      'craft.s4': 'Worktop track-saw',
+      'craft.c1t': 'Fully equipped — no hardware-store delays',
+      'craft.c1d': 'A missing drill bit or weak stock anchors stall many builds. I arrive with full professional tools, a track-saw rail for laminate &amp; solid wood tops, and matched brand-name wall anchors.',
+      'craft.c2k': '02 · Certified',
+      'craft.c2h': 'Tested',
+      'craft.c2s': 'Leak test incl.',
+      'craft.c2t': 'Water hookup from one source',
+      'craft.c2d': 'I connect sinks, faucets, low-pressure water heaters, siphons, dishwashers, and washing machines to existing shut-off valves and perform a full leak test on site.',
+      'craft.c3k': '03 · Mechanics',
+      'craft.c3b': 'Soft-Close',
+      'craft.c3t': 'Doors &amp; drawers precision-tuned',
+      'craft.c3d': 'At the end I align every hinge, front, and drawer runner evenly so everything glides smoothly and nothing rubs or sticks.',
+      'craft.c4k': '04 · Wall Scan',
+      'craft.c4b': 'Stud &amp; pipe finder',
+      'craft.c4s': 'Drill point verified',
+      'craft.c4t': 'Scan walls first, anchor safely',
+      'craft.c4d': 'Before drilling a single hole for wall cabinets, PAX wardrobes, or TV mounts, I scan the wall for live wires and water pipes.',
+      'craft.c5k': '05 · Cleanliness',
+      'craft.c5b': 'Broom-clean',
+      'craft.c5t': 'Dust extracted &amp; boxes folded',
+      'craft.c5d': 'I extract drilling dust directly while working, fold all cardboard neatly, and hand over your room clean and ready to move into.',
+      'craft.b1': 'Laminate &amp; solid wood',
+      'craft.b2': 'Certified water &amp; 230V',
+      'craft.b3': 'No 400V high-voltage · No stone/granite · No core drilling · No transport',
+      'craft.cta': 'Open order calculator',
+
+      /* Process & Prep Checklist */
+      'process.eyebrow': 'Process',
+      'process.title': 'Three simple steps to a finished build',
+      'process.lead': 'Clear, personal, and predictable — from your first message to final inspection.',
+      'process1.time': '~2 min effort',
+      'process1.title': 'Send order sheet or photo',
+      'process1.text': 'Build your task list above or simply send your IKEA plan or photos via WhatsApp. You will receive a clear fixed-price quote promptly.',
+      'process1.foot': 'Binding fixed price upfront',
+      'process2.time': 'On your date',
+      'process2.title': 'Clean assembly on site',
+      'process2.text': 'I arrive on time with full pro tools, drill with dust extraction, align all doors &amp; drawers, and leak-test water connections.',
+      'process2.foot': '1:1 personally by the founder',
+      'process3.time': '0 € upfront',
+      'process3.title': 'Inspection &amp; invoice',
+      'process3.text': 'Together we check every door, drawer, and hookup. Only once everything fits do you receive your itemized invoice (§ 35a EStG) — zero deposit.',
+      'process3.foot': 'Free readjustment if needed',
+
+      'prep.title': 'Quick pre-appointment checklist (optional)',
+      'prep.i1t': 'Clear workspace',
+      'prep.i1d': 'Room accessible with space to lay out flat-pack boxes.',
+      'prep.i2t': '230V power &amp; light',
+      'prep.i2d': 'Working power outlet available for saws, vacuum &amp; chargers.',
+      'prep.i3t': 'Boxes &amp; plan on site',
+      'prep.i3d': 'Delivery complete inside the room (IKEA plan handy).',
+      'prep.i4t': 'Shut-off valves accessible',
+      'prep.i4d': 'For water hookups: angle valves &amp; drain pipe unobstructed.',
+
+      /* Quality & § 35a Tax Calculator */
+      'qual.eyebrow': 'Quality Promise',
+      'qual.title': 'What you can count on',
+      'qual.lead': 'No made-up review counts — just four binding commitments and real tax savings on every invoice.',
+      'qual1.title': 'Fixed price upfront',
+      'qual1.text': 'Quote = final price. No surprise add-ons when the scope matches your description.',
+      'qual2.title': 'Zero deposit',
+      'qual2.text': 'Invoice only after joint inspection. No upfront payment, zero risk.',
+      'qual3.title': 'Fast response',
+      'qual3.text': 'I usually reply the very same day with a concrete quote and date options.',
+      'qual4.title': 'One contact person',
+      'qual4.text': 'From your WhatsApp message to the finished build — no call center.',
+      'tax.title': 'Get 20% back on your income tax',
+      'tax.text': 'Private households in Germany can deduct 20% of labor &amp; travel costs from income tax — simply submit my itemized invoice paid via bank transfer.',
+      'tax.inputLbl': 'Sample order (labor + travel)',
+      'tax.resLbl': 'Potential tax credit (20%)',
+      'tax.effLbl': 'Effective net cost approx.',
+      'tax.note': 'Applies to private households in Germany paying cashlessly by bank transfer, up to 1,200 € tax credit/year. Not tax advice.',
+
+      /* FAQ */
+      'faq.eyebrow': 'FAQ',
+      'faq.title': 'Clear answers before you book',
+      'faq.lead': 'Everything about fixed pricing, countertops, certified water hookups, IKEA systems, and invoicing — no fine print.',
+      'faq.cardTitle': 'Question not listed?',
+      'faq.cardSpeed': 'Reply usually in 2–4 hrs',
+      'faq.cardText': 'Send a quick photo of your room, furniture, or IKEA plan — I will tell you right away what is possible and what it costs.',
+      'faq.cardWa': 'Ask quickly via WhatsApp',
+      'faq.cardCalc': 'Open order calculator',
+      'faq.meta1': 'Non-binding',
+      'faq.meta2': 'Direct with Raphael',
+      'faq.search': 'Search keyword … (e.g. countertop, water, VÅGLIG, tax, teardown)',
+      'faq.popular': 'Popular:',
+      'faq.hint2': 'Countertop',
+      'faq.hintWater': 'Water hookup',
+      'faq.hint3': 'Tax § 35a',
+      'faq.hint4': 'Dust-free',
+      'faq.cat.all': 'All',
+      'faq.cat.preise': 'Pricing &amp; Invoice',
+      'faq.cat.montage': 'Kitchen &amp; Assembly',
+      'faq.cat.ablauf': 'Dates &amp; Process',
+      'faq.cat.garantie': 'Safety &amp; Warranty',
       'faq.expandAll': 'Expand all',
+
+      'faq.q1': 'How is the fixed price calculated — and what does travel cost?',
+      'faq.a1': 'Complete kitchens are transparently priced by the running meter (<strong>200 € / m</strong>), while furniture &amp; wall mounts follow clear base rates (<strong>95 € / hr</strong>, repairs <strong>75 € / hr</strong>, disassembly only <strong>85 € / hr</strong>; 95 € minimum order). Once you send your order sheet or photos, you get a <strong>binding fixed price upfront</strong>. Round-trip travel is <strong>0 € in Augsburg</strong>, <strong>+25 € in the surrounding area (10–40 km)</strong>, and <strong>+45 € in Munich &amp; region</strong>.',
+      'faq.a1Link': 'Build your order list in the calculator now',
+      'faq.q2': 'When and how do I pay — is the installation tax-deductible?',
+      'faq.a2': 'Payment is due <strong>only after joint final inspection</strong> — zero deposit, zero upfront payment. You receive an itemized invoice and pay conveniently <strong>cashlessly via bank transfer, credit card, or PayPal</strong> (no cash accepted).',
+      'faq.a2Note': '<strong>Tax tip (§ 35a EStG):</strong> When paying an invoice by bank transfer, private households in Germany can claim 20% of labor and travel costs as household-related tradesperson services on their tax return.',
+      'faq.q3': 'Are pro tools, wall scanning, and wall anchors included?',
+      'faq.a3': 'Yes. I bring full professional tools, electronic pipe/wire detectors, laser levels, and brand-name anchors for concrete &amp; brick. Wall anchoring for PAX wardrobes, upper cabinets, and TV mounts is included. Only specialty drywall cavity anchors (+15 € flat for wall cabinets) or crumbling old plaster are coordinated transparently beforehand.',
+      'faq.q4': 'Which brands do you assemble — including IKEA METOD with third-party dishwashers?',
+      'faq.a4': 'Brand-independent: <strong>IKEA</strong> (METOD, PAX incl. sliding doors &amp; upright builds, BESTÅ, PLATSA, MALM, HEMNES), fitted kitchens from <strong>Nobilia, Nolte, Pino</strong>, and furniture from <strong>XXXLutz, Segmüller, Höffner, Home24 &amp; Westwing</strong>. Tricky setups like <strong>third-party dishwashers in IKEA METOD (VÅGLIG / slide hinge)</strong> or undrilled IKEA fronts are handled cleanly.',
+      'faq.q5': 'Do you cut countertops &amp; connect water and appliances?',
+      'faq.a5': 'Yes — I handle custom cuts on <strong>laminate &amp; solid-wood worktops</strong> (Old → New, window-sill integration, pipe notches, sink, hob, Bora, 35 mm tap holes), <strong>certified leak-tested water hookups</strong> (sink, faucet, low-pressure boiler, siphon, dishwasher, washer), and <strong>plug-in 230V appliances</strong>.',
+      'faq.a5Note': '<strong>Clear boundaries:</strong> 400V high-voltage wiring (ovens/hobs), gas lines, in-wall plumbing changes, granite/stone/ceramic tops, masonry core drilling, and furniture transport remain with licensed specialists.',
+      'faq.a5Link': 'View all countertop &amp; water options',
+      'faq.q6': 'How clean do you work — and do you haul away boxes or old furniture?',
+      'faq.a6': 'I drill and saw with <strong>active dust extraction (low-dust)</strong> and leave your space broom-clean. All cardboard boxes are neatly folded. You can optionally add <strong>packaging &amp; cardboard disposal (+90 €)</strong> in the calculator. <strong>Note:</strong> Disassembly-only service (85 € / hr) never includes old-furniture haul-away or moving transport.',
+      'faq.q7': 'How fast can I get an appointment — including evenings or Saturdays?',
+      'faq.a7': 'You usually receive a quote with concrete dates within 24 hours — smaller jobs in Augsburg often fit in <strong>the very same week</strong>. Regular hours are Mon–Fri 18:00 to 20:00; <strong>Saturday appointments</strong> are available on request with a weekend flat fee (<strong>+60 €</strong>).',
+      'faq.q8': 'What do I need to prepare — and what if my delivery is delayed?',
+      'faq.a8': 'Please ensure clear access, enough floor space to lay out packages, a 230V power outlet, and nearby parking if possible. <strong>Delivery delayed?</strong> No problem — you can reschedule free of charge up to 24 hours before your appointment.',
+      'faq.q9': 'What happens if a manufacturer part is missing or damaged on arrival?',
+      'faq.a9': 'I immediately document the defect with photos for your retailer claim and assemble everything that can be safely built without the missing part. Once the replacement arrives, we schedule a brief follow-up visit to finish up.',
+      'faq.q10': 'How does handover work — and what if something needs adjusting later?',
+      'faq.a10': 'At completion we inspect every door, drawer, anchor, and water connection together. If any door or runner settles afterward, I return and <strong>readjust it free of charge</strong>. Warranty covers workmanship, not manufacturer or material defects.',
+      'faq.emptyTitle': 'No matching answer found',
+      'faq.empty': 'Send your question directly via WhatsApp — I will reply personally.',
+      'faq.emptyBtn': 'Ask this question via WhatsApp',
+
+      /* Closing CTA */
+      'cta.kicker': 'Augsburg · Surrounding Area · Munich · Slots available',
+      'cta.title': 'Ready for an installation that fits right?',
+      'cta.text': 'Build your task list like a shopping receipt or simply send your IKEA plan via WhatsApp — fast, fair, and 0 € upfront.',
+      'cta.btn1': 'Build order sheet',
+      'cta.btn2': 'Send plan via WhatsApp',
+      'cta.t1': 'Fixed price upfront',
+      'cta.t2': 'Zero deposit',
+      'cta.t3': 'Invoice (§ 35a EStG)',
+      'cta.t4': 'Direct with Raphael',
+
+      /* Footer (Complete live EN translation) */
+      'footer.brandsKicker': 'Brand-independent assembly · Experienced with all major brands',
+      'footer.brandsCount': '25+ Furniture &amp; Kitchen Systems',
+      'footer.brandsDisclaimer': 'Independent assembly service: All brand and manufacturer names listed belong to their respective trademark owners and are used solely to describe our brand-independent installation services.',
+      'footer.statusOpen': 'Available now',
+      'footer.statusAway': 'Currently away · WhatsApp 24/7',
+      'footer.desc': 'Kitchen and furniture assembly from Augsburg in all directions up to Munich. Fixed price upfront, certified water hookup, low-dust, and assembled 1:1 personally.',
+      'footer.payTitle': 'Payment after inspection',
+      'footer.noCash': '🚫 No cash payments',
+      'footer.payBill': 'Invoice (Bank transfer)',
+      'footer.payCard': 'Credit card',
+      'footer.payTax': '✓ 100% cashless with itemized invoice — directly tax-deductible in Germany (§ 35a EStG).',
+      'footer.col4': 'Direct Contact',
+      'footer.reply24': 'Reply &lt; 24 h',
+      'footer.waSub': 'Fastest way · Send photos &amp; IKEA plan',
+      'footer.phoneSub': 'Call · Callback available',
+      'footer.mailSub': 'For PDF plans, quotes &amp; inquiries',
+      'footer.hours': 'Mon – Fri · 18:00 – 20:00',
+      'footer.hoursSub': 'Saturday slots on request (+60 €) · 0 € upfront',
+      'footer.colArea': 'Coverage Area',
+      'footer.baseShort': 'Base: Augsburg',
+      'footer.z1Label': 'Augsburg &amp; close range',
+      'footer.freeTravel': '0 € travel',
+      'footer.z2Label': 'Surrounding area (10–40 km · all dir.)',
+      'footer.z3Label': 'Munich &amp; region',
+      'footer.areaNote': 'Tap any zone to apply it straight to the order calculator. Flat fee always covers the full round trip.',
+      'footer.col1': 'Services &amp; Rates',
+      'footer.link.kueche': 'Complete kitchen installation',
+      'footer.link.platte': 'Countertops &amp; custom cuts',
+      'footer.link.bad': 'Water, silicone &amp; backsplash',
+      'footer.link.diy': 'Wall cabinets, hood &amp; DIY',
+      'footer.link.pax': 'IKEA PAX, OTTO, JYSK &amp; furniture',
+      'footer.link.wand': 'TV, acoustic wall &amp; bath',
+      'footer.link.repair': 'Repair &amp; fine adjustment',
+      'footer.link.demontage': 'Disassembly only (no transport)',
+      'footer.col2': 'Overview',
+      'footer.link.calc': 'Order calculator',
+      'footer.link.coverage': 'Coverage area &amp; travel',
+      'footer.link.ba': 'How I work &amp; standards',
+      'footer.link.process': 'Process &amp; preparation',
+      'footer.link.quality': 'Quality &amp; § 35a tax tip',
+      'footer.link.faq': 'Frequently asked questions (FAQ)',
+      'footer.colScope': 'Clear Boundaries &amp; Privacy',
+      'footer.boundsTitle': 'Service boundaries',
+      'footer.boundsText': 'No 400V high-voltage wiring, no gas, no natural stone/granite, no core drilling, and no furniture transport.',
+      'footer.privTitle': '🔒 Zero Tracking · 100% Local',
+      'footer.privText': 'This website sets no advertising cookies. Your order sheet is stored strictly locally on your device.',
+      'footer.resetLocal': 'Clear local browser data',
+      'footer.colLegal': 'Legal (Germany)',
+      'footer.link.impressum': 'Legal Notice (Impressum)',
+      'footer.link.datenschutz': 'Privacy Policy (DSGVO)',
+      'footer.link.agb': 'Terms &amp; Conditions (AGB)',
+      'footer.link.widerruf': 'Right of Withdrawal',
+      'footer.link.agbShort': 'Terms (AGB)',
+      'footer.link.widerrufShort': 'Withdrawal',
+      'footer.priceLegal': 'Prices shown are non-binding estimates incl. statutory VAT or VAT-exempt under § 19 UStG (small-business rule) — the individual fixed-price quote governs.',
+      'footer.cashlessLegal': 'Billing is exclusively cashless (invoice/bank transfer, credit card, or PayPal).',
+      'footer.bottomNote': 'Augsburg, Surrounding Area &amp; Munich',
+
+      /* Modals, Toasts & Floating Pill */
       'toast.copied': 'Copied',
       'toast.listCopied': 'Order list copied',
-      'toast.zoneApplied': 'Zone applied',
-      'toast.preset': 'Preset loaded',
-      'toast.cleared': 'Sheet cleared',
-      'toast.modalAdded': 'Added to sheet',
+      'toast.zoneApplied': 'Travel zone applied',
+      'toast.preset': 'Quick-start preset loaded',
+      'toast.cleared': 'Order sheet cleared',
+      'toast.modalAdded': 'Added to order sheet',
       'toast.noResults': 'No results',
       'toast.removed': 'Item removed',
-      'toast.storageCleared': 'Local data cleared',
+      'toast.storageCleared': 'Local browser data cleared',
       'modal.desc': 'Pick the tasks you want to add to your order sheet.',
       'modal.hint': 'Nothing is forced — click only what you truly need.',
       'modal.subtotal': 'Subtotal',
-      'modal.addLbl': 'Add to sheet',
+      'modal.addLbl': 'Add to order sheet',
       'modal.calc': 'Open calculator',
       'modal.close': 'Close',
-      'float.label': 'items',
-      'footer.statusOpen': 'Available now',
-      'footer.statusAway': 'Currently away · WhatsApp 24/7'
+      'float.label': 'items'
     }
   };
 
   /* ═══════════════════════════════════════════════════════════════
-     01.03 · SERVICE CATALOG SCHEMA (6 AISLES)
+     01.03 · SERVICE CATALOG SCHEMA (6 AISLES · 18 GROUPS)
      ═══════════════════════════════════════════════════════════════ */
   App.SCHEMA = {
     version: 7,
@@ -146,7 +1118,7 @@
                 unit: { de: 'lfm', en: 'm' }, min: 1, max: 12, step: 0.5, icon: 'i-kitchen',
                 de: { title: 'Neue Einbauküche aufbauen', desc: 'IKEA METOD, Nobilia, Nolte, Pino – Korpusse, Laser-Ausrichtung, Fronten, Scharniere & Sockel.' },
                 en: { title: 'Install new fitted kitchen', desc: 'IKEA METOD, Nobilia, Nolte, Pino – cabinets, laser leveling, fronts, hinges & plinths.' },
-                kw: 'küche einbauküche metod nobilia nolte pino schüller häcker kitchen',
+                kw: 'küche einbauküche küchenzeile metod nobilia nolte pino schüller häcker burger küchenmontage kitchen fitted',
                 subOptions: [
                   {
                     id: 'shape', type: 'radio',
@@ -174,7 +1146,7 @@
                 unit: { de: 'lfm', en: 'm' }, min: 1, max: 12, step: 0.5, icon: 'i-kitchen',
                 de: { title: 'Gebrauchte Küche anpassen & aufbauen', desc: 'Wiederaufbau von Umzugs- oder Kleinanzeigen-Küchen inkl. neuem Ausrichten.' },
                 en: { title: 'Refit & rebuild pre-owned kitchen', desc: 'Re-assembly of moved or second-hand kitchens incl. leveling.' },
-                kw: 'gebrauchte küche kleinanzeigen umzugsküche used',
+                kw: 'gebrauchte küche kleinanzeigen umzugsküche wiederaufbau used secondhand kitchen',
                 subOptions: [
                   {
                     id: 'wallCond', type: 'radio',
@@ -198,7 +1170,7 @@
                 id: 'k_island', type: 'toggle', priceModel: 'fixed', price: 140, icon: 'i-island',
                 de: { title: 'Kücheninsel / Halbinsel', desc: 'Rück- & Seitenwangen, präzise Flucht und sichere Bodenverankerung.' },
                 en: { title: 'Kitchen island / peninsula', desc: 'Back/side panels, flush alignment & secure floor anchoring.' },
-                kw: 'insel halbinsel island peninsula',
+                kw: 'insel halbinsel kochinsel island peninsula',
                 subOptions: [
                   {
                     id: 'anchor', type: 'radio',
@@ -216,26 +1188,26 @@
                 unit: { de: 'Stk.', en: 'x' }, min: 1, max: 6, step: 1, icon: 'i-fridge',
                 de: { title: 'Hochschrank / Geräteturm', desc: 'Hohe Kühl-, Backofen-, Besen- oder Vorratsschränke (über 200 cm).' },
                 en: { title: 'Tall cabinet / appliance tower', desc: 'Tall fridge, oven, broom or pantry towers (over 200 cm).' },
-                kw: 'hochschrank geräteturm vorratsschrank tall unit'
+                kw: 'hochschrank geräteturm vorratsschrank besenschrank tall unit tower'
               },
               {
                 id: 'k_corner_mech', type: 'quantity', priceModel: 'perUnit', price: 45,
                 unit: { de: 'Stk.', en: 'x' }, min: 1, max: 4, step: 1, icon: 'i-angle',
                 de: { title: 'Eck-Karussell, LeMans & Apothekerschrank', desc: 'Montage & Feinjustierung komplexer Schwenk- und Vollauszugs-Beschläge.' },
                 en: { title: 'Corner carousel, LeMans & pull-out pantry', desc: 'Assembly & tuning of complex corner or larder pull-out hardware.' },
-                kw: 'karussell lemans apotheker eckschrank corner pantry'
+                kw: 'karussell lemans apotheker apothekerschrank eckschrank corner pantry'
               },
               {
                 id: 'k_trash_sys', type: 'toggle', priceModel: 'fixed', price: 40, icon: 'i-recycle',
                 de: { title: 'Einbau-Müllsystem', desc: 'Blanco, Hailo, Naber oder IKEA HÅLLBAR sauber im Spülenauszug montiert.' },
                 en: { title: 'Built-in waste sorting system', desc: 'Blanco, Hailo, Naber or IKEA HÅLLBAR fitted in sink drawer.' },
-                kw: 'müllsystem trennsystem blanco hailo hallbar waste'
+                kw: 'müllsystem mülleimer trennsystem blanco hailo naber hallbar hållbar waste'
               },
               {
                 id: 'k_handles_drill', type: 'toggle', priceModel: 'fixed', price: 45, icon: 'i-screw',
                 de: { title: 'Griffe & Knöpfe bohren (ungebohrte Fronten)', desc: 'Millimetergenau mit Bohrschablone (typisch bei IKEA METOD Fronten).' },
                 en: { title: 'Drill handles & knobs (undrilled fronts)', desc: 'Precision jig drilling (standard for IKEA METOD fronts).' },
-                kw: 'griffe bohren knöpfe schablone fronten handles',
+                kw: 'griffe bohren knöpfe schablone fronten griffleiste handles knobs',
                 subOptions: [
                   {
                     id: 'qtyBand', type: 'radio',
@@ -253,7 +1225,7 @@
                 id: 'k_org', type: 'toggle', priceModel: 'fixed', price: 25, icon: 'i-box',
                 de: { title: 'Innenschubladen & Soft-Close-Nachrüstung', desc: 'Zusätzliche MAXIMERA-Innenschubladen, Besteckeinsätze & Türdämpfer.' },
                 en: { title: 'Inner drawers & soft-close add-on', desc: 'Extra inner drawers, cutlery organizers & door dampers.' },
-                kw: 'innenschublade maximera softclose dämpfer inner drawer'
+                kw: 'innenschublade maximera softclose dämpfer besteckeinsatz inner drawer'
               }
             ]
           },
@@ -267,33 +1239,33 @@
                 unit: { de: 'Stk.', en: 'x' }, min: 1, max: 8, step: 1, icon: 'i-ruler',
                 de: { title: 'Deckseiten / Sichtwangen (FÖRBÄTTRA)', desc: 'Sichtbare Seiten- & Bodenwangen an Wandverlauf angepasst & verdeckt verschraubt.' },
                 en: { title: 'Cover panels / side panels', desc: 'Exposed side panels scribed to wall & hidden-screwed.' },
-                kw: 'deckseite sichtwange wange förbattra cover panel'
+                kw: 'deckseite sichtwange wange förbattra forbattra cover panel'
               },
               {
                 id: 'k_fillers', type: 'quantity', priceModel: 'perUnit', price: 30,
                 unit: { de: 'Stk.', en: 'x' }, min: 1, max: 6, step: 1, icon: 'i-wood',
                 de: { title: 'Passblenden an schiefe Wand anpassen', desc: 'Exaktes Anreißen, Zuschneiden & Versiegeln für volle Tür-Öffnungsfreiheit.' },
                 en: { title: 'Scribe & fit wall filler strips', desc: 'Precision scribing to crooked walls so doors open freely.' },
-                kw: 'passblende passleiste wandabschluss schiefe wand filler'
+                kw: 'passblende passleiste blende wandabschluss schiefe wand filler'
               },
               {
                 id: 'k_crown', type: 'meter', priceModel: 'perMeter', price: 30,
                 unit: { de: 'lfm', en: 'm' }, min: 1, max: 10, step: 0.5, icon: 'i-sparkle',
                 de: { title: 'Kranzprofil & Dekor-/Lichtleiste (auf Gehrung)', desc: 'Obere Kranzleisten & untere Lichtblenden an Hängeschränken sauber auf Gehrung.' },
                 en: { title: 'Crown & under-cabinet light molding', desc: 'Mitred top cornices & bottom light valances on wall cabinets.' },
-                kw: 'kranzprofil kranzleiste dekorleiste lichtleiste gehrung molding'
+                kw: 'kranzprofil kranzleiste dekorleiste lichtleiste lichtblende gehrung molding'
               },
               {
                 id: 'k_steam', type: 'toggle', priceModel: 'fixed', price: 20, icon: 'i-shield',
                 de: { title: 'Dampfsperrblech (über Geschirrspüler)', desc: 'Feuchtigkeitsschutz unter der Arbeitsplatte gegen Aufquellen (FIXA).' },
                 en: { title: 'Steam barrier plate (above dishwasher)', desc: 'Protects underside of worktop from moisture swelling.' },
-                kw: 'dampfsperre dampfsperrblech fixa schutz steam'
+                kw: 'dampfsperre dampfsperrblech fixa schutz spülmaschine steam'
               },
               {
                 id: 'k_vent_grid', type: 'toggle', priceModel: 'fixed', price: 25, icon: 'i-fan',
                 de: { title: 'Sockel-Lüftungsgitter ausschneiden', desc: 'Belüftungsausschnitt im Sockel für Einbau-Kühlschrank oder Muldenlüfter.' },
                 en: { title: 'Plinth ventilation grille cutout', desc: 'Airflow vent cutout in plinth for built-in fridge or downdraft hob.' },
-                kw: 'lüftungsgitter sockelgitter belüftung kühlschrank vent'
+                kw: 'lüftungsgitter sockelgitter sockel belüftung kühlschrank vent'
               }
             ]
           }
@@ -317,7 +1289,7 @@
                 id: 'p_remove', type: 'toggle', priceModel: 'fixed', price: 95, icon: 'i-slab',
                 de: { title: 'Alte Arbeitsplatte ausbauen', desc: 'Silikon sauber lösen, Spüle/Platte demontieren (kein 400V, keine Entsorgung).' },
                 en: { title: 'Remove old countertop', desc: 'Cut silicone, detach sink/top (no 400V, no disposal).' },
-                kw: 'alte arbeitsplatte ausbauen tausch remove old',
+                kw: 'alte arbeitsplatte ausbauen tausch demontage remove old worktop',
                 subOptions: [
                   {
                     id: 'shape', type: 'radio',
@@ -335,7 +1307,7 @@
                 unit: { de: 'Platte', en: 'slab' }, min: 1, max: 4, step: 1, icon: 'i-slab',
                 de: { title: 'Neue Arbeitsplatte kürzen & montieren', desc: 'Sauberer Führungsschienen-Schnitt & Verschraubung (kein Granit/Stein/Keramik).' },
                 en: { title: 'Cut & fit new countertop', desc: 'Track-saw precision cut & mounting (no stone/granite/ceramic).' },
-                kw: 'neue arbeitsplatte zuschnitt laminat massivholz new countertop',
+                kw: 'neue arbeitsplatte zuschnitt sägen laminat massivholz echtholz new countertop worktop',
                 subOptions: [
                   {
                     id: 'material', type: 'radio',
@@ -353,7 +1325,7 @@
                 unit: { de: 'Ecke', en: 'joint' }, min: 1, max: 2, step: 1, icon: 'i-angle',
                 de: { title: 'Eckverbindung (L- oder U-Küche)', desc: 'Dichte Verbindung zweier Platten per Profil oder unsichtbarer Fräsung + Verbinder.' },
                 en: { title: 'Corner worktop joint (L / U kitchen)', desc: 'Watertight join via aluminum trim or milled miter + tension bolts.' },
-                kw: 'eckverbindung arbeitsplattenverbindung fräsung verbinder gehrung joint',
+                kw: 'eckverbindung arbeitsplattenverbindung fräsung verbinder gehrung ecke joint',
                 subOptions: [
                   {
                     id: 'joinType', type: 'radio',
@@ -371,13 +1343,13 @@
                 unit: { de: 'Kante', en: 'edge' }, min: 1, max: 8, step: 1, icon: 'i-ruler',
                 de: { title: 'Kantenumleimer aufbügeln & versäubern', desc: 'Offene Schnittkanten bündig verkleben & fein nacharbeiten.' },
                 en: { title: 'Iron-on edge banding & trim', desc: 'Seal exposed cut edges flush and smooth.' },
-                kw: 'umleimer kante kantenumleimer edge banding'
+                kw: 'umleimer kante kantenumleimer schnittkante edge banding'
               },
               {
                 id: 'p_oil', type: 'toggle', priceModel: 'fixed', price: 45, icon: 'i-sparkle',
                 de: { title: 'Massivholzplatte feinschleifen & ölen', desc: 'Erstölung für Feuchtigkeitsschutz auf Echtholzplatten (Öl bauseits).' },
                 en: { title: 'Sand & oil solid-wood worktop', desc: 'Initial protective oiling on solid wood tops.' },
-                kw: 'massivholz ölen echtholz oil wood'
+                kw: 'massivholz ölen schleifen echtholz oil wood'
               }
             ]
           },
@@ -391,7 +1363,7 @@
                 unit: { de: 'Stk.', en: 'x' }, min: 1, max: 3, step: 1, icon: 'i-drop',
                 de: { title: 'Spülenausschnitt inkl. Kantenversiegelung', desc: 'Exakter Ausschnitt nach Schablone plus wasserdichte Versiegelung der Schnittkante.' },
                 en: { title: 'Sink cutout with moisture seal', desc: 'Template cutout plus waterproof edge sealing.' },
-                kw: 'spülenausschnitt spüle ausschnitt sink cutout',
+                kw: 'spülenausschnitt spüle ausschnitt spülbecken sink cutout',
                 subOptions: [
                   {
                     id: 'sinkMount', type: 'radio',
@@ -409,7 +1381,7 @@
                 unit: { de: 'Stk.', en: 'x' }, min: 1, max: 2, step: 1, icon: 'i-fire',
                 de: { title: 'Kochfeldausschnitt (Ceran / Induktion)', desc: 'Ausschnitt + Versiegelung + Dichtband (400V-Anschluss durch Elektriker).' },
                 en: { title: 'Hob cutout (ceramic / induction)', desc: 'Cutout + edge seal + gasket (400V wiring by electrician).' },
-                kw: 'kochfeldausschnitt kochfeld induktion ceran hob',
+                kw: 'kochfeldausschnitt kochfeld induktion ceran herdplatte hob cutout',
                 subOptions: [
                   {
                     id: 'hobWidth', type: 'radio',
@@ -434,7 +1406,7 @@
                 unit: { de: 'Loch', en: 'hole' }, min: 1, max: 3, step: 1, icon: 'i-faucet',
                 de: { title: '35 mm Hahnloch, Seifenspender oder Exzenter', desc: 'Saubere Bohrung in Arbeitsplatte, Edelstahl- oder vorgekörnter Granitspüle.' },
                 en: { title: '35 mm tap, soap dispenser or pop-up hole', desc: 'Clean hole in worktop, stainless or pre-scored composite sink.' },
-                kw: 'hahnloch 35mm seifenspender exzenter bohren faucet hole',
+                kw: 'hahnloch 35mm seifenspender exzenter wasserhahn loch bohren faucet hole',
                 subOptions: [
                   {
                     id: 'holeMat', type: 'radio',
@@ -452,7 +1424,7 @@
                 unit: { de: 'Stk.', en: 'x' }, min: 1, max: 3, step: 1, icon: 'i-plug',
                 de: { title: 'Versenkbare Steckdose / Kabeldurchlass (60–80 mm)', desc: 'Lochsägen-Ausschnitt & mechanisches Einsetzen (steckerfertig 230V).' },
                 en: { title: 'Pop-up countertop socket / grommet (60–80 mm)', desc: 'Hole-saw cutout & mechanical fit (plug-in 230V).' },
-                kw: 'steckdose versenkbar kabeldurchlass arbeitsplatte socket'
+                kw: 'steckdose versenkbar kabeldurchlass arbeitsplatte socket grommet'
               }
             ]
           },
@@ -465,7 +1437,7 @@
                 id: 'p_window', type: 'toggle', priceModel: 'fixed', price: 85, icon: 'i-window',
                 de: { title: 'Fensterbank-Einlauf', desc: 'Arbeitsplatte exakt in die Fensternische oder unter die Fensterbank einpassen.' },
                 en: { title: 'Window-sill integration cut', desc: 'Fit countertop seamlessly into window bay or under sill.' },
-                kw: 'fensterbank fensternische window sill',
+                kw: 'fensterbank fensternische fenster window sill bay',
                 subOptions: [
                   {
                     id: 'style', type: 'radio',
@@ -484,7 +1456,7 @@
                 unit: { de: 'Stk.', en: 'x' }, min: 1, max: 4, step: 1, icon: 'i-angle',
                 de: { title: 'Ausklinkung (Rohrkasten, Vorsprung, Säule)', desc: 'Passgenaues Ausklinken an Heizungsrohren, Schächten oder Mauerpfeilern.' },
                 en: { title: 'Notch cut (pipe box, pillar, recess)', desc: 'Custom notching around risers, pipe boxes or columns.' },
-                kw: 'ausklinkung rohrkasten säule schacht notch'
+                kw: 'ausklinkung rohrkasten säule schacht vorsprung notch'
               },
               {
                 id: 'p_depth_cut', type: 'meter', priceModel: 'perMeter', price: 35,
@@ -497,7 +1469,7 @@
                 id: 'p_bar_overhang', type: 'toggle', priceModel: 'fixed', price: 45, icon: 'i-island',
                 de: { title: 'Theken-Überstand & Stützfuß montieren', desc: 'Frühstückstheke abrunden/anpassen inkl. Wandkonsole oder Stützbein.' },
                 en: { title: 'Breakfast bar overhang & support leg', desc: 'Fit seating overhang incl. wall bracket or support leg.' },
-                kw: 'theke überstand frühstücksbar stützfuß bar'
+                kw: 'theke überstand frühstücksbar stützfuß bar overhang'
               }
             ]
           }
@@ -521,7 +1493,7 @@
                 id: 'w_sink', type: 'toggle', priceModel: 'fixed', price: 95, icon: 'i-faucet',
                 de: { title: 'Spüle, Armatur & Siphon komplett', desc: 'Becken einsetzen, Armatur & Siphon dichtheitsgeprüft anschließen.' },
                 en: { title: 'Sink, faucet & siphon complete', desc: 'Fit bowl, connect tap & trap with full leak test.' },
-                kw: 'spüle armatur siphon boiler niederdruck wasser sink tap',
+                kw: 'spüle spülbecken armatur wasserhahn siphon boiler niederdruck wasser sink tap',
                 subOptions: [
                   {
                     id: 'tapType', type: 'radio',
@@ -538,7 +1510,7 @@
                 id: 'w_tap', type: 'toggle', priceModel: 'fixed', price: 65, icon: 'i-faucet',
                 de: { title: 'Nur Küchenarmatur tauschen', desc: 'Alte Mischbatterie raus, neue Armatur dichtheitsgeprüft montieren.' },
                 en: { title: 'Replace kitchen faucet only', desc: 'Remove old mixer tap and fit new one with leak check.' },
-                kw: 'armatur tauschen wasserhahn mischbatterie faucet',
+                kw: 'armatur tauschen wasserhahn mischbatterie brause faucet',
                 subOptions: [
                   {
                     id: 'tapKind', type: 'radio',
@@ -567,7 +1539,7 @@
                 id: 'w_dish', type: 'toggle', priceModel: 'fixed', price: 85, icon: 'i-drop',
                 de: { title: 'Geschirrspüler einbauen & anschließen', desc: 'Ausrichten, Zulauf/AquaStop, Abfluss, Möbelfront montieren & Probelauf.' },
                 en: { title: 'Install & connect dishwasher', desc: 'Leveling, AquaStop intake, drain, door panel & leak test.' },
-                kw: 'geschirrspüler spülmaschine aquastop vaglig våglig dishwasher',
+                kw: 'geschirrspüler spülmaschine geschirrspülmaschine aquastop vaglig våglig dishwasher',
                 subOptions: [
                   {
                     id: 'dishFront', type: 'radio',
@@ -585,7 +1557,7 @@
                 id: 'w_wash', type: 'toggle', priceModel: 'fixed', price: 65, icon: 'i-drop',
                 de: { title: 'Waschmaschine / Waschtrockner anschließen', desc: 'Transportsicherung entfernen, Schläuche, Ausrichtung per Wasserwaage & Dicht-Test.' },
                 en: { title: 'Washer / dryer hookup & leveling', desc: 'Remove transit bolts, connect hoses, level & leak-test.' },
-                kw: 'waschmaschine waschtrockner zwischenbaurahmen washer',
+                kw: 'waschmaschine trockner waschtrockner zwischenbaurahmen washer dryer',
                 subOptions: [
                   {
                     id: 'stack', type: 'radio',
@@ -608,7 +1580,7 @@
                 id: 'w_valve_split', type: 'toggle', priceModel: 'fixed', price: 35, icon: 'i-swap',
                 de: { title: 'Geräte-Y-Verteiler / Doppel-Abfluss nachrüsten', desc: 'Geschirrspüler und Waschmaschine sicher an einem Anschluss betreiben.' },
                 en: { title: 'Dual appliance Y-splitter & twin drain', desc: 'Safely connect both dishwasher and washer to one outlet.' },
-                kw: 'verteiler y-stück doppelanschluss eckventil abfluss'
+                kw: 'verteiler y-stück doppelanschluss eckventil abfluss splitter'
               }
             ]
           },
@@ -621,13 +1593,13 @@
                 id: 'w_wal', type: 'toggle', priceModel: 'fixed', price: 55, icon: 'i-wood',
                 de: { title: 'Wandabschlussleisten (WAL)', desc: 'Sauber auf Gehrung schneiden, Eckstücke setzen & dicht montieren.' },
                 en: { title: 'Worktop wall trim strips', desc: 'Mitred corners, end caps & clean flush fit.' },
-                kw: 'wandabschlussleiste wal abschlussleiste'
+                kw: 'wandabschlussleiste wal abschlussleiste leiste'
               },
               {
                 id: 'w_silicone', type: 'toggle', priceModel: 'fixed', price: 45, icon: 'i-bubble',
                 de: { title: 'Sanitär-Silikonfuge (Arbeitsplatte / Spüle)', desc: 'Schimmelresistente, saubere Abschlussfuge gegen Feuchtigkeit.' },
                 en: { title: 'Waterproof silicone sealing', desc: 'Mold-resistant clean bead along worktop and sink.' },
-                kw: 'silikonfuge silikon verfugen abdichten silicone',
+                kw: 'silikonfuge silikon verfugen abdichten fuge silicone',
                 subOptions: [
                   {
                     id: 'silScope', type: 'radio',
@@ -652,7 +1624,7 @@
                 unit: { de: 'Stk.', en: 'x' }, min: 1, max: 10, step: 1, icon: 'i-plug',
                 de: { title: 'Steckdosen-Ausschnitt in Rückwand (68 mm)', desc: 'Exakter Ausschnitt für Steckdosen & Schalter in der Nischenrückwand.' },
                 en: { title: 'Socket cutout in backsplash (68 mm)', desc: 'Clean hole-saw cutout for wall outlets & switches.' },
-                kw: 'steckdose ausschnitt rückwand 68mm lochsäge socket'
+                kw: 'steckdose ausschnitt rückwand 68mm lochsäge socket cutout'
               }
             ]
           }
@@ -677,7 +1649,7 @@
                 unit: { de: 'Schrank', en: 'cab' }, min: 1, max: 10, step: 1, icon: 'i-hook',
                 de: { title: 'Standard-Hängeschrank (40–60 cm)', desc: 'Inkl. Leitungssucher-Scan, Laser-Ausrichtung & Marken-Dübel.' },
                 en: { title: 'Standard wall cabinet (40–60 cm)', desc: 'Incl. stud/pipe scan, laser leveling & heavy-duty anchors.' },
-                kw: 'hängeschrank oberschrank wandschrank cabinet',
+                kw: 'hängeschrank oberschrank wandschrank aufhängen dübel rigips altbau cabinet',
                 subOptions: [
                   {
                     id: 'wallType', type: 'radio',
@@ -721,7 +1693,7 @@
                 id: 'd_rail', type: 'toggle', priceModel: 'fixed', price: 35, icon: 'i-hook',
                 de: { title: 'Aufhängeschiene (IKEA METOD) montieren', desc: 'Schiene exakt ins Wasser setzen, kürzen & tragfähig verdübeln.' },
                 en: { title: 'Mount IKEA METOD suspension rail', desc: 'Laser-level, cut to length & anchor securely.' },
-                kw: 'aufhängeschiene metod schiene rail'
+                kw: 'aufhängeschiene metod schiene wandschiene rail'
               }
             ]
           },
@@ -734,7 +1706,7 @@
                 id: 'd_hood_under', type: 'toggle', priceModel: 'fixed', price: 75, icon: 'i-fan',
                 de: { title: 'Unterbauhaube montieren', desc: 'Sauber unter dem Oberschrank montiert & angeschlossen (230V).' },
                 en: { title: 'Under-cabinet range hood', desc: 'Mounted cleanly beneath upper cabinet (230V plug-in).' },
-                kw: 'unterbauhaube dunstabzug hood'
+                kw: 'unterbauhaube dunstabzug dunstabzugshaube hood'
               },
               {
                 id: 'd_hood_wall', type: 'toggle', priceModel: 'fixed', price: 95, icon: 'i-fan',
@@ -776,7 +1748,7 @@
                 id: 'd_fridge', type: 'toggle', priceModel: 'fixed', price: 85, icon: 'i-fridge',
                 de: { title: 'Einbau-Kühlschrank / Gefrierkombi einbauen', desc: 'Gerät ausrichten, Türanschlag prüfen & Möbelfront spaltfrei anpassen.' },
                 en: { title: 'Install built-in fridge / freezer', desc: 'Level unit & align cabinet door flush.' },
-                kw: 'einbaukühlschrank kühlschrank gefrierkombi schlepptür festtür fridge',
+                kw: 'einbaukühlschrank kühlschrank gefrierkombi schlepptür festtür fridge freezer',
                 subOptions: [
                   {
                     id: 'fridgeDoor', type: 'radio',
@@ -793,38 +1765,38 @@
                 id: 'd_oven', type: 'toggle', priceModel: 'fixed', price: 55, icon: 'i-fire',
                 de: { title: '230V-Backofen, Mikrowelle oder Wärmeschublade', desc: 'Mechanischer Einbau & steckerfertiger Anschluss (kein 400V-Starkstrom).' },
                 en: { title: '230V oven, microwave or warming drawer', desc: 'Mechanical fit & 230V plug-in (no 400V hardwiring).' },
-                kw: 'backofen mikrowelle wärmeschublade 230v oven'
+                kw: 'backofen mikrowelle wärmeschublade 230v steckerfertig oven microwave'
               },
               {
                 id: 'd_vaglig_only', type: 'toggle', priceModel: 'fixed', price: 65, icon: 'i-swap',
                 de: { title: 'Fremd-Geschirrspüler-Front in IKEA METOD (VÅGLIG)', desc: 'Mehrteilige Fronten mit VÅGLIG-Schiene oder Gleitscharnier exakt montieren.' },
                 en: { title: 'Third-party dishwasher front in IKEA METOD (VÅGLIG)', desc: 'Align multi-panel fronts with VÅGLIG rail or slide hinge.' },
-                kw: 'vaglig våglig behjälplig fremdgeschirrspüler bosch siemens front'
+                kw: 'vaglig våglig behjälplig fremdgeschirrspüler bosch siemens miele front'
               },
               {
                 id: 'd_panels', type: 'toggle', priceModel: 'fixed', price: 85, icon: 'i-wood',
                 de: { title: 'Passblenden, Deckseiten & Sockel fertigstellen', desc: 'Alle restlichen Blenden und Sockelleisten sauber auf Maß schneiden.' },
                 en: { title: 'Cut & finish fillers, panels & plinths', desc: 'Trim and mount all remaining fillers and toe-kicks.' },
-                kw: 'passblenden sockelleiste deckseiten finish plinth'
+                kw: 'passblenden sockelleiste sockel deckseiten finish plinth'
               },
               {
                 id: 'd_led', type: 'toggle', priceModel: 'fixed', price: 45, icon: 'i-bulb',
                 de: { title: 'Unterbau-LED / MITTLED Arbeitsplattenlicht (230V)', desc: 'Steckerfertige LED-Leisten, TRÅDFRI-Treiber & unsichtbare Kabelführung.' },
                 en: { title: 'Under-cabinet LED / MITTLED lighting (230V)', desc: 'Plug-in LED bars, driver & clean concealed cabling.' },
-                kw: 'unterbau led mittled tradfri licht beleuchtung led strip'
+                kw: 'unterbau led mittled tradfri licht beleuchtung lampe led strip'
               },
               {
                 id: 'd_fronts', type: 'hour', priceModel: 'perHour', price: 95,
                 unit: { de: 'Std.', en: 'hr' }, min: 1, max: 12, step: 0.5, icon: 'i-sparkle',
                 de: { title: 'Küchen-Makeover (Fronten & Griffe tauschen)', desc: 'Alte Fronten gegen neue tauschen, Griffe bohren & alles neu ausrichten.' },
                 en: { title: 'Kitchen makeover (swap fronts & handles)', desc: 'Replace old doors/drawers, drill handles & realign.' },
-                kw: 'fronten tauschen makeover griffe küchenfronten'
+                kw: 'fronten tauschen makeover griffe küchenfronten fronts'
               },
               {
                 id: 'd_tune', type: 'toggle', priceModel: 'fixed', price: 65, icon: 'i-tool',
                 de: { title: 'Alle Küchentüren & Schubladen nachjustieren', desc: 'Fugenbild begradigen, Soft-Close & hängende Fronten komplett einstellen.' },
                 en: { title: 'Full kitchen door & drawer tune-up', desc: 'Even out gaps, soft-close dampers & sagging fronts.' },
-                kw: 'türen scharniere schubladen fugenbild justieren adjust'
+                kw: 'türen scharniere schubladen fugenbild justieren einstellen adjust'
               }
             ]
           }
@@ -849,7 +1821,7 @@
                 unit: { de: 'Std.', en: 'hr' }, min: 1, max: 12, step: 0.5, icon: 'i-door',
                 de: { title: 'PAX Kleiderschrank & Schiebetüren', desc: 'Korpusse (auch Stehend-Aufbau bei niedriger Decke), Schiebe-/Scharniertüren & Wandanker.' },
                 en: { title: 'PAX wardrobe & sliding doors', desc: 'Frames (incl. upright build), sliding/hinged doors & wall anchoring.' },
-                kw: 'ikea pax kleiderschrank schiebetüren stehend wardrobe',
+                kw: 'ikea pax kleiderschrank schiebetüren stehend schrank wardrobe sliding',
                 subOptions: [
                   {
                     id: 'upright', type: 'radio',
@@ -867,34 +1839,34 @@
                 unit: { de: 'Std.', en: 'hr' }, min: 1, max: 8, step: 0.5, icon: 'i-hanger',
                 de: { title: 'KOMPLEMENT Innenausbau', desc: 'Schubladen, Netzdrahtkörbe, Hosenaufhängung, Glasböden & Kleiderstangen.' },
                 en: { title: 'KOMPLEMENT interior build', desc: 'Drawers, mesh baskets, trouser hangers, glass shelves & rails.' },
-                kw: 'komplement pax schubladen innenausbau'
+                kw: 'komplement pax schubladen innenausbau kleiderstange'
               },
               {
                 id: 'm_ikea_led', type: 'toggle', priceModel: 'fixed', price: 55, icon: 'i-bulb',
                 de: { title: 'ÖVERSIDAN / MITTLED Schranklicht (230V)', desc: 'Steckerfertige IKEA-LED-Leisten, TRÅDFRI-Treiber & saubere Kabelführung.' },
                 en: { title: 'ÖVERSIDAN / MITTLED lighting (230V)', desc: 'Plug-in IKEA LED strips, TRÅDFRI driver & clean cable routing.' },
-                kw: 'översidan mittled tradfri led licht pax'
+                kw: 'översidan mittled tradfri led licht beleuchtung pax'
               },
               {
                 id: 'm_ikea_besta', type: 'hour', priceModel: 'perHour', price: 95,
                 unit: { de: 'Std.', en: 'hr' }, min: 1, max: 10, step: 0.5, icon: 'i-tv',
                 de: { title: 'BESTÅ TV-Bank & Wandkombination', desc: 'Korpusse, Drucktüröffner, Soft-Close, Fronten ausrichten & Aufhängeschienen.' },
                 en: { title: 'BESTÅ TV unit & wall combo', desc: 'Frames, push-openers, soft-close, aligned fronts & wall rails.' },
-                kw: 'besta bestå tv bank lowboard hängeschrank'
+                kw: 'besta bestå tv bank lowboard hängeschrank schrankwand'
               },
               {
                 id: 'm_ikea_classics', type: 'hour', priceModel: 'perHour', price: 95,
                 unit: { de: 'Std.', en: 'hr' }, min: 1, max: 10, step: 0.5, icon: 'i-box',
                 de: { title: 'MALM, HEMNES, KALLAX & BILLY', desc: 'Kommoden, Bücherregale, Vitrinentüren, Schubladenschränke & Kippschutz.' },
                 en: { title: 'MALM, HEMNES, KALLAX & BILLY', desc: 'Dressers, bookcases, glass doors, drawers & anti-tip anchor.' },
-                kw: 'malm hemnes kallax billy alex kommode regal'
+                kw: 'malm hemnes kallax billy alex kommode bücherregal regal dresser bookcase'
               },
               {
                 id: 'm_ikea_platsa', type: 'hour', priceModel: 'perHour', price: 95,
                 unit: { de: 'Std.', en: 'hr' }, min: 1, max: 10, step: 0.5, icon: 'i-door',
                 de: { title: 'PLATSA, IVAR & SKYTTA Schiebetüren', desc: 'Modulare Stauraumsysteme für Dachschrägen, Flur, Abstellraum & Raumteiler.' },
                 en: { title: 'PLATSA, IVAR & SKYTTA systems', desc: 'Modular storage for sloped ceilings, hallways & room dividers.' },
-                kw: 'platsa ivar skytta dachschräge schiebetür'
+                kw: 'platsa ivar skytta dachschräge schiebetür raumteiler'
               }
             ]
           },
@@ -908,42 +1880,42 @@
                 unit: { de: 'Std.', en: 'hr' }, min: 1, max: 8, step: 0.5, icon: 'i-bed',
                 de: { title: 'Boxspring- & Stauraumbett (Gasdruckfeder)', desc: 'Polster-, Holz- & Bettkastenbetten inkl. Lattenrost & Kopfteil-Fixierung.' },
                 en: { title: 'Box-spring & storage bed (gas-lift)', desc: 'Upholstered, wood & lift-up beds incl. slatted base & headboard.' },
-                kw: 'bett boxspring stauraumbett gasdruckfeder bettkasten bed'
+                kw: 'bett boxspring boxspringbett stauraumbett gasdruckfeder bettkasten lattenrost bed'
               },
               {
                 id: 'm_sliding_wardrobe', type: 'hour', priceModel: 'perHour', price: 95,
                 unit: { de: 'Std.', en: 'hr' }, min: 2, max: 12, step: 0.5, icon: 'i-door',
                 de: { title: 'Schwebetüren- & Marken-Kleiderschrank', desc: 'XXXLutz, Segmüller, Höffner, Rauch & Nolte – inkl. Türdämpfer & Ausrichtung.' },
                 en: { title: 'Sliding-door & branded wardrobe', desc: 'XXXLutz, Segmüller, Höffner, Rauch & Nolte – incl. dampers & alignment.' },
-                kw: 'schwebetürenschrank kleiderschrank xxxlutz segmüller höffner rauch'
+                kw: 'schwebetürenschrank schwebetür kleiderschrank xxxlutz segmüller höffner rauch'
               },
               {
                 id: 'm_kids', type: 'hour', priceModel: 'perHour', price: 95,
                 unit: { de: 'Std.', en: 'hr' }, min: 1, max: 10, step: 0.5, icon: 'i-baby',
                 de: { title: 'Kinderzimmer, Hochbett & Wickelkommode', desc: 'Etagen-, Haus- & Hochbetten, Babybetten, Wickelaufsatz & sichere Wandanker.' },
                 en: { title: 'Kids room, loft bed & changing table', desc: 'Bunk/loft/house beds, cribs, changing units & wall safety anchors.' },
-                kw: 'kinderzimmer hochbett etagenbett wickelkommode babybett kids'
+                kw: 'kinderzimmer kinderbett hochbett etagenbett wickelkommode wickeltisch babybett kids'
               },
               {
                 id: 'm_sofa', type: 'hour', priceModel: 'perHour', price: 95,
                 unit: { de: 'Std.', en: 'hr' }, min: 1, max: 6, step: 0.5, icon: 'i-sofa',
                 de: { title: 'Sofa, Wohnlandschaft & Schlafsofa', desc: 'Verbindungsbeschläge, Füße, Armlehnen, Bettfunktion & Auspacken.' },
                 en: { title: 'Sofa, sectional & sleeper couch', desc: 'Connector brackets, legs, armrests & fold-out mechanisms.' },
-                kw: 'sofa couch wohnlandschaft schlafsofa sessel'
+                kw: 'sofa couch wohnlandschaft schlafsofa ecksofa sessel'
               },
               {
                 id: 'm_living_wall', type: 'hour', priceModel: 'perHour', price: 95,
                 unit: { de: 'Std.', en: 'hr' }, min: 1, max: 10, step: 0.5, icon: 'i-box',
                 de: { title: 'Wohnwand, Sideboard & Vitrine', desc: 'Home24, Westwing, OTTO, JYSK – inkl. Wandhängung, Glasböden & 230V-LED.' },
                 en: { title: 'Living wall, sideboard & display cabinet', desc: 'Home24, Westwing, OTTO, JYSK – incl. wall mounting & plug-in LED.' },
-                kw: 'wohnwand sideboard vitrine kommode home24 westwing otto jysk'
+                kw: 'wohnwand schrankwand sideboard vitrine kommode home24 westwing otto jysk'
               },
               {
                 id: 'm_dining', type: 'hour', priceModel: 'perHour', price: 95,
                 unit: { de: 'Std.', en: 'hr' }, min: 1, max: 6, step: 0.5, icon: 'i-wood',
                 de: { title: 'Esstisch (auch Auszug) & Stuhl-Set', desc: 'Massivholz-, Keramik- oder Ausziehtisch sauber nivelliert plus Stühle.' },
                 en: { title: 'Dining table (extendable) & chair set', desc: 'Solid wood or extendable table leveled plus chair assembly.' },
-                kw: 'esstisch ausziehtisch stühle esszimmer dining'
+                kw: 'esstisch tisch ausziehtisch stühle esszimmer dining table chairs'
               }
             ]
           },
@@ -957,7 +1929,7 @@
                 unit: { de: 'Std.', en: 'hr' }, min: 1, max: 12, step: 0.5, icon: 'i-monitor',
                 de: { title: 'Elektrischer Steh-Sitz-Schreibtisch', desc: 'FlexiSpot, Ergotopia, IKEA MITTZON/RODULF – Gestell, Motor-Reset & Ausrichtung.' },
                 en: { title: 'Electric sit-stand desk', desc: 'FlexiSpot, Ergotopia, IKEA MITTZON/RODULF – frame, calibration & leveling.' },
-                kw: 'schreibtisch steh sitz elektrisch flexispot ergotopia büro office desk'
+                kw: 'schreibtisch steh sitz höhenverstellbar elektrisch flexispot ergotopia büro office desk'
               },
               {
                 id: 'm_office_top', type: 'toggle', priceModel: 'fixed', price: 55, icon: 'i-ruler',
@@ -969,21 +1941,21 @@
                 id: 'm_office_cable', type: 'toggle', priceModel: 'fixed', price: 65, icon: 'i-plug',
                 de: { title: 'Kabelmanagement & Untertisch-Wanne', desc: 'Kabelwanne, Steckdosenleiste unter Platte, Kabelschlauch & Netzteile unsichtbar verstaut.' },
                 en: { title: 'Under-desk cable management', desc: 'Cable tray, power strip under desk, cable spine & hidden bricks.' },
-                kw: 'kabelmanagement kabelwanne kabelkanal steckdosenleiste homeoffice'
+                kw: 'kabelmanagement kabelwanne kabelkanal steckdosenleiste homeoffice cable'
               },
               {
                 id: 'm_office_monitor', type: 'quantity', priceModel: 'perUnit', price: 35,
                 unit: { de: 'Arm', en: 'arm' }, min: 1, max: 6, step: 1, icon: 'i-monitor',
                 de: { title: 'Monitorarm (Einzel / Dual) & PC-Halter', desc: 'Tischklemme oder Durchtisch-Montage, Gasfeder-Einstellung & VESA-Ausrichtung.' },
                 en: { title: 'Monitor arm (single/dual) & CPU mount', desc: 'Clamp or grommet mount, gas-spring tension & VESA alignment.' },
-                kw: 'monitorarm bildschirm halterung vesa pc halterung'
+                kw: 'monitorarm bildschirm halterung vesa pc halterung monitor arm'
               },
               {
                 id: 'm_office_storage', type: 'hour', priceModel: 'perHour', price: 95,
                 unit: { de: 'Std.', en: 'hr' }, min: 1, max: 12, step: 0.5, icon: 'i-folder',
                 de: { title: 'Aktenschränke, Rollcontainer & Bürostühle', desc: 'Stahl-/Holz-Aktenschränke, Regalsysteme & ergonomische Drehstühle.' },
                 en: { title: 'Filing cabinets, pedestals & office chairs', desc: 'Steel/wood cabinets, shelving units & ergonomic task chairs.' },
-                kw: 'aktenschrank rollcontainer bürostuhl ergonomisch regal'
+                kw: 'aktenschrank rollcontainer bürostuhl drehstuhl ergonomisch regal office chair'
               },
               {
                 id: 'm_office_boards', type: 'hour', priceModel: 'perHour', price: 95,
@@ -1011,35 +1983,35 @@
                 unit: { de: 'Std.', en: 'hr' }, min: 1, max: 8, step: 0.5, icon: 'i-sofa',
                 de: { title: 'Terrassen-Lounge & Garten-Esstisch-Set', desc: 'Polyrattan-, Alu- & Teak-Lounges, Ausziehtische, Sonnenliegen & Kissenboxen.' },
                 en: { title: 'Patio lounge & outdoor dining set', desc: 'Rattan, aluminum & teak lounges, tables, loungers & deck boxes.' },
-                kw: 'gartenmöbel lounge terrasse polyrattan kissenbox tisch stühle'
+                kw: 'gartenmöbel lounge terrasse polyrattan kissenbox tisch stühle patio'
               },
               {
                 id: 'm_garden_shed', type: 'hour', priceModel: 'perHour', price: 95,
                 unit: { de: 'Std.', en: 'hr' }, min: 3, max: 16, step: 0.5, icon: 'i-house',
                 de: { title: 'Gerätehaus & Metall-/Holzschuppen', desc: 'Biohort, Keter & Baumarkt-Gerätehäuser auf vorbereitetem Fundament aufbauen.' },
                 en: { title: 'Garden shed (metal / resin / wood)', desc: 'Biohort, Keter & DIY sheds assembled on a prepared base.' },
-                kw: 'gerätehaus gartenhaus schuppen biohort keter fahrradgarage'
+                kw: 'gerätehaus gartenhaus schuppen biohort keter fahrradgarage shed'
               },
               {
                 id: 'm_garden_pavilion', type: 'hour', priceModel: 'perHour', price: 95,
                 unit: { de: 'Std.', en: 'hr' }, min: 2, max: 12, step: 0.5, icon: 'i-house',
                 de: { title: 'Pavillon & Alu-Pergola (inkl. Verschraubung)', desc: 'Lamellen-Pergola oder Gartenpavillon montieren & auf Terrasse/Fundament dübeln.' },
                 en: { title: 'Gazebo & aluminum pergola', desc: 'Louvered pergola or gazebo assembly & terrace anchoring.' },
-                kw: 'pavillon pergola lamellen überdachung garten'
+                kw: 'pavillon pergola lamellen überdachung garten gazebo'
               },
               {
                 id: 'm_garden_beds', type: 'hour', priceModel: 'perHour', price: 95,
                 unit: { de: 'Std.', en: 'hr' }, min: 1, max: 6, step: 0.5, icon: 'i-tree',
                 de: { title: 'Hochbeete, Komposter & Gewächshaus', desc: 'Metall-/Holz-Hochbeete inkl. Wühlmausgitter & Noppenfolie sowie kleine Gewächshäuser.' },
                 en: { title: 'Raised beds, composter & greenhouse', desc: 'Metal/wood raised beds with liner & small garden greenhouses.' },
-                kw: 'hochbeet gewächshaus komposter pflanzkübel garten'
+                kw: 'hochbeet gewächshaus komposter pflanzkübel garten raised bed'
               },
               {
                 id: 'm_garden_balcony', type: 'hour', priceModel: 'perHour', price: 95,
                 unit: { de: 'Std.', en: 'hr' }, min: 1, max: 6, step: 0.5, icon: 'i-window',
                 de: { title: 'Balkon-Sichtschutz, Klemmmarkise & Möbel', desc: 'Bohrfreie Klemmmarkise, Seitenmarkise, Sichtschutzmatten & Balkon-Klapptische.' },
                 en: { title: 'Balcony privacy screen, clamp awning & set', desc: 'No-drill clamp awning, side screen, privacy panels & balcony sets.' },
-                kw: 'balkon sichtschutz klemmmarkise seitenmarkise balkonmöbel'
+                kw: 'balkon sichtschutz klemmmarkise seitenmarkise markise balkonmöbel balcony'
               },
               {
                 id: 'm_garden_play', type: 'hour', priceModel: 'perHour', price: 95,
@@ -1071,7 +2043,7 @@
                 unit: { de: 'TV', en: 'TV' }, min: 1, max: 4, step: 1, icon: 'i-tv',
                 de: { title: 'TV-Wandhalterung (starr / schwenkbar)', desc: 'Inkl. Wand-Scan, Laser-Ausrichtung & Marken-Dübel für Beton, Ziegel oder Rigips.' },
                 en: { title: 'TV wall mount (fixed / full-motion)', desc: 'Incl. wall scan, laser leveling & heavy-duty anchors.' },
-                kw: 'tv fernseher wandhalterung schwenkbar wall mount',
+                kw: 'tv fernseher wandhalterung wandmontage schwenkbar dübel wall mount',
                 subOptions: [
                   {
                     id: 'cable', type: 'radio',
@@ -1095,28 +2067,28 @@
                 unit: { de: 'Std.', en: 'hr' }, min: 1, max: 12, step: 0.5, icon: 'i-wood',
                 de: { title: 'Akustik-Holzpaneele inkl. Ausschnitte', desc: 'Zuschnitt in Höhe/Breite, Montage mit Kleber oder Schrauben & Steckdosenausschnitte.' },
                 en: { title: 'Acoustic wood panels & cutouts', desc: 'Cut to fit, glued or screwed incl. outlet cutouts.' },
-                kw: 'akustik akustikpaneele akustikwand holzpaneele steckdose acoustic'
+                kw: 'akustik akustikpaneele akustikwand holzpaneele lamellen steckdose acoustic'
               },
               {
                 id: 'b_curtain', type: 'hour', priceModel: 'perHour', price: 95,
                 unit: { de: 'Std.', en: 'hr' }, min: 1, max: 8, step: 0.5, icon: 'i-window',
                 de: { title: 'Gardinenstangen & Betondecken-Schienen', desc: 'Auch harte Betondecken (Bohrhammer mit Absaugung), Vorhangschienen & Seilsysteme.' },
                 en: { title: 'Curtain rods & concrete ceiling rails', desc: 'Incl. hard concrete ceilings (dust-extracted hammer drill) & track rails.' },
-                kw: 'gardinen gardinenstange betondecke schiene vorhang curtains'
+                kw: 'gardinen gardinenstange betondecke decke bohren schiene vorhang curtains'
               },
               {
                 id: 'b_blinds', type: 'quantity', priceModel: 'perUnit', price: 35,
                 unit: { de: 'Fenster', en: 'window' }, min: 1, max: 12, step: 1, icon: 'i-window',
                 de: { title: 'Plissees, Rollos & Jalousien', desc: 'Geklemmt am Fensterflügel oder sauber in Laibung/Wand verschraubt.' },
                 en: { title: 'Pleated shades, roller & Venetian blinds', desc: 'Clamp-on frame fit or clean reveal/wall mounting.' },
-                kw: 'plissee rollo jalousie sonnenschutz fenster blinds'
+                kw: 'plissee plissees rollo jalousie sonnenschutz fenster blinds'
               },
               {
                 id: 'b_shelves', type: 'hour', priceModel: 'perHour', price: 95,
                 unit: { de: 'Std.', en: 'hr' }, min: 1, max: 8, step: 0.5, icon: 'i-hook',
                 de: { title: 'Wandregale, Spiegel & Galeriewand', desc: 'Schweberegale (LACK), schwere Wandspiegel, Bilderleisten & Garderobenhaken.' },
                 en: { title: 'Wall shelves, mirrors & gallery wall', desc: 'Floating shelves, heavy mirrors, picture ledges & coat racks.' },
-                kw: 'regale spiegel bilder galeriewand garderobe shelves'
+                kw: 'regale wandregal spiegel bilder galeriewand garderobe bohren shelves mirror'
               },
               {
                 id: 'b_safety', type: 'hour', priceModel: 'perHour', price: 95,
@@ -1137,13 +2109,13 @@
                 unit: { de: 'Std.', en: 'hr' }, min: 1, max: 10, step: 0.5, icon: 'i-bath',
                 de: { title: 'Waschtischunterschrank & Badblock', desc: 'Hängend oder stehend (IKEA ÄNGSJÖN/HAVBÄCK, Pelipal, Baumarkt) inkl. Ausrichtung.' },
                 en: { title: 'Vanity cabinet & bathroom unit', desc: 'Wall-hung or freestanding (IKEA, Pelipal, DIY) incl. leveling.' },
-                kw: 'waschtisch unterschrank badblock badmöbel ikea ängsjön bath'
+                kw: 'waschtisch unterschrank waschbecken badblock badmöbel ikea ängsjön bath'
               },
               {
                 id: 'b_bath_mirror', type: 'toggle', priceModel: 'fixed', price: 75, icon: 'i-mirror',
                 de: { title: 'Spiegelschrank / Badspiegel (Fliesenbohrung)', desc: 'Rissfreies Bohren in Fliesen/Fugen, exakt ausgerichtet (ohne 230V-Festverdrahtung).' },
                 en: { title: 'Mirror cabinet / bath mirror (tile drill)', desc: 'Crack-free tile/grout drilling, leveled (no hardwired electrical).' },
-                kw: 'spiegelschrank badspiegel fliesen bohren mirror'
+                kw: 'spiegelschrank badspiegel spiegel fliesen bohren mirror'
               },
               {
                 id: 'b_bath_tall', type: 'hour', priceModel: 'perHour', price: 95,
@@ -1190,7 +2162,7 @@
                 unit: { de: 'Std.', en: 'hr' }, min: 1, max: 6, step: 0.5, icon: 'i-door',
                 de: { title: 'PAX- & Küchentüren ausrichten', desc: 'Hängende, schiefe oder schleifende Fronten exakt nachstellen.' },
                 en: { title: 'Align PAX & kitchen doors', desc: 'Adjust sagging, crooked or rubbing cabinet fronts.' },
-                kw: 'türen ausrichten einstellen hängend pax küche'
+                kw: 'türen ausrichten einstellen hängend klemmt pax küche'
               },
               {
                 id: 'b_rep_drawers', type: 'hour', priceModel: 'perHour', price: 75,

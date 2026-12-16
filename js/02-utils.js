@@ -187,7 +187,7 @@
   }
 
   /* ═══════════════════════════════════════════════════════════════
-     02.04 · LANGUAGE SWITCHER
+     02.04 · LIVE BILINGUAL LANGUAGE SWITCHER (DE / EN)
      ═══════════════════════════════════════════════════════════════ */
   function snapshotGermanI18n() {
     $$('[data-i18n]').forEach(function (el) {
@@ -233,12 +233,19 @@
     });
 
     safeSet(App.CONFIG.langKey, next);
-    document.title = next === 'en'
-      ? 'Raphis Furniture Assembly — Augsburg & Munich'
-      : 'Raphis Möbelmontage — Küchen & Möbelmontage Augsburg & München';
+
+    /* Preserve dedicated <title> on legal subpages (impressum, datenschutz, agb, widerruf) */
+    if (document.body.getAttribute('data-page') !== 'legal') {
+      document.title = next === 'en'
+        ? 'Raphis Furniture Assembly — Augsburg & Munich'
+        : 'Raphis Möbelmontage — Küchen & Möbelmontage Augsburg & München';
+    }
 
     if (window.RaphisConfigurator && typeof window.RaphisConfigurator.rerender === 'function') {
       window.RaphisConfigurator.rerender();
+    }
+    if (window.RaphisSections && typeof window.RaphisSections.rerender === 'function') {
+      window.RaphisSections.rerender();
     }
     syncTheme();
     if (typeof App.updateFooterLiveStatus === 'function') {
@@ -333,6 +340,24 @@
         closeMenu();
       }
     });
+
+    /* Auto-close mobile overlays on tablet/orientation resize above mobile breakpoints */
+    window.addEventListener('resize', debounce(function () {
+      if (window.innerWidth > 1080 && $('#mobileMenu') && $('#mobileMenu').classList.contains('open')) {
+        closeMenu();
+      }
+      if (window.innerWidth > 960 && $('#mkReceipt') && $('#mkReceipt').classList.contains('sheet-open')) {
+        $('#mkReceipt').classList.remove('sheet-open');
+        var mobBar = $('#mkMobBar');
+        var sb = $('#mkSheetBackdrop');
+        if (mobBar) mobBar.setAttribute('aria-expanded', 'false');
+        if (sb) {
+          sb.classList.remove('open');
+          sb.setAttribute('aria-hidden', 'true');
+        }
+        syncBodyLock();
+      }
+    }, 150));
   }
 
   /* ═══════════════════════════════════════════════════════════════
@@ -397,62 +422,6 @@
 
       sections.forEach(function (sec) { spy.observe(sec); });
     }
-
-    if (topBtn) {
-      topBtn.addEventListener('click', function () {
-        window.scrollTo({ top: 0, behavior: prefersReduced() ? 'auto' : 'smooth' });
-      });
-    }
-  }
-
-  /* ═══════════════════════════════════════════════════════════════
-     02.06 · SCROLL PROGRESS, STICKY NAV & ACTIVE SECTION SPY
-     ═══════════════════════════════════════════════════════════════ */
-  function initScrollFX() {
-    var nav = $('#nav');
-    var prog = $('#scrollProgress');
-    var topBtn = $('#toTop');
-    var navLinks = $$('.nav-link[href^="#"]');
-    var lastY = window.pageYOffset;
-    var ticking = false;
-
-    function update() {
-      ticking = false;
-      var y = window.pageYOffset;
-      var h = document.documentElement.scrollHeight - window.innerHeight;
-
-      if (prog) {
-        prog.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + '%';
-      }
-      if (nav) {
-        nav.classList.toggle('scrolled', y > 8);
-        if (y > lastY && y > 300) nav.classList.add('hidden');
-        else nav.classList.remove('hidden');
-      }
-      if (topBtn) {
-        topBtn.classList.toggle('show', y > 500);
-      }
-
-      var currentId = '';
-      navLinks.forEach(function (link) {
-        var id = (link.getAttribute('href') || '').slice(1);
-        var sec = document.getElementById(id);
-        if (sec && sec.getBoundingClientRect().top <= 140) currentId = id;
-      });
-      navLinks.forEach(function (link) {
-        link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
-      });
-
-      lastY = y;
-    }
-
-    window.addEventListener('scroll', function () {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    }, { passive: true });
-    update();
 
     if (topBtn) {
       topBtn.addEventListener('click', function () {
