@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Widerrufsbelehrung — Raphis Möbelmontage</title>
-  <meta name="description" content="Widerrufsbelehrung und Muster-Widerrufsformular für Verbraucher gemäß § 312d BGB bei Raphis Möbelmontage." />
+  <title>Widerrufsbelehrung — Raphis Möbelmontage Augsburg & München</title>
+  <meta name="description" content="Widerrufsbelehrung und Muster-Widerrufsformular für Verbraucher gemäß § 312d, § 355 BGB bei Raphis Möbelmontage." />
   <meta name="robots" content="noindex, follow" />
   <meta name="theme-color" content="#F8F6F1" id="themeColor" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
+  <!-- Theme Bootstrap (prevents flash before paint) -->
   <script>
     (function () {
       try {
@@ -21,14 +22,13 @@
     })();
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-
+  <!-- Local Fonts & Modular Stylesheets -->
+  <link rel="stylesheet" href="css/00-fonts.css" />
   <link rel="stylesheet" href="css/01-tokens.css" />
   <link rel="stylesheet" href="css/02-base.css" />
   <link rel="stylesheet" href="css/05-legal.css" />
 
+  <!-- Shared Scripts -->
   <script src="js/01-config.js" defer></script>
   <script src="js/02-utils.js" defer></script>
   <script src="js/04-sections.js" defer></script>
@@ -36,16 +36,19 @@
 
 <body data-page="legal">
 
+<!-- Minimal Icon Sprite -->
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
   <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m22 6-10 7L2 6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
 </svg>
 
 <a href="#main" class="skip-link">Zum Hauptinhalt springen</a>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
+<!-- Header -->
 <header class="nav" id="nav">
   <div class="nav-inner">
     <a href="index.html" class="brand" aria-label="Zurück zu Raphis Möbelmontage">
@@ -80,6 +83,7 @@
   </div>
 </header>
 
+<!-- Main Content -->
 <main id="main" class="legal-main">
   <div class="container">
     <div class="legal-shell">
@@ -89,35 +93,65 @@
         Zurück zur Startseite
       </a>
 
-      <nav class="legal-tabs" aria-label="Rechtliche Seiten">
+      <!-- 4-Page Legal Switcher -->
+      <nav class="legal-tabs" aria-label="Rechtliche Pflichtseiten">
         <a href="impressum.html" class="legal-tab">Impressum <small>§ 5 DDG</small></a>
         <a href="datenschutz.html" class="legal-tab">Datenschutz <small>DSGVO</small></a>
         <a href="agb.html" class="legal-tab">AGB <small>Montage</small></a>
         <a href="widerruf.html" class="legal-tab" aria-current="page">Widerruf <small>§ 312d BGB</small></a>
       </nav>
 
+      <!-- Document Header -->
       <header class="legal-head">
         <span class="eyebrow">Verbraucherrecht · § 312d / § 355 BGB</span>
         <h1>Widerrufsbelehrung</h1>
-        <p class="lead">Informationen zum gesetzlichen Widerrufsrecht für Verbraucher bei Fernabsatzverträgen (z. B. Auftragsbestätigung per WhatsApp, E-Mail oder Telefon).</p>
+        <p class="lead">
+          Informationen zum gesetzlichen Widerrufsrecht für Verbraucher bei Dienstleistungsverträgen im Fernabsatz (z. B. Auftragsbestätigung per WhatsApp, E-Mail oder Telefon) sowie außerhalb von Geschäftsräumen.
+        </p>
         <div class="legal-meta">
           <span>Stand: Dezember 2026</span>
           <button type="button" class="legal-print-btn" onclick="window.print()">Belehrung drucken</button>
         </div>
       </header>
 
+      <!-- Quick-Jump Directory -->
+      <div class="legal-box" style="margin-top:0; margin-bottom:22px;">
+        <strong>Schnellnavigation:</strong>
+        <a href="#geltung">1. Geltungsbereich</a> ·
+        <a href="#widerrufsrecht">2. Widerrufsrecht</a> ·
+        <a href="#folgen">3. Folgen des Widerrufs</a> ·
+        <a href="#erloeschen">4. Vorzeitiges Erlöschen</a> ·
+        <a href="#formular">5. Muster-Widerrufsformular</a>
+      </div>
+
+      <!-- Main Legal Card -->
       <article class="legal-card">
 
-        <section class="legal-section">
-          <h2>Widerrufsrecht</h2>
+        <!-- 01 · Geltungsbereich -->
+        <section class="legal-section" id="geltung">
+          <h2>1. Geltungsbereich (Verbraucher vs. Unternehmer)</h2>
           <p>
-            Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsabschlusses.
+            Das nachfolgende gesetzliche Widerrufsrecht steht ausschließlich <strong>Verbrauchern im Sinne des § 13 BGB</strong> zu. Verbraucher ist jede natürliche Person, die ein Rechtsgeschäft zu Zwecken abschließt, die überwiegend weder ihrer gewerblichen noch ihrer selbständigen beruflichen Tätigkeit zugerechnet werden können.
+          </p>
+          <p>
+            Für <strong>Unternehmer (§ 14 BGB)</strong> – etwa bei gewerblichen Büro- oder Objektmontagen – besteht kein gesetzliches Widerrufsrecht. Über unsere Website selbst erfolgt kein verbindlicher Online-Vertragsschluss; ein Vertrag kommt erst durch Ihre Bestätigung unseres individuellen Festpreis-Angebots (z. B. per E-Mail, WhatsApp oder Telefon) zustande.
+          </p>
+        </section>
+
+        <!-- 02 · Widerrufsrecht -->
+        <section class="legal-section" id="widerrufsrecht">
+          <h2>2. Widerrufsrecht</h2>
+          <p>
+            Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen.
+          </p>
+          <p>
+            Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsabschlusses.
           </p>
           <p>
             Um Ihr Widerrufsrecht auszuüben, müssen Sie uns:
           </p>
           <div class="legal-box">
-            <strong>Raphis Möbelmontage</strong> — <mark class="legal-todo">[Raphael Nachname]</mark><br />
+            <strong>Raphis Möbelmontage</strong> — <mark class="legal-todo">[Vorname Nachname]</mark><br />
             <mark class="legal-todo">[Straße Hausnummer, 861XX Augsburg]</mark><br />
             Telefon: <a href="tel:+491608194018">+49 160 8194018</a><br />
             E-Mail: <a href="mailto:r.lezius@gmail.com">r.lezius@gmail.com</a>
@@ -130,34 +164,40 @@
           </p>
         </section>
 
-        <section class="legal-section">
-          <h2>Folgen des Widerrufs</h2>
+        <!-- 03 · Folgen des Widerrufs -->
+        <section class="legal-section" id="folgen">
+          <h2>3. Folgen des Widerrufs</h2>
           <p>
-            Wenn Sie diesen Vertrag widerrufen, haben wir Ihnen alle Zahlungen, die wir von Ihnen erhalten haben, unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über Ihren Widerruf dieses Vertrags bei uns eingegangen ist. Für diese Rückzahlung verwenden wir dasselbe Zahlungsmittel, das Sie bei der ursprünglichen Transaktion eingesetzt haben, es sei denn, mit Ihnen wurde ausdrücklich etwas anderes vereinbart; in keinem Fall werden Ihnen wegen dieser Rückzahlung Entgelte berechnet.
+            Wenn Sie diesen Vertrag widerrufen, haben wir Ihnen alle Zahlungen, die wir von Ihnen erhalten haben, einschließlich der Lieferkosten (mit Ausnahme der zusätzlichen Kosten, die sich daraus ergeben, dass Sie eine andere Art der Lieferung als die von uns angebotene, günstigste Standardlieferung gewählt haben), unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über Ihren Widerruf dieses Vertrags bei uns eingegangen ist. Für diese Rückzahlung verwenden wir dasselbe Zahlungsmittel, das Sie bei der ursprünglichen Transaktion eingesetzt haben, es sei denn, mit Ihnen wurde ausdrücklich etwas anderes vereinbart; in keinem Fall werden Ihnen wegen dieser Rückzahlung Entgelte berechnet.
           </p>
           <p>
             Haben Sie verlangt, dass die Dienstleistungen während der Widerrufsfrist beginnen sollen, so haben Sie uns einen angemessenen Betrag zu zahlen, der dem Anteil der bis zu dem Zeitpunkt, zu dem Sie uns von der Ausübung des Widerrufsrechts hinsichtlich dieses Vertrags unterrichten, bereits erbrachten Dienstleistungen im Vergleich zum Gesamtumfang der im Vertrag vorgesehenen Dienstleistungen entspricht.
           </p>
         </section>
 
-        <section class="legal-section">
-          <h2>Besonderer Hinweis zum vorzeitigen Erlöschen (§ 356 Abs. 4 BGB)</h2>
+        <!-- 04 · Vorzeitiges Erlöschen -->
+        <section class="legal-section" id="erloeschen">
+          <h2>4. Besonderer Hinweis zum vorzeitigen Erlöschen (§ 356 Abs. 4 BGB)</h2>
           <div class="legal-box legal-box--trust">
+            <strong>Wichtig bei kurzfristigen Montageterminen (innerhalb von 14 Tagen):</strong><br />
             Das Widerrufsrecht erlischt bei einem Vertrag zur Erbringung von Dienstleistungen vorzeitig, wenn wir die Dienstleistung vollständig erbracht haben und mit der Ausführung der Dienstleistung erst begonnen haben, nachdem Sie dazu Ihre ausdrückliche Zustimmung gegeben und gleichzeitig Ihre Kenntnis davon bestätigt haben, dass Sie Ihr Widerrufsrecht bei vollständiger Vertragserfüllung durch uns verlieren.
           </div>
           <p>
-            Unabhängig davon gilt bei uns selbstverständlich: Termine können bis <strong>24 Stunden vor Beginn</strong> völlig unkompliziert und kostenlos verschoben oder abgesagt werden (siehe <a href="agb.html">AGB § 5</a>).
+            Unabhängig vom gesetzlichen Widerrufsrecht gilt bei uns für maximale Flexibilität: Vereinbarte Montagetermin können bis <strong>24 Stunden vor Terminbeginn kostenlos</strong> verschoben oder storniert werden (siehe <a href="agb.html#stornierung">AGB § 5</a>). Zudem leisten Sie bei uns grundsätzlich <strong>0 € Vorkasse</strong> – die Abrechnung erfolgt erst nach gemeinsamer Abnahme.
           </p>
         </section>
 
-        <section class="legal-section">
-          <h2>Muster-Widerrufsformular</h2>
-          <p>(Wenn Sie den Vertrag widerrufen wollen, füllen Sie bitte dieses Formular aus und senden Sie es per E-Mail oder Post zurück.)</p>
+        <!-- 05 · Muster-Widerrufsformular -->
+        <section class="legal-section" id="formular">
+          <h2>5. Muster-Widerrufsformular</h2>
+          <p>
+            (Wenn Sie den Vertrag widerrufen wollen, dann füllen Sie bitte dieses Formular aus und senden Sie es per E-Mail oder Post zurück.)
+          </p>
 
           <div class="legal-form-box">
             <p>
               An:<br />
-              Raphis Möbelmontage — <mark class="legal-todo">[Raphael Nachname]</mark><br />
+              Raphis Möbelmontage — <mark class="legal-todo">[Vorname Nachname]</mark><br />
               <mark class="legal-todo">[Straße Hausnummer, 861XX Augsburg]</mark><br />
               E-Mail: r.lezius@gmail.com
             </p>
@@ -180,6 +220,14 @@
               <small>(*) Unzutreffendes streichen.</small>
             </p>
           </div>
+
+          <p style="margin-top:16px">
+            <a href="mailto:r.lezius@gmail.com?subject=Widerruf%20Montageauftrag%20%E2%80%94%20Raphis%20M%C3%B6belmontage&body=Hallo%20Raphael%2C%0A%0Ahiermit%20widerrufe%20ich%20den%20von%20mir%20abgeschlossenen%20Vertrag%20%C3%BCber%20die%20folgende%20Montageleistung%3A%0A%0ABestellt%20am%3A%20%0AName%3A%20%0AAnschrift%3A%20%0ADatum%3A%20"
+               class="btn btn-ghost btn-sm" style="text-decoration:none">
+              <svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>
+              Widerruf per E-Mail öffnen
+            </a>
+          </p>
         </section>
 
       </article>
@@ -187,6 +235,7 @@
   </div>
 </main>
 
+<!-- Compact Legal Footer -->
 <footer class="legal-footer">
   <div class="container legal-footer-inner">
     <span>© <span id="year">2026</span> Raphis Möbelmontage · Augsburg</span>

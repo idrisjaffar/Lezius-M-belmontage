@@ -14,9 +14,10 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Raphis Möbelmontage — Augsburg &amp; München" />
+ <meta property="og:title" content="Raphis Möbelmontage — Augsburg &amp; München" />
   <meta property="og:description" content="Festpreis vorab. Staubarm. Rechnung nach Abnahme." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://raphis-moebelmontage.de/" />
   <meta property="og:locale" content="de_DE" />
 
   <!-- 00-A · Theme Bootstrap (stays inline to prevent light/dark flash on load) -->
@@ -37,8 +38,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:..." rel="stylesheet" />
 
-  <!-- 00-C · Modular Stylesheets (order matters: tokens -> base -> sections -> overlays) -->
-   <link rel="stylesheet" href="css/00-fonts.css" />
+ <!-- 00-C · Modular Stylesheets (order matters: fonts -> tokens -> base -> sections -> overlays) -->
+  <link rel="stylesheet" href="css/00-fonts.css" />
   <link rel="stylesheet" href="css/01-tokens.css" />
   <link rel="stylesheet" href="css/02-base.css" />
   <link rel="stylesheet" href="css/03-sections.css" />
@@ -70,7 +71,7 @@
     "openingHoursSpecification": {
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      "opens": "08:00",
+      "opens": "18:00",
       "closes": "20:00"
     }
   }
@@ -1198,7 +1199,7 @@
     <div class="section-head section-head--center reveal">
       <span class="eyebrow" data-i18n="cov.eyebrow">Einsatzgebiet &amp; Anfahrt</span>
       <h2 data-i18n="cov.title">Ab Augsburg in alle Richtungen – bis München</h2>
-      <p class="lead" data-i18n="cov.lead">In Augsburg und dem direkten Nahbereich ist die Anfahrt kostenlos. Für das Umland in alle Himmelsrichtungen sowie München gelten faire, feste Pauschalen für Hin- und Rückfahrt.</p>
+      <p class="lead" data-i18n="cov.lead">In Augsburg und dem direkten Nahbereich (0–10 km) ist die Anfahrt kostenlos. Für das Umland in alle Himmelsrichtungen sowie München gelten faire, feste Pauschalen für Hin- und Rückfahrt.</p>
     </div>
 
     <div class="cov-shell reveal">
@@ -1264,9 +1265,9 @@
             <text class="radar-compass" x="396" y="154" text-anchor="end">O</text>
 
             <!-- Clickable Distance Rings (outer to inner) -->
-            <circle class="radar-ring radar-ring--z3" data-radar-zone="muenchen" cx="185" cy="160" r="144" tabindex="0" role="button" aria-label="Zone 3: München &amp; Region (+45 €)"/>
-            <circle class="radar-ring radar-ring--z2" data-radar-zone="umland" cx="185" cy="160" r="92" tabindex="0" role="button" aria-label="Zone 2: Umland alle Richtungen (+25 €)"/>
-            <circle class="radar-ring radar-ring--z1 active" data-radar-zone="augsburg" cx="185" cy="160" r="40" tabindex="0" role="button" aria-label="Zone 1: Augsburg &amp; Nahbereich (0 €)"/>
+            <circle class="radar-ring radar-ring--z3" data-radar-zone="muenchen" cx="185" cy="160" r="144" tabindex="0" role="button" aria-label="Zone 3: München &amp; Region, 40–80 km (+45 €)"/>
+            <circle class="radar-ring radar-ring--z2" data-radar-zone="umland" cx="185" cy="160" r="92" tabindex="0" role="button" aria-label="Zone 2: Umland alle Richtungen, 10–40 km (+25 €)"/>
+            <circle class="radar-ring radar-ring--z1 active" data-radar-zone="augsburg" cx="185" cy="160" r="40" tabindex="0" role="button" aria-label="Zone 1: Augsburg &amp; Nahbereich, 0–10 km (0 €)"/>
 
             <!-- A8 Route Line Augsburg -> Munich -->
             <path class="radar-route" d="M185,160 Q255,162 320,178"/>
@@ -1316,9 +1317,9 @@
           </svg>
 
           <div class="cov-radar-legend">
-            <span><i class="cov-dot cov-dot--z1"></i> <span data-i18n="cov.leg1">0–15 km · 0 €</span></span>
-            <span><i class="cov-dot cov-dot--z2"></i> <span data-i18n="cov.leg2">15–45 km · +25 €</span></span>
-            <span><i class="cov-dot cov-dot--z3"></i> <span data-i18n="cov.leg3">45–80 km · +45 €</span></span>
+            <span><i class="cov-dot cov-dot--z1"></i> <span data-i18n="cov.leg1">0–10 km · 0 €</span></span>
+            <span><i class="cov-dot cov-dot--z2"></i> <span data-i18n="cov.leg2">10–40 km · +25 €</span></span>
+            <span><i class="cov-dot cov-dot--z3"></i> <span data-i18n="cov.leg3">40–80 km · +45 €</span></span>
           </div>
         </div>
       </div>
@@ -1332,7 +1333,7 @@
               <span class="cov-tab-price cov-tab-price--free">0 €</span>
             </span>
             <span class="cov-tab-name" data-i18n="cov.tab1.name">Augsburg</span>
-            <span class="cov-tab-km" data-i18n="cov.tab1.km">0 – 15 km</span>
+            <span class="cov-tab-km" data-i18n="cov.tab1.km">0 – 10 km</span>
           </button>
 
           <button type="button" class="coverage-tab" data-region="umland" role="tab" aria-selected="false">
@@ -1341,7 +1342,7 @@
               <span class="cov-tab-price">+25 €</span>
             </span>
             <span class="cov-tab-name" data-i18n="cov.tab2.name">Umland (alle R.)</span>
-            <span class="cov-tab-km" data-i18n="cov.tab2.km">15 – 45 km</span>
+            <span class="cov-tab-km" data-i18n="cov.tab2.km">10 – 40 km</span>
           </button>
 
           <button type="button" class="coverage-tab" data-region="muenchen" role="tab" aria-selected="false">
@@ -1350,7 +1351,7 @@
               <span class="cov-tab-price">+45 €</span>
             </span>
             <span class="cov-tab-name" data-i18n="cov.tab3.name">München &amp; Reg.</span>
-            <span class="cov-tab-km" data-i18n="cov.tab3.km">45 – 80 km</span>
+            <span class="cov-tab-km" data-i18n="cov.tab3.km">40 – 80 km</span>
           </button>
         </div>
 
@@ -1358,7 +1359,7 @@
         <div class="coverage-panel active" data-panel="augsburg">
           <div class="cov-head">
             <div>
-              <h4 data-i18n="cov.p1.title">Augsburg &amp; direkter Nahbereich</h4>
+              <h4 data-i18n="cov.p1.title">Augsburg &amp; direkter Nahbereich (0 – 10 km)</h4>
               <p data-i18n="cov.p1.desc">Unser Heimatgebiet – Anfahrt, Werkzeug-Transport und Parkplatzsuche sind komplett im Festpreis enthalten.</p>
             </div>
             <div class="cov-fee">
@@ -1405,7 +1406,7 @@
         <div class="coverage-panel" data-panel="umland">
           <div class="cov-head">
             <div>
-              <h4 data-i18n="cov.p2.title">Umland · Alle Himmelsrichtungen (15 – 45 km)</h4>
+              <h4 data-i18n="cov.p2.title">Umland · Alle Himmelsrichtungen (10 – 40 km)</h4>
               <p data-i18n="cov.p2.desc">Ob Richtung Norden, Süden, Osten oder Westen ab Augsburg – ein fairer Pauschalbetrag für Hin- und Rückfahrt.</p>
             </div>
             <div class="cov-fee cov-fee--paid">
@@ -1452,7 +1453,7 @@
         <div class="coverage-panel" data-panel="muenchen">
           <div class="cov-head">
             <div>
-              <h4 data-i18n="cov.p3.title">München &amp; Metropolregion (45 – 80 km)</h4>
+              <h4 data-i18n="cov.p3.title">München &amp; Metropolregion (40 – 80 km)</h4>
               <p data-i18n="cov.p3.desc">Regelmäßig auf der A8 in ganz München sowie Richtung Ulm, Ingolstadt und Starnberg – kalkulierbar mit fester Transportpauschale.</p>
             </div>
             <div class="cov-fee cov-fee--paid">
@@ -1511,7 +1512,7 @@
         <div class="cov-policy-ico" aria-hidden="true"><svg class="ico"><use href="#i-truck"/></svg></div>
         <div>
           <strong data-i18n="cov.pol2t">Nur Augsburg komplett 0 €</strong>
-          <span data-i18n="cov.pol2">Im Stadtgebiet Augsburg &amp; direkten Nahbereich berechnen wir keinerlei Transportkosten.</span>
+          <span data-i18n="cov.pol2">Im Stadtgebiet Augsburg &amp; direkten Nahbereich (0–10 km) berechnen wir keinerlei Transportkosten.</span>
         </div>
       </div>
       <div class="cov-policy">
@@ -2077,8 +2078,7 @@
             <div class="faq-a">
               <div>
                 <div class="faq-a-inner">
-                  <p data-i18n="faq.a7">Sie erhalten meist innerhalb von 24 Stunden ein Angebot mit konkreten Terminvorschlägen – kleinere Montagen klappen in Augsburg oft noch <strong>in derselben Woche</strong>. Regulär montiere ich Mo–Fr von 08:00 bis 20:00 Uhr; <strong>Samstagstermine</strong> sind auf Wunsch mit Wochenend-Pauschale (<strong>+60 €</strong>) möglich.</p>
-                </div>
+                <p data-i18n="faq.a7">Sie erhalten meist innerhalb von 24 Stunden ein Angebot mit konkreten Terminvorschlägen – kleinere Montagen klappen in Augsburg oft noch <strong>in derselben Woche</strong>. Regulär montiere ich Mo–Fr von 18:00 bis 20:00 Uhr; <strong>Samstagstermine</strong> sind auf Wunsch mit Wochenend-Pauschale (<strong>+60 €</strong>) möglich.</p>  
               </div>
             </div>
           </div>
@@ -2395,7 +2395,7 @@
         <div class="f-hours-box">
           <svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>
           <div>
-            <strong data-i18n="footer.hours">Mo – Fr · 08:00 – 20:00 Uhr</strong>
+            <strong data-i18n="footer.hours">Mo – Fr · 18:00 – 20:00 Uhr</strong>
             <span data-i18n="footer.hoursSub">Samstagstermine auf Anfrage (+60 €) · Keine Vorkasse</span>
           </div>
         </div>

@@ -1,9 +1,10 @@
 /* ============================================================
-   02 · BASE, LAYOUT, BUTTONS, NAVIGATION & GLOBAL EFFECTS
+   02 · BASE, LAYOUT, BUTTONS, NAVIGATION & GLOBAL EFFECTS (2026)
    Depends on: css/01-tokens.css
+   Part 1 of 2: Reset, Scrollbars, Typography, A11y, Icons & Layout
    ============================================================ */
 
-/* 02.01 · Reset */
+/* 02.01 · Modern Reset & Viewport Architecture */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -13,50 +14,109 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--nav-h) + 20px);
+  scrollbar-gutter: stable;
   -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   color-scheme: light;
+  /* Native thin scrollbar (Firefox & Chromium 2026) */
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-3) transparent;
 }
-[data-theme="dark"] { color-scheme: dark; }
+html.no-smooth-scroll {
+  scroll-behavior: auto !important;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* Custom WebKit Scrollbar (Safari, Edge, Chrome) */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-3);
+  border-radius: var(--pill);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
 
 body {
   background-color: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 16.5px;
+  font-size: clamp(15.5px, 1.05vw, 16.5px);
   line-height: 1.62;
+  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   overflow-x: clip;
+  overscroll-behavior-y: none;
   transition: background-color .35s var(--ease), color .35s var(--ease);
   -webkit-tap-highlight-color: transparent;
 }
-body.locked { overflow: hidden; }
 
-main, footer { position: relative; z-index: 1; }
+/* Zero-jump scroll lock for iOS, Android & Desktop modals/sheets */
+body.locked {
+  position: fixed;
+  left: 0;
+  right: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+main, footer {
+  position: relative;
+  z-index: 1;
+}
 
 a { color: inherit; text-decoration: none; }
-img, svg { display: block; max-width: 100%; }
+img, svg, picture, video, canvas { display: block; max-width: 100%; }
 ul, ol { list-style: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { background: none; border: none; cursor: pointer; }
 p { text-wrap: pretty; }
 
+/* Instant tap response on all touch devices */
+a, button, input, label, select, textarea, summary {
+  touch-action: manipulation;
+}
 
-/* 02.02 · Typography Base */
+
+/* 02.02 · Fluid & Optical Typography */
 h1, h2, h3, h4 {
   font-family: var(--font-display);
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -.035em;
   text-wrap: balance;
+  font-optical-sizing: auto;
 }
-h1 { font-size: clamp(2.4rem, 6vw, 4.6rem); letter-spacing: -.04em; }
-h2 { font-size: clamp(1.85rem, 3.8vw, 2.9rem); }
-h3 { font-size: clamp(1.1rem, 1.7vw, 1.32rem); line-height: 1.18; letter-spacing: -.025em; }
+h1 { font-size: clamp(2.35rem, 6vw, 4.6rem); letter-spacing: -.04em; }
+h2 { font-size: clamp(1.8rem, 3.8vw, 2.9rem); }
+h3 { font-size: clamp(1.08rem, 1.7vw, 1.32rem); line-height: 1.18; letter-spacing: -.025em; }
 h4 { font-size: 1rem; line-height: 1.3; letter-spacing: -.015em; }
 
+/* Tabular numbers for aligned prices, counters & totals */
+.tnum,
+.price,
+.counter,
+.mk-price,
+.mk-step-val {
+  font-variant-numeric: tabular-nums;
+}
 
-/* 02.03 · Accessibility */
+
+/* 02.03 · Accessibility & High-Contrast Support */
 ::selection {
   background: var(--color-action);
   color: var(--color-action-fg);
@@ -65,20 +125,34 @@ h4 { font-size: 1rem; line-height: 1.3; letter-spacing: -.015em; }
 :focus-visible {
   outline: 2.5px solid var(--color-focus);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 6px;
   box-shadow: 0 0 0 6px var(--color-focus-ring);
 }
 
+@media (prefers-contrast: more) {
+  :root {
+    --line: rgba(28, 26, 22, .22);
+    --line-2: rgba(28, 26, 22, .38);
+    --line-3: rgba(28, 26, 22, .55);
+  }
+  [data-theme="dark"] {
+    --line: rgba(242, 238, 230, .24);
+    --line-2: rgba(242, 238, 230, .42);
+    --line-3: rgba(242, 238, 230, .62);
+  }
+}
+
 .skip-link {
-  position: absolute;
+  position: fixed;
   top: -120px;
-  left: 16px;
+  left: max(16px, env(safe-area-inset-left, 0px));
   z-index: 9000;
   padding: 12px 22px;
   background: var(--ink);
   color: var(--paper);
   border-radius: var(--r-sm);
   font-weight: 600;
+  box-shadow: var(--shadow-md);
   transition: top .25s var(--ease);
 }
 .skip-link:focus { top: 16px; }
@@ -107,6 +181,76 @@ h4 { font-size: 1rem; line-height: 1.3; letter-spacing: -.015em; }
   height: 22px;
   stroke-width: 1.7;
 }
+
+
+/* ============================================================
+   03 · LAYOUT & SAFE-AREA CONTAINERS
+   ============================================================ */
+
+/* 03.01 · Container (Safe-area aware for notched phones in landscape) */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-left: max(clamp(18px, 4vw, 44px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(18px, 4vw, 44px), env(safe-area-inset-right, 0px));
+}
+
+/* 03.02 · Sections */
+.section {
+  padding-block: clamp(56px, 8vw, 110px);
+  position: relative;
+  isolation: isolate;
+}
+.section--alt {
+  background: var(--paper-2);
+}
+
+/* 03.03 · Section Headers */
+.section-head {
+  max-width: 720px;
+  margin-bottom: clamp(30px, 4.5vw, 52px);
+}
+.section-head--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--color-action);
+  margin-bottom: 14px;
+}
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  opacity: .7;
+}
+.section-head--center .eyebrow::after {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  opacity: .7;
+}
+
+.lead {
+  font-size: clamp(.98rem, 1.35vw, 1.1rem);
+  color: var(--ink-2);
+  line-height: 1.7;
+  margin-top: 14px;
+}
+
+/* [PART 2 OF css/02-base.css GOES DIRECTLY BELOW THIS LINE] */
 
 
 /* ============================================================
@@ -176,7 +320,7 @@ h4 { font-size: 1rem; line-height: 1.3; letter-spacing: -.015em; }
 
 
 /* ============================================================
-   04 · BUTTONS
+   04 · BUTTONS (2026 Tactile & Pointer-Aware)
    ============================================================ */
 
 /* 04.01 · Base */
@@ -200,21 +344,24 @@ h4 { font-size: 1rem; line-height: 1.3; letter-spacing: -.015em; }
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  transition: transform .3s var(--ease-out),
-              background .3s var(--ease-out),
-              color .3s var(--ease-out),
-              box-shadow .3s var(--ease-out),
-              border-color .3s var(--ease-out);
+  transition: transform .28s var(--ease-out),
+              background .28s var(--ease-out),
+              color .28s var(--ease-out),
+              box-shadow .28s var(--ease-out),
+              border-color .28s var(--ease-out);
   -webkit-user-select: none;
   user-select: none;
   white-space: nowrap;
   cursor: pointer;
   font-family: var(--font-body);
 }
-.btn .ico { transition: transform .3s var(--ease-out); }
-.btn:hover { transform: translateY(-1.5px); }
+.btn .ico { transition: transform .28s var(--ease-out); }
 .btn:active { transform: translateY(0) scale(.97); }
-.btn:hover .ico { transform: translateX(2px); }
+
+@media (hover: hover) {
+  .btn:hover { transform: translateY(-1.5px); }
+  .btn:hover .ico { transform: translateX(2px); }
+}
 
 /* 04.02 · Variants */
 .btn-primary {
@@ -222,17 +369,21 @@ h4 { font-size: 1rem; line-height: 1.3; letter-spacing: -.015em; }
   --btn-fg: var(--color-action-fg);
   box-shadow: var(--shadow-glow);
 }
-.btn-primary:hover { --btn-bg: var(--color-action-hover); }
+@media (hover: hover) {
+  .btn-primary:hover { --btn-bg: var(--color-action-hover); }
+}
 
 .btn-ink {
   --btn-bg: var(--ink);
   --btn-fg: var(--btn-ink);
   box-shadow: var(--shadow-md);
 }
-.btn-ink:hover {
-  --btn-bg: var(--color-action);
-  --btn-fg: var(--color-action-fg);
-  box-shadow: var(--shadow-glow);
+@media (hover: hover) {
+  .btn-ink:hover {
+    --btn-bg: var(--color-action);
+    --btn-fg: var(--color-action-fg);
+    box-shadow: var(--shadow-glow);
+  }
 }
 
 .btn-ghost {
@@ -240,10 +391,12 @@ h4 { font-size: 1rem; line-height: 1.3; letter-spacing: -.015em; }
   color: var(--ink);
   background: transparent;
 }
-.btn-ghost:hover {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--btn-ink);
+@media (hover: hover) {
+  .btn-ghost:hover {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--btn-ink);
+  }
 }
 
 /* 04.03 · Sizes & States */
@@ -258,7 +411,7 @@ h4 { font-size: 1rem; line-height: 1.3; letter-spacing: -.015em; }
 
 
 /* ============================================================
-   05 · NAVIGATION
+   05 · NAVIGATION (GPU-Accelerated Glass Header & 100dvh Drawer)
    ============================================================ */
 
 /* 05.01 · Header Bar */
@@ -269,23 +422,28 @@ h4 { font-size: 1rem; line-height: 1.3; letter-spacing: -.015em; }
   z-index: 900;
   display: flex;
   align-items: center;
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   backdrop-filter: blur(20px) saturate(180%);
   border-bottom: 1px solid transparent;
-  transition: transform .5s var(--ease-out), border-color .3s, box-shadow .3s;
+  contain: layout style;
+  will-change: transform;
+  transition: transform .42s var(--ease-out), border-color .28s, box-shadow .28s;
 }
 .nav.scrolled {
   border-bottom-color: var(--line);
   box-shadow: 0 12px 30px -24px rgba(28, 26, 22, .24);
 }
-.nav.hidden { transform: translateY(-102%); }
+.nav.hidden {
+  transform: translate3d(0, -104%, 0);
+}
 
 .nav-inner {
   width: 100%;
   max-width: var(--container);
   margin-inline: auto;
-  padding-inline: clamp(14px, 3.5vw, 44px);
+  padding-left: max(clamp(14px, 3.5vw, 44px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(14px, 3.5vw, 44px), env(safe-area-inset-right, 0px));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -306,7 +464,9 @@ h4 { font-size: 1rem; line-height: 1.3; letter-spacing: -.015em; }
   flex-shrink: 0;
   transition: transform .45s var(--spring);
 }
-.brand:hover .brand-mark { transform: rotate(-6deg) scale(1.05); }
+@media (hover: hover) {
+  .brand:hover .brand-mark { transform: rotate(-6deg) scale(1.05); }
+}
 
 .brand-text {
   display: flex;
@@ -352,9 +512,11 @@ h4 { font-size: 1rem; line-height: 1.3; letter-spacing: -.015em; }
   white-space: nowrap;
   transition: color .22s var(--ease-out), background .22s var(--ease-out);
 }
-.nav-link:hover {
-  color: var(--ink);
-  background: color-mix(in srgb, var(--ink) 5%, transparent);
+@media (hover: hover) {
+  .nav-link:hover {
+    color: var(--ink);
+    background: color-mix(in srgb, var(--ink) 5%, transparent);
+  }
 }
 .nav-link.active {
   color: var(--ink);
@@ -382,10 +544,12 @@ h4 { font-size: 1rem; line-height: 1.3; letter-spacing: -.015em; }
   font-size: .9rem;
   transition: all .35s var(--spring);
 }
-.icon-btn:hover {
-  color: var(--color-action);
-  border-color: var(--color-action);
-  transform: rotate(20deg);
+@media (hover: hover) {
+  .icon-btn:hover {
+    color: var(--color-action);
+    border-color: var(--color-action);
+    transform: rotate(20deg);
+  }
 }
 .icon-btn:active { transform: rotate(20deg) scale(.92); }
 
@@ -410,7 +574,9 @@ h4 { font-size: 1rem; line-height: 1.3; letter-spacing: -.015em; }
   transition: all .22s var(--ease-out);
 }
 .lang-switch button.active { background: var(--ink); color: var(--btn-ink); }
-.lang-switch button:not(.active):hover { color: var(--color-action); }
+@media (hover: hover) {
+  .lang-switch button:not(.active):hover { color: var(--color-action); }
+}
 
 /* 05.06 · Menu Toggle */
 .hamburger {
@@ -430,7 +596,7 @@ h4 { font-size: 1rem; line-height: 1.3; letter-spacing: -.015em; }
   height: 1.6px;
   border-radius: 2px;
   background: var(--ink);
-  transition: all .35s var(--ease);
+  transition: transform .35s var(--ease), opacity .25s var(--ease);
 }
 .hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
 .hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
@@ -448,7 +614,7 @@ h4 { font-size: 1rem; line-height: 1.3; letter-spacing: -.015em; }
   .brand { gap: 9px; }
 }
 
-/* 05.08 · Mobile Slide-Out */
+/* 05.08 · Mobile Slide-Out Drawer (100dvh + Scroll Containment) */
 .nav-backdrop {
   position: fixed;
   inset: 0;
@@ -458,7 +624,7 @@ h4 { font-size: 1rem; line-height: 1.3; letter-spacing: -.015em; }
   backdrop-filter: blur(8px);
   opacity: 0;
   visibility: hidden;
-  transition: opacity .38s var(--ease-out), visibility .38s;
+  transition: opacity .35s var(--ease-out), visibility .35s;
 }
 .nav-backdrop.open { opacity: 1; visibility: visible; }
 
@@ -467,18 +633,24 @@ h4 { font-size: 1rem; line-height: 1.3; letter-spacing: -.015em; }
   top: 0;
   right: 0;
   bottom: 0;
+  height: 100vh;
   width: min(88%, 380px);
   z-index: 890;
   background: var(--paper);
   border-left: 1px solid var(--line);
-  transform: translateX(102%);
-  transition: transform .48s var(--ease-out);
+  transform: translate3d(102%, 0, 0);
+  transition: transform .44s var(--ease-out);
   display: flex;
   flex-direction: column;
-  padding: calc(var(--nav-h) + 14px) 22px 28px;
+  padding: calc(var(--nav-h) + 14px) 22px calc(28px + var(--safe-b));
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
-.mobile-menu.open { transform: translateX(0); }
+@supports (height: 100dvh) {
+  .mobile-menu { height: 100dvh; }
+}
+.mobile-menu.open { transform: translate3d(0, 0, 0); }
 
 .m-head-row {
   display: flex;
@@ -514,8 +686,10 @@ h4 { font-size: 1rem; line-height: 1.3; letter-spacing: -.015em; }
   color: var(--ink-4);
   transition: transform .25s var(--ease-out);
 }
-.mobile-menu .m-link:hover { color: var(--color-action); padding-left: 6px; }
-.mobile-menu .m-link:hover .ico { transform: translateX(3px); color: var(--color-action); }
+@media (hover: hover) {
+  .mobile-menu .m-link:hover { color: var(--color-action); padding-left: 6px; }
+  .mobile-menu .m-link:hover .ico { transform: translateX(3px); color: var(--color-action); }
+}
 
 .mobile-menu .m-foot {
   margin-top: auto;
@@ -535,10 +709,20 @@ h4 { font-size: 1rem; line-height: 1.3; letter-spacing: -.015em; }
 
 
 /* ============================================================
-   06 · GLOBAL EFFECTS & UTILITIES
+   06 · GLOBAL EFFECTS, VIEW TRANSITIONS & SCROLL-DRIVEN PROGRESS
    ============================================================ */
 
-/* 06.01 · Section Radial Glows */
+/* 06.01 · Cross-Document View Transitions (index <-> legal pages) */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: .24s;
+  animation-timing-function: var(--ease-out);
+}
+
+/* 06.02 · Section Radial Glows */
 .section::before {
   content: "";
   position: absolute;
@@ -569,7 +753,7 @@ h4 { font-size: 1rem; line-height: 1.3; letter-spacing: -.015em; }
   );
 }
 
-/* 06.02 · Badges */
+/* 06.03 · Badges */
 .badge-accent {
   display: inline-flex;
   align-items: center;
@@ -609,18 +793,20 @@ h4 { font-size: 1rem; line-height: 1.3; letter-spacing: -.015em; }
   box-shadow: 0 0 18px -4px var(--trust-a35);
 }
 
-/* 06.03 · Card Hover & CTA Shimmer */
+/* 06.04 · Card Hover & CTA Shimmer */
 .card-hover {
   transition: background .3s var(--ease-out),
               border-color .3s var(--ease-out),
               box-shadow .35s var(--ease-out),
               transform .35s var(--ease-out);
 }
-.card-hover:hover {
-  background: var(--surface-hover);
-  border-color: var(--accent-a40);
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md), var(--shadow-glow);
+@media (hover: hover) {
+  .card-hover:hover {
+    background: var(--surface-hover);
+    border-color: var(--accent-a40);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md), var(--shadow-glow);
+  }
 }
 
 .btn-action {
@@ -642,9 +828,11 @@ h4 { font-size: 1rem; line-height: 1.3; letter-spacing: -.015em; }
   transition: transform .7s var(--ease-out);
   pointer-events: none;
 }
-.btn-action:hover::after { transform: translateX(100%); }
+@media (hover: hover) {
+  .btn-action:hover::after { transform: translateX(100%); }
+}
 
-/* 06.04 · Animated Underline */
+/* 06.05 · Animated Underline */
 .gold-underline {
   position: relative;
   display: inline-block;
@@ -668,9 +856,11 @@ h4 { font-size: 1rem; line-height: 1.3; letter-spacing: -.015em; }
   background-position: 0 0;
   transition: background-position 1.2s var(--ease-out);
 }
-.gold-underline:hover::after { background-position: 200% 0; }
+@media (hover: hover) {
+  .gold-underline:hover::after { background-position: 200% 0; }
+}
 
-/* 06.05 · Scroll Progress, Reveals & Range Slider */
+/* 06.06 · GPU-Composited Scroll Progress Bar */
 .scroll-progress {
   position: fixed;
   top: 0;
@@ -682,6 +872,21 @@ h4 { font-size: 1rem; line-height: 1.3; letter-spacing: -.015em; }
   pointer-events: none;
 }
 
+@supports (animation-timeline: scroll()) {
+  @keyframes scrollProgressScale {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+  .scroll-progress {
+    width: 100% !important;
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    animation: scrollProgressScale linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+/* 06.07 · Scroll Reveals & Range Slider */
 .reveal,
 .reveal-stagger > * {
   opacity: 0;
@@ -705,9 +910,13 @@ h4 { font-size: 1rem; line-height: 1.3; letter-spacing: -.015em; }
   cursor: pointer;
 }
 
-/* 06.06 · Base Reduced Motion */
+/* 06.08 · Base Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: .01ms;
+  }
   .reveal,
   .reveal-stagger > * {
     opacity: 1;

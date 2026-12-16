@@ -257,18 +257,36 @@
   }
 
   /* ═══════════════════════════════════════════════════════════════
-     02.05 · BODY SCROLL LOCK & MOBILE SLIDE-OUT MENU
+     02.05 · ZERO-JUMP BODY SCROLL LOCK & MOBILE SLIDE-OUT MENU
      ═══════════════════════════════════════════════════════════════ */
+  var savedScrollY = 0;
+  var isBodyLocked = false;
+
   function syncBodyLock() {
     var sheetOpen = !!($('#mkReceipt') && $('#mkReceipt').classList.contains('sheet-open'));
-    var locked =
+    var shouldLock =
       ($('#mobileMenu') && $('#mobileMenu').classList.contains('open')) ||
       sheetOpen ||
       ($('#svcModalBackdrop') && $('#svcModalBackdrop').classList.contains('open')) ||
       ($('#mkPreviewBackdrop') && $('#mkPreviewBackdrop').classList.contains('open'));
 
-    document.body.classList.toggle('locked', !!locked);
     document.body.classList.toggle('sheet-open', sheetOpen);
+
+    if (shouldLock && !isBodyLocked) {
+      savedScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+      isBodyLocked = true;
+      document.body.style.top = '-' + savedScrollY + 'px';
+      document.body.classList.add('locked');
+    } else if (!shouldLock && isBodyLocked) {
+      isBodyLocked = false;
+      root.classList.add('no-smooth-scroll');
+      document.body.classList.remove('locked');
+      document.body.style.top = '';
+      window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+      requestAnimationFrame(function () {
+        root.classList.remove('no-smooth-scroll');
+      });
+    }
   }
 
   function openMenu() {
@@ -315,6 +333,76 @@
         closeMenu();
       }
     });
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
+     02.06 · SCROLL PROGRESS, JITTER-FREE NAV & INTERSECTION SPY
+     ═══════════════════════════════════════════════════════════════ */
+  function initScrollFX() {
+    var nav = $('#nav');
+    var prog = $('#scrollProgress');
+    var topBtn = $('#toTop');
+    var navLinks = $$('.nav-link[href^="#"]');
+    var lastY = window.pageYOffset;
+    var ticking = false;
+    var DELTA = 12; /* 12px deadzone prevents mobile bounce flicker */
+    var cssScrollTimeline = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline', 'scroll()'));
+
+    function update() {
+      ticking = false;
+      if (isBodyLocked) return;
+
+      var y = Math.max(0, window.pageYOffset);
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+
+      if (prog && !cssScrollTimeline) {
+        prog.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + '%';
+      }
+      if (topBtn) {
+        topBtn.classList.toggle('show', y > 500);
+      }
+      if (nav) {
+        nav.classList.toggle('scrolled', y > 8);
+        if (Math.abs(y - lastY) >= DELTA) {
+          if (y > lastY && y > 300) nav.classList.add('hidden');
+          else nav.classList.remove('hidden');
+          lastY = y;
+        }
+      }
+    }
+
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }, { passive: true });
+    update();
+
+    /* Zero-layout-thrash active nav highlighting */
+    if ('IntersectionObserver' in window && navLinks.length) {
+      var sections = navLinks.map(function (link) {
+        return document.getElementById((link.getAttribute('href') || '').slice(1));
+      }).filter(Boolean);
+
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var activeHref = '#' + entry.target.id;
+          navLinks.forEach(function (link) {
+            link.classList.toggle('active', link.getAttribute('href') === activeHref);
+          });
+        });
+      }, { rootMargin: '-28% 0px -60% 0px', threshold: 0 });
+
+      sections.forEach(function (sec) { spy.observe(sec); });
+    }
+
+    if (topBtn) {
+      topBtn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: prefersReduced() ? 'auto' : 'smooth' });
+      });
+    }
   }
 
   /* ═══════════════════════════════════════════════════════════════

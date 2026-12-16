@@ -169,20 +169,20 @@
         selectRegion(zone);
         resBox.classList.toggle('is-paid', zone !== 'augsburg');
 
-        if (zone === 'augsburg') {
-          resTitle.textContent = isEn ? 'Zone 1 · Augsburg & nearby' : 'Zone 1 · Augsburg & Nahbereich';
+      if (zone === 'augsburg') {
+          resTitle.textContent = isEn ? 'Zone 1 · Augsburg & nearby (0–10 km)' : 'Zone 1 · Augsburg & Nahbereich (0–10 km)';
           resFee.textContent = isEn ? '0 € travel' : '0 € Anfahrt';
           resDesc.textContent = isEn
             ? 'Great news! Travel to "' + val + '" is completely free (0 €).'
             : 'Super! Für „' + val + '“ ist die Anfahrt komplett kostenlos (0 €).';
         } else if (zone === 'umland') {
-          resTitle.textContent = isEn ? 'Zone 2 · Surrounding area (15–45 km)' : 'Zone 2 · Umland (15–45 km)';
+          resTitle.textContent = isEn ? 'Zone 2 · Surrounding area (10–40 km)' : 'Zone 2 · Umland (10–40 km)';
           resFee.textContent = isEn ? '+25 € flat' : '+25 € Pauschale';
           resDesc.textContent = isEn
             ? 'For "' + val + '" our flat round-trip travel fee of +25 € applies.'
             : 'Für „' + val + '“ gilt die faire Hin- & Rückfahrtpauschale von +25 €.';
         } else {
-          resTitle.textContent = isEn ? 'Zone 3 · Munich & region (45–80 km)' : 'Zone 3 · München & Region (45–80 km)';
+          resTitle.textContent = isEn ? 'Zone 3 · Munich & region (40–80 km)' : 'Zone 3 · München & Region (40–80 km)';
           resFee.textContent = isEn ? '+45 € flat' : '+45 € Pauschale';
           resDesc.textContent = isEn
             ? 'For "' + val + '" our flat round-trip travel fee of +45 € applies.'
@@ -423,7 +423,7 @@
     var now = new Date();
     var day = now.getDay();
     var hour = now.getHours();
-    var isOpen = day >= 1 && day <= 5 && hour >= 8 && hour < 20;
+    var isOpen = day >= 1 && day <= 5 && hour >= 18 && hour < 20;
     badge.classList.toggle('is-away', !isOpen);
     label.textContent = isOpen ? t('footer.statusOpen') : t('footer.statusAway');
   }

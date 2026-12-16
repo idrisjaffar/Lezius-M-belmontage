@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>AGB &amp; Montagebedingungen — Raphis Möbelmontage</title>
-  <meta name="description" content="Allgemeine Geschäfts- und Montagebedingungen von Raphis Möbelmontage (Augsburg, Umland &amp; München)." />
+  <title>AGB & Montagebedingungen — Raphis Möbelmontage Augsburg & München</title>
+  <meta name="description" content="Allgemeine Geschäfts- und Montagebedingungen von Raphis Möbelmontage (Augsburg, Umland & München)." />
   <meta name="robots" content="noindex, follow" />
   <meta name="theme-color" content="#F8F6F1" id="themeColor" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
+  <!-- Theme Bootstrap (prevents flash before paint) -->
   <script>
     (function () {
       try {
@@ -21,14 +22,13 @@
     })();
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-
+  <!-- Local Fonts & Modular Stylesheets -->
+  <link rel="stylesheet" href="css/00-fonts.css" />
   <link rel="stylesheet" href="css/01-tokens.css" />
   <link rel="stylesheet" href="css/02-base.css" />
   <link rel="stylesheet" href="css/05-legal.css" />
 
+  <!-- Shared Scripts -->
   <script src="js/01-config.js" defer></script>
   <script src="js/02-utils.js" defer></script>
   <script src="js/04-sections.js" defer></script>
@@ -36,6 +36,7 @@
 
 <body data-page="legal">
 
+<!-- Minimal Icon Sprite -->
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
   <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -46,6 +47,7 @@
 <a href="#main" class="skip-link">Zum Hauptinhalt springen</a>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
+<!-- Header -->
 <header class="nav" id="nav">
   <div class="nav-inner">
     <a href="index.html" class="brand" aria-label="Zurück zu Raphis Möbelmontage">
@@ -80,6 +82,7 @@
   </div>
 </header>
 
+<!-- Main Content -->
 <main id="main" class="legal-main">
   <div class="container">
     <div class="legal-shell">
@@ -89,39 +92,59 @@
         Zurück zur Startseite
       </a>
 
-      <nav class="legal-tabs" aria-label="Rechtliche Seiten">
+      <!-- 4-Page Legal Switcher -->
+      <nav class="legal-tabs" aria-label="Rechtliche Pflichtseiten">
         <a href="impressum.html" class="legal-tab">Impressum <small>§ 5 DDG</small></a>
         <a href="datenschutz.html" class="legal-tab">Datenschutz <small>DSGVO</small></a>
         <a href="agb.html" class="legal-tab" aria-current="page">AGB <small>Montage</small></a>
         <a href="widerruf.html" class="legal-tab">Widerruf <small>§ 312d BGB</small></a>
       </nav>
 
+      <!-- Document Header -->
       <header class="legal-head">
-        <span class="eyebrow">B2C &amp; B2B · Montagebedingungen</span>
+        <span class="eyebrow">B2C & B2B · Montagebedingungen</span>
         <h1>Allgemeine Geschäftsbedingungen (AGB)</h1>
-        <p class="lead">Klare, faire Spielregeln für Küchen-, Arbeitsplatten- und Möbelmontagen durch Raphis Möbelmontage in Augsburg, Umland und München.</p>
+        <p class="lead">
+          Klare, faire Spielregeln für Küchen-, Arbeitsplatten- und Möbelmontagen durch Raphis Möbelmontage in Augsburg, Umland und München.
+        </p>
         <div class="legal-meta">
           <span>Stand: Dezember 2026</span>
           <button type="button" class="legal-print-btn" onclick="window.print()">AGB drucken</button>
         </div>
       </header>
 
+      <!-- Quick-Jump Directory -->
+      <div class="legal-box" style="margin-top:0; margin-bottom:22px;">
+        <strong>Schnellnavigation:</strong>
+        <a href="#geltung">§ 1 Vertrag</a> ·
+        <a href="#leistung">§ 2 Leistung & Grenzen</a> ·
+        <a href="#preise">§ 3 Preise & Anfahrt</a> ·
+        <a href="#mitwirkung">§ 4 Vorbereitung</a> ·
+        <a href="#stornierung">§ 5 Stornierung</a> ·
+        <a href="#abnahme">§ 6 Abnahme & Zahlung</a> ·
+        <a href="#gewaehrleistung">§ 7 Haftung</a> ·
+        <a href="#schluss">§ 8 Schluss</a>
+      </div>
+
+      <!-- Main Legal Card -->
       <article class="legal-card">
 
-        <section class="legal-section">
-          <h2>§ 1 Geltungsbereich &amp; Vertragsschluss</h2>
+        <!-- § 1 -->
+        <section class="legal-section" id="geltung">
+          <h2>§ 1 Geltungsbereich & Vertragsschluss</h2>
           <p>
             (1) Diese Allgemeinen Geschäftsbedingungen gelten für alle Montage-, Anpassungs-, Anschluss- und Demontageleistungen von <strong>Raphis Möbelmontage</strong> (nachfolgend „Auftragnehmer“) gegenüber Verbrauchern (§ 13 BGB) und Unternehmern (§ 14 BGB).
           </p>
           <p>
-            (2) Die im Online-Auftragsrechner dargestellten Preise sind <strong>unverbindliche Richtwerte</strong>. Ein verbindlicher Vertrag kommt erst zustande, wenn der Auftragnehmer nach Prüfung der Kundenangaben (z. B. Auftragsbon, Fotos oder Küchenplan) ein konkretes Festpreis-Angebot per WhatsApp oder E-Mail abgibt und der Kunde dieses bestätigt.
+            (2) Die im Online-Auftragsrechner dargestellten Beträge sind <strong>unverbindliche Richtwerte</strong>. Ein verbindlicher Vertrag kommt erst zustande, wenn der Auftragnehmer nach Prüfung der Kundenangaben (z. B. Auftragsbon, Fotos oder Küchenplan) ein konkretes Festpreis-Angebot per WhatsApp oder E-Mail abgibt und der Kunde dieses bestätigt.
           </p>
         </section>
 
-        <section class="legal-section">
-          <h2>§ 2 Leistungsumfang &amp; klare Leistungsgrenzen</h2>
+        <!-- § 2 -->
+        <section class="legal-section" id="leistung">
+          <h2>§ 2 Leistungsumfang & klare Leistungsgrenzen</h2>
           <p>
-            (1) Der genaue Leistungsumfang ergibt sich aus dem individuell bestätigten Angebot. Der Auftragnehmer bringt eigenes Profi-Werkzeug, Staubabsaugung, Leitungssucher sowie Standard-Befestigungsmaterial (Marken-Dübel für Beton/Ziegel) mit.
+            (1) Der genaue Leistungsumfang ergibt sich aus dem individuell bestätigten Angebot. Der Auftragnehmer bringt eigenes Profi-Werkzeug, Staubabsaugung, Leitungssucher sowie Standard-Befestigungsmaterial (Marken-Dübel für Beton und Ziegel) mit.
           </p>
           <p>
             (2) Der zertifizierte Wasseranschluss umfasst das Anschließen von Spülen, Armaturen, Niederdruck-Boilern, Siphons, Geschirrspülern und Waschmaschinen an <strong>vorhandene, intakte Eckventile und Abflussanschlüsse</strong> inklusive Dichtheitstest sowie den Anschluss steckerfertiger 230V-Geräte.
@@ -137,29 +160,48 @@
             </ul>
           </div>
           <p>
-            (3) Verpackungen und Kartonagen werden ordentlich gefaltet am Einsatzort belassen. Eine Verpackungsentsorgung erfolgt nur bei ausdrücklicher Zubuchung (+90 €).
+            (3) Verpackungen und Kartonagen werden ordentlich gefaltet am Einsatzort belassen. Eine Verpackungsentsorgung erfolgt ausschließlich bei ausdrücklicher Zubuchung (+90 €).
           </p>
         </section>
 
-        <section class="legal-section">
-          <h2>§ 3 Preise, Mindestauftrag &amp; Anfahrtspauschalen</h2>
+        <!-- § 3 -->
+        <section class="legal-section" id="preise">
+          <h2>§ 3 Preise, Mindestauftrag & Anfahrtspauschalen</h2>
           <p>
             (1) Maßgeblich ist der vorab vereinbarte Festpreis. Für Kleinaufträge unter 95 € Arbeitswert gilt ein Mindestauftragswert von <strong>95 €</strong> zzgl. etwaiger Anfahrtspauschale.
           </p>
+          <table class="legal-table">
+            <tbody>
+              <tr>
+                <th>Zone 1 · Augsburg (0–10 km)</th>
+                <td><strong>0 €</strong> Anfahrt (Hin- &amp; Rückfahrt inklusive)</td>
+              </tr>
+              <tr>
+                <th>Zone 2 · Umland (10–40 km)</th>
+                <td><strong>+25 €</strong> Pauschale (Hin- &amp; Rückfahrt)</td>
+              </tr>
+              <tr>
+                <th>Zone 3 · München &amp; Region (40–80 km)</th>
+                <td><strong>+45 €</strong> Pauschale (Hin- &amp; Rückfahrt)</td>
+              </tr>
+              <tr>
+                <th>Optionale Extras</th>
+                <td>Samstagstermin <strong>+60 €</strong> · Verpackungsentsorgung <strong>+90 €</strong></td>
+              </tr>
+            </tbody>
+          </table>
           <p>
-            (2) Für Hin- und Rückfahrt gelten feste Pauschalen ab Standort Augsburg: <strong>Augsburg &amp; Nahbereich (0–15 km): 0 €</strong> · <strong>Umland (15–45 km): +25 €</strong> · <strong>München &amp; Region (45–80 km): +45 €</strong>. Optionale Samstagstermine werden mit einer Wochenend-Pauschale von <strong>+60 €</strong> berechnet.
+            (2) Zusatzleistungen, die erst vor Ort durch vom Kunden nicht mitgeteilte Gegebenheiten (z. B. bröckeliger Altbau-Putz, nicht genannter Rigips-Trockenbau, unvollständige Vorarbeiten) erforderlich werden, werden vor Ausführung transparent mit dem Kunden abgestimmt.
           </p>
           <p>
-            (3) Zusatzleistungen, die erst vor Ort durch vom Kunden nicht mitgeteilte Gegebenheiten (z. B. bröckeliger Altbau-Putz, nicht genannter Rigips-Trockenbau, unvollständige Vorarbeiten) erforderlich werden, werden vor Ausführung transparent mit dem Kunden abgestimmt.
-          </p>
-          <p>
-            (4) <mark class="legal-todo">[Steuerhinweis anpassen: Gemäß § 19 UStG erfolgt kein Ausweis der Umsatzsteuer (Kleinunternehmerregelung) / ODER: Alle Preise verstehen sich inklusive der gesetzlichen MwSt.]</mark>
+            (3) <mark class="legal-todo">[Steuerhinweis anpassen: Gemäß § 19 UStG erfolgt kein Ausweis der Umsatzsteuer (Kleinunternehmerregelung) — ODER: Alle Preise verstehen sich inklusive der gesetzlichen MwSt.]</mark>
           </p>
         </section>
 
-        <section class="legal-section">
+        <!-- § 4 -->
+        <section class="legal-section" id="mitwirkung">
           <h2>§ 4 Mitwirkungspflichten des Kunden</h2>
-          <p>Damit die Montage zügig und sicher durchgeführt werden kann, stellt der Kunde am vereinbarten Termin sicher:</p>
+          <p>Damit die Montage zügig, sicher und zum vereinbarten Festpreis durchgeführt werden kann, stellt der Kunde am Termin sicher:</p>
           <ul class="legal-list">
             <li>Freier Zugang zum Montageort und ausreichende freie Arbeitsfläche zum Auslegen der Pakete</li>
             <li>Vollständige, unbeschädigte Anlieferung aller zu montierenden Möbel, Geräte und Teile im Montageraum</li>
@@ -167,19 +209,27 @@
             <li>Vorliegen etwaiger Küchen- bzw. Aufbaupläne (z. B. IKEA-Plan)</li>
           </ul>
           <p>
-            Fehlen Herstellerteile oder sind Teile transportbeschädigt, dokumentiert der Auftragnehmer den Mangel per Foto und montiert alle davon unabhängigen Teile fertig. Ein gegebenenfalls erforderlicher Nachtermin wird gesondert abgestimmt.
+            Fehlen Herstellerteile oder sind Teile transportbeschädigt, dokumentiert der Auftragnehmer den Mangel per Foto für die Händlerreklamation und montiert alle davon unabhängigen Teile fertig. Ein gegebenenfalls erforderlicher Nachtermin wird gesondert abgestimmt.
           </p>
         </section>
 
-        <section class="legal-section">
-          <h2>§ 5 Terminverschiebung &amp; Stornierung</h2>
+        <!-- § 5 -->
+        <section class="legal-section" id="stornierung">
+          <h2>§ 5 Terminverschiebung, Stornierung & Widerrufsrecht</h2>
           <p>
-            Verzögert sich eine Möbellieferung oder kommt etwas dazwischen, kann der vereinbarte Montagetermin bis <strong>24 Stunden vor Terminbeginn kostenlos</strong> verschoben oder storniert werden. Bei kurzfristiger Absage unter 24 Stunden oder vergeblicher Anfahrt (z. B. nicht anwesend oder Ware nicht geliefert) behält sich der Auftragnehmer vor, die vereinbarte Anfahrtspauschale sowie eine Ausfallpauschale von 50 € zu berechnen, sofern der Kunde keinen geringeren Schaden nachweist.
+            (1) Verzögert sich eine Möbellieferung oder kommt etwas dazwischen, kann der vereinbarte Montagetermin bis <strong>24 Stunden vor Terminbeginn kostenlos</strong> verschoben oder storniert werden.
+          </p>
+          <p>
+            (2) Bei kurzfristiger Absage unter 24 Stunden oder vergeblicher Anfahrt (z. B. Kunde nicht anwesend oder Ware nicht geliefert) behält sich der Auftragnehmer vor, die vereinbarte Anfahrtspauschale sowie eine Ausfallpauschale von <strong>50 €</strong> zu berechnen, sofern der Kunde keinen geringeren Schaden nachweist.
+          </p>
+          <p>
+            (3) Das gesetzliche Widerrufsrecht für Verbraucher bleibt hiervon unberührt. Einzelheiten finden Sie in unserer <a href="widerruf.html">Widerrufsbelehrung</a>.
           </p>
         </section>
 
-        <section class="legal-section">
-          <h2>§ 6 Abnahme &amp; Zahlungsbedingungen (Bargeldlos)</h2>
+        <!-- § 6 -->
+        <section class="legal-section" id="abnahme">
+          <h2>§ 6 Abnahme & Zahlungsbedingungen (100 % bargeldlos)</h2>
           <div class="legal-box legal-box--trust">
             <strong>Keine Vorkasse · 100 % bargeldlos:</strong> Die Bezahlung erfolgt erst nach fertiggestellter Montage und gemeinsamer Abnahme. Sie erhalten eine ordentliche Rechnung mit separatem Ausweis von Arbeits- und Anfahrtskosten (§ 35a EStG).
           </div>
@@ -191,20 +241,28 @@
           </p>
         </section>
 
-        <section class="legal-section">
-          <h2>§ 7 Gewährleistung &amp; Haftung</h2>
+        <!-- § 7 -->
+        <section class="legal-section" id="gewaehrleistung">
+          <h2>§ 7 Gewährleistung & Haftung</h2>
           <p>
             (1) Es gelten die gesetzlichen Mängelrechte. Die Gewährleistung bezieht sich ausschließlich auf die erbrachte Montageleistung, nicht auf Material-, Konstruktions- oder Herstellerfehler der vom Kunden bereitgestellten Möbel und Geräte. Sollte sich nach der Montage eine Tür oder ein Auszug setzen, justiert der Auftragnehmer im Rahmen der Gewährleistung kostenlos nach.
           </p>
           <p>
-            (2) Für Schäden haftet der Auftragnehmer unbeschränkt bei Vorsatz, grober Fahrlässigkeit sowie bei Verletzung von Leben, Körper oder Gesundheit. Bei leicht fahrlässiger Verletzung wesentlicher Vertragspflichten ist die Haftung auf den vertragstypischen, vorhersehbaren Schaden begrenzt. Für verdeckte, normwidrig verlegte oder vom Leitungssucher nicht erkennbare Leitungen in Wänden übernimmt der Auftragnehmer bei Beachtung der branchenüblichen Sorgfalt (Wand-Scan vor jeder Bohrung) keine Haftung, sofern der Kunde nicht vorab auf besondere Leitungsverläufe hingewiesen hat.
+            (2) Für Schäden haftet der Auftragnehmer unbeschränkt bei Vorsatz, grober Fahrlässigkeit sowie bei Verletzung von Leben, Körper oder Gesundheit. Bei leicht fahrlässiger Verletzung wesentlicher Vertragspflichten ist die Haftung auf den vertragstypischen, vorhersehbaren Schaden begrenzt.
+          </p>
+          <p>
+            (3) Für verdeckte, normwidrig verlegte oder vom Leitungssucher nicht erkennbare Leitungen in Wänden übernimmt der Auftragnehmer bei Beachtung der branchenüblichen Sorgfalt (Wand-Scan vor jeder Bohrung) keine Haftung, sofern der Kunde nicht vorab auf besondere Leitungsverläufe hingewiesen hat.
           </p>
         </section>
 
-        <section class="legal-section">
-          <h2>§ 8 Schlussbestimmungen</h2>
+        <!-- § 8 -->
+        <section class="legal-section" id="schluss">
+          <h2>§ 8 Datenschutz & Schlussbestimmungen</h2>
           <p>
-            Es gilt das Recht der Bundesrepublik Deutschland. Sollten einzelne Bestimmungen dieser AGB unwirksam sein oder werden, bleibt die Wirksamkeit der übrigen Bestimmungen unberührt.
+            (1) Informationen zur Verarbeitung personenbezogener Daten im Rahmen Ihrer Anfrage und Auftragsabwicklung finden Sie in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.
+          </p>
+          <p>
+            (2) Es gilt das Recht der Bundesrepublik Deutschland. Sollten einzelne Bestimmungen dieser AGB unwirksam sein oder werden, bleibt die Wirksamkeit der übrigen Bestimmungen unberührt.
           </p>
         </section>
 
@@ -213,6 +271,7 @@
   </div>
 </main>
 
+<!-- Compact Legal Footer -->
 <footer class="legal-footer">
   <div class="container legal-footer-inner">
     <span>© <span id="year">2026</span> Raphis Möbelmontage · Augsburg</span>
