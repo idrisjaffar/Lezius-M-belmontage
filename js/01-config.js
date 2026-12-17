@@ -2292,3 +2292,101 @@
   };
 
 })(window);
+
+/* ═══════════════════════════════════════════════════════════════
+     01.05 · PROJECT GALLERY DATA (Mixed 16:9 & 9:16 Pixel Builds)
+     ═══════════════════════════════════════════════════════════════ */
+  App.PORTFOLIO = [
+    {
+      id: 'proj_kitchen_l_01',
+      category: 'kueche',
+      layout: 'wide',
+      focal: '50% 55%',
+      src: 'images/projekte/kueche-l-form-01.webp',
+      alt: {
+        de: 'L-förmige Einbauküche mit Holz-Arbeitsplatte, Edelstahl-Dunstabzug, Backofen, Geschirrspüler und Rundspüle',
+        en: 'L-shaped fitted kitchen with wood-look worktop, stainless chimney hood, oven, dishwasher and round sink'
+      },
+      published: true,
+      location: 'Augsburg & Umland',
+      de: {
+        tag: 'Küche · L-Form',
+        title: 'L-Küche mit Holz-Arbeitsplatte & Geräten',
+        desc: 'Komplettaufbau inkl. Wandhaube, Backofen & Kochfeld-Ausschnitt, Geschirrspüler und dichtheitsgeprüftem Spülenanschluss.'
+      },
+      en: {
+        tag: 'Kitchen · L-Shape',
+        title: 'L-Shaped Kitchen with Wood Worktop & Appliances',
+        desc: 'Complete build incl. chimney hood, hob & oven fit, under-counter dishwasher, and leak-tested sink hookup.'
+      }
+    },
+    {
+      id: 'proj_kitchen_compact_01',
+      category: 'kueche',
+      layout: 'tall',
+      focal: '50% 42%',
+      src: 'images/projekte/kueche-kompakt-01.webp',
+      alt: {
+        de: 'Kompakte Einbauküche mit schwarzer Kopffreihaube, Holz-Nischenrückwand mit Steckdosenausschnitt und Hochschrank',
+        en: 'Compact fitted kitchen with angled black glass hood, matching wood backsplash with socket cutout and tall fridge tower'
+      },
+      published: true,
+      location: 'Augsburg & Umland',
+      de: {
+        tag: 'Küche & Rückwand',
+        title: 'Kompaktküche mit Kopffreihaube & Rückwand',
+        desc: 'Präziser Aufbau im schmalen Raum inkl. schwarzer Schräghaube, Holz-Nischenrückwand mit 3fach-Steckdosenausschnitt, Eckregal und Kühl-Hochschrank.'
+      },
+      en: {
+        tag: 'Kitchen & Backsplash',
+        title: 'Compact Kitchen with Angled Hood & Backsplash',
+        desc: 'Precision fit in a narrow layout incl. angled glass hood, matching wood backsplash with triple-socket cutout, beveled end shelf, and fridge tower.'
+      }
+    },
+    {
+      id: 'proj_pax_corner_01',
+      category: 'moebel',
+      layout: 'std',
+      focal: '38% 50%',
+      src: 'images/projekte/pax-eckschrank-01.webp',
+      alt: {
+        de: 'Weißer IKEA PAX Eck-Kleiderschrank mit Kassettentüren und Eiche-Seitenwand sauber ausgerichtet',
+        en: 'White IKEA PAX L-shaped corner wardrobe with paneled doors and oak side panel cleanly aligned'
+      },
+      published: true,
+      location: 'Augsburg & Umland',
+      de: {
+        tag: 'IKEA PAX · L-Form',
+        title: 'PAX Eck-Kleiderschrank raumhoch montiert',
+        desc: 'Mehrteilige Eck-Kombination mit perfekt ausgerichteten Kassettentüren, Knöpfen und sicherer Wandverankerung.'
+      },
+      en: {
+        tag: 'IKEA PAX · Corner',
+        title: 'Floor-to-Ceiling PAX Corner Wardrobe',
+        desc: 'Multi-unit L-shaped wardrobe with evenly aligned paneled doors, knobs, and secure wall anchoring.'
+      }
+    },
+    {
+      id: 'proj_living_slat_01',
+      category: 'moebel',
+      layout: 'std',
+      focal: '52% 50%',
+      src: 'images/projekte/wohnwand-lamellen-01.webp',
+      alt: {
+        de: 'Moderne Wohnwand in Eiche-Lamellenoptik mit zwei Glasvitrinen und TV-Lowboard',
+        en: 'Modern oak slatted living room set with two glass display cabinets and TV sideboard'
+      },
+      published: true,
+      location: 'Augsburg & Umland',
+      de: {
+        tag: 'Wohnzimmer · Möbel',
+        title: 'Eiche-Lamellen-Wohnwand & Glasvitrinen',
+        desc: 'Aufbau und präzise Fronten-Justierung von TV-Lowboard mit drei Schubladen sowie zwei hohen Glasvitrinen.'
+      },
+      en: {
+        tag: 'Living Room',
+        title: 'Oak Slatted Living Wall & Glass Cabinets',
+        desc: 'Full assembly and door/drawer alignment for a 3-drawer TV sideboard flanked by two tall glass display cabinets.'
+      }
+    }
+  ];

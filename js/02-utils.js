@@ -1,5 +1,5 @@
 /* =====================================================================
-   02 · UTILITIES, THEME, LANGUAGE, MENU, SCROLL FX & MOTION
+   02 · UTILITIES, THEME, LANGUAGE, MENU, DROPDOWNS, SCROLL FX & MOTION
    Shared namespace: window.RaphisApp
    Depends on: js/01-config.js
    Load order: 2 of 4
@@ -101,12 +101,41 @@
     return 'https://wa.me/' + phone + (msg ? '?text=' + encodeURIComponent(msg) : '');
   }
 
+  function closeAllNavDropdowns() {
+    $$('.nav-dd.open').forEach(function (dd) {
+      dd.classList.remove('open');
+      var btn = dd.querySelector('.nav-dd-btn');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    });
+  }
+
   function scrollToEl(id) {
+    /* Close mobile menu, receipt sheet & desktop dropdowns BEFORE computing scroll target */
+    closeAllNavDropdowns();
+    if ($('#mobileMenu') && $('#mobileMenu').classList.contains('open')) {
+      closeMenu();
+    }
+    if ($('#mkReceipt') && $('#mkReceipt').classList.contains('sheet-open')) {
+      $('#mkReceipt').classList.remove('sheet-open');
+      var mb = $('#mkMobBar');
+      var sb = $('#mkSheetBackdrop');
+      if (mb) mb.setAttribute('aria-expanded', 'false');
+      if (sb) {
+        sb.classList.remove('open');
+        sb.setAttribute('aria-hidden', 'true');
+      }
+      syncBodyLock();
+    }
+
     var el = document.getElementById(id);
     if (!el) return;
-    var offset = (App.CONFIG && App.CONFIG.navOffset) || 80;
-    var top = el.getBoundingClientRect().top + window.pageYOffset - offset;
-    window.scrollTo({ top: top, behavior: prefersReduced() ? 'auto' : 'smooth' });
+
+    requestAnimationFrame(function () {
+      root.classList.remove('no-smooth-scroll');
+      var offset = (App.CONFIG && App.CONFIG.navOffset) || 80;
+      var top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top: Math.max(0, top), behavior: prefersReduced() ? 'auto' : 'smooth' });
+    });
   }
 
   function toast(msg) {
@@ -234,7 +263,7 @@
 
     safeSet(App.CONFIG.langKey, next);
 
-    /* Preserve dedicated <title> on legal subpages (impressum, datenschutz, agb, widerruf) */
+    /* Preserve dedicated <title> on legal subpages */
     if (document.body.getAttribute('data-page') !== 'legal') {
       document.title = next === 'en'
         ? 'Raphis Furniture Assembly — Augsburg & Munich'
@@ -264,7 +293,7 @@
   }
 
   /* ═══════════════════════════════════════════════════════════════
-     02.05 · ZERO-JUMP BODY SCROLL LOCK & MOBILE SLIDE-OUT MENU
+     02.05 · ZERO-JUMP BODY SCROLL LOCK, MOBILE MENU & NAV DROPDOWNS
      ═══════════════════════════════════════════════════════════════ */
   var savedScrollY = 0;
   var isBodyLocked = false;
@@ -275,7 +304,8 @@
       ($('#mobileMenu') && $('#mobileMenu').classList.contains('open')) ||
       sheetOpen ||
       ($('#svcModalBackdrop') && $('#svcModalBackdrop').classList.contains('open')) ||
-      ($('#mkPreviewBackdrop') && $('#mkPreviewBackdrop').classList.contains('open'));
+      ($('#mkPreviewBackdrop') && $('#mkPreviewBackdrop').classList.contains('open')) ||
+      ($('#galleryLightbox') && $('#galleryLightbox').classList.contains('open'));
 
     document.body.classList.toggle('sheet-open', sheetOpen);
 
@@ -301,6 +331,7 @@
     var b = $('#navBackdrop');
     var tg = $('#menuToggle');
     if (!m) return;
+    closeAllNavDropdowns();
     m.classList.add('open');
     m.setAttribute('aria-hidden', 'false');
     if (b) b.classList.add('open');
@@ -322,6 +353,45 @@
 
   function initMenu() {
     document.body.addEventListener('click', function (e) {
+      /* Desktop Services & Legal dropdown buttons */
+      var ddBtn = e.target.closest ? e.target.closest('.nav-dd-btn') : null;
+      if (ddBtn) {
+        e.preventDefault();
+        var dd = ddBtn.closest('.nav-dd');
+        if (!dd) return;
+        var willOpen = !dd.classList.contains('open');
+        closeAllNavDropdowns();
+        if (willOpen) {
+          dd.classList.add('open');
+          ddBtn.setAttribute('aria-expanded', 'true');
+        }
+        return;
+      }
+
+      /* Clicking any item inside a desktop dropdown closes it cleanly */
+      var ddLink = e.target.closest ? e.target.closest('.nav-dd-menu a') : null;
+      if (ddLink) {
+        closeAllNavDropdowns();
+        return;
+      }
+
+      /* Clicking outside closes desktop dropdowns */
+      if (!e.target.closest || !e.target.closest('.nav-dd')) {
+        closeAllNavDropdowns();
+      }
+
+      /* Mobile menu expandable accordions (Services & Legal) */
+      var mAccBtn = e.target.closest ? e.target.closest('.m-acc-btn') : null;
+      if (mAccBtn) {
+        var mAcc = mAccBtn.closest('.m-acc');
+        if (mAcc) {
+          var isOpen = mAcc.classList.toggle('open');
+          mAccBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+        return;
+      }
+
+      /* Hamburger toggle */
       var tg = e.target.closest ? e.target.closest('#menuToggle') : null;
       if (tg) {
         var m = $('#mobileMenu');
@@ -329,20 +399,28 @@
         else openMenu();
         return;
       }
+
+      /* Backdrop click */
       var bd = e.target.closest ? e.target.closest('#navBackdrop') : null;
       if (bd) { closeMenu(); return; }
-      var ml = e.target.closest ? e.target.closest('#mobileMenu .m-link, #mobileMenu .btn') : null;
-      if (ml) setTimeout(closeMenu, 120);
+
+      /* Non-hash links inside mobile menu (e.g. legal pages / tel) close cleanly */
+      var mDirect = e.target.closest ? e.target.closest('#mobileMenu a:not([href^="#"])') : null;
+      if (mDirect) { closeMenu(); }
     });
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && $('#mobileMenu') && $('#mobileMenu').classList.contains('open')) {
-        closeMenu();
+      if (e.key === 'Escape') {
+        closeAllNavDropdowns();
+        if ($('#mobileMenu') && $('#mobileMenu').classList.contains('open')) {
+          closeMenu();
+        }
       }
     });
 
-    /* Auto-close mobile overlays on tablet/orientation resize above mobile breakpoints */
+    /* Auto-close mobile overlays on tablet/orientation resize */
     window.addEventListener('resize', debounce(function () {
+      closeAllNavDropdowns();
       if (window.innerWidth > 1080 && $('#mobileMenu') && $('#mobileMenu').classList.contains('open')) {
         closeMenu();
       }
@@ -370,7 +448,7 @@
     var navLinks = $$('.nav-link[href^="#"]');
     var lastY = window.pageYOffset;
     var ticking = false;
-    var DELTA = 12; /* 12px deadzone prevents mobile bounce flicker */
+    var DELTA = 12;
     var cssScrollTimeline = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline', 'scroll()'));
 
     function update() {
@@ -389,8 +467,12 @@
       if (nav) {
         nav.classList.toggle('scrolled', y > 8);
         if (Math.abs(y - lastY) >= DELTA) {
-          if (y > lastY && y > 300) nav.classList.add('hidden');
-          else nav.classList.remove('hidden');
+          if (y > lastY && y > 300) {
+            nav.classList.add('hidden');
+            closeAllNavDropdowns();
+          } else {
+            nav.classList.remove('hidden');
+          }
           lastY = y;
         }
       }
@@ -404,7 +486,6 @@
     }, { passive: true });
     update();
 
-    /* Zero-layout-thrash active nav highlighting */
     if ('IntersectionObserver' in window && navLinks.length) {
       var sections = navLinks.map(function (link) {
         return document.getElementById((link.getAttribute('href') || '').slice(1));
@@ -571,6 +652,7 @@
   App.syncBodyLock = syncBodyLock;
   App.openMenu = openMenu;
   App.closeMenu = closeMenu;
+  App.closeAllNavDropdowns = closeAllNavDropdowns;
 
   App.initTheme = initTheme;
   App.initLang = initLang;

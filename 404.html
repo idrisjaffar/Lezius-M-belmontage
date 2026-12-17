@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>404 — Seite nicht gefunden · Raphis Möbelmontage</title>
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#F8F6F1" id="themeColor" />
+  <!-- Uncomment the line below once live on https://raphis-moebelmontage.de/ so nested broken URLs like /test/123 still load CSS & JS -->
+  <!-- <base href="/" /> -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <!-- Inline Theme Bootstrap (prevents light/dark flash) -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('raphis-theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Modular Local Stylesheets -->
+  <link rel="stylesheet" href="css/00-fonts.css" />
+  <link rel="stylesheet" href="css/01-tokens.css" />
+  <link rel="stylesheet" href="css/02-base.css" />
+  <link rel="stylesheet" href="css/04-overlays.css" />
+
+  <!-- Modular Scripts (only config & utils needed for theme + live DE/EN) -->
+  <script src="js/01-config.js" defer></script>
+  <script src="js/02-utils.js" defer></script>
+
+  <style>
+    .err-page {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .err-main {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: calc(var(--nav-h) + 32px) 0 48px;
+      position: relative;
+      isolation: isolate;
+    }
+    .err-main::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(ellipse 75% 50% at 50% 10%, var(--accent-soft), transparent 65%);
+    }
+
+    .err-card {
+      width: min(680px, 100%);
+      margin-inline: auto;
+      padding: clamp(28px, 5vw, 48px) clamp(22px, 4vw, 42px);
+      border-radius: 28px;
+      background: var(--card);
+      border: 1.5px solid var(--line-2);
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .err-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--trust) 100%);
+    }
+
+    .err-code {
+      font-family: var(--font-display);
+      font-size: clamp(3.6rem, 11vw, 5.8rem);
+      font-weight: 700;
+      line-height: .95;
+      letter-spacing: -.05em;
+      background: var(--grad-accent);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .err-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: var(--pill);
+      background: var(--surface);
+      border: 1px solid var(--line-2);
+      font-family: var(--font-mono);
+      font-size: .66rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+
+    .err-card h1 {
+      font-size: clamp(1.65rem, 3.6vw, 2.3rem);
+      line-height: 1.12;
+    }
+    .err-desc {
+      max-width: 500px;
+      font-size: .95rem;
+      color: var(--ink-2);
+      line-height: 1.62;
+    }
+
+    .err-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+      width: 100%;
+    }
+    @media (max-width: 520px) {
+      .err-actions .btn { width: 100%; }
+    }
+
+    .err-links-wrap {
+      width: 100%;
+      margin-top: 12px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--line-2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .err-links-lbl {
+      font-family: var(--font-mono);
+      font-size: .64rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-4);
+    }
+    .err-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .err-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--pill);
+      background: var(--surface);
+      border: 1px solid var(--line-2);
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      transition: border-color .2s, color .2s, transform .2s;
+    }
+    .err-chip .ico { color: var(--color-action); }
+    @media (hover: hover) {
+      .err-chip:hover {
+        border-color: var(--color-action);
+        color: var(--ink);
+        transform: translateY(-2px);
+      }
+    }
+
+    .err-foot {
+      border-top: 1px solid var(--line);
+      background: var(--paper-2);
+      padding: 18px 0 calc(18px + var(--safe-b));
+      font-size: .8rem;
+      color: var(--ink-3);
+    }
+    .err-foot-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .err-legal {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+    @media (hover: hover) {
+      .err-legal a:hover { color: var(--color-action); }
+    }
+  </style>
+</head>
+
+<body class="err-page" data-page="legal">
+
+  <!-- Minimal Inline SVG Sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true" focusable="false">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5" fill="currentColor"/><circle cx="18" cy="20" r="1.5" fill="currentColor"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.3 0-.4 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4C8.7 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.2.8.9-3.1-.2-.3c-.8-1.3-1.3-2.9-1.3-4.5 0-4.6 3.7-8.3 8.3-8.3s8.3 3.7 8.3 8.3-3.7 8.5-8.1 8.5z"/></symbol>
+    <symbol id="i-kitchen" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M9 3v7M15 14h.01M15 18h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-slab" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 5h12M6 5l2-2M6 5l2 2M18 5l-2-2M18 5l-2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-door" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="15.5" cy="12" r=".8" fill="currentColor"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  </svg>
+
+  <!-- Header -->
+  <header class="nav scrolled">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="Raphis Möbelmontage">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="rmGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" style="stop-color: var(--accent)"/>
+              <stop offset=".52" style="stop-color: var(--accent-2)"/>
+              <stop offset="1" style="stop-color: var(--accent-3)"/>
+            </linearGradient>
+          </defs>
+          <rect width="48" height="48" rx="13" fill="url(#rmGrad)"/>
+          <g stroke="var(--accent-on)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M11 12 V36"/>
+            <path d="M11 12 H17.5 Q21.5 12 21.5 17 Q21.5 21.5 17.5 21.5 H11"/>
+            <path d="M17.5 21.5 L21.5 36"/>
+            <path d="M26.5 36 V12 L32.5 25 L38.5 12 V36"/>
+          </g>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Raphis</span>
+          <span class="brand-sub">Möbelmontage</span>
+        </span>
+      </a>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Sprache" style="display:inline-flex">
+          <button type="button" data-lang="de" class="active" aria-pressed="true">DE</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Farbmodus wechseln">
+          <svg class="ico" id="themeIcon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main 404 Card -->
+  <main class="err-main" id="main">
+    <div class="container">
+      <section class="err-card" aria-labelledby="errTitle">
+        <span class="err-pill" data-i18n="err404.kicker">Fehler 404 · Nicht gefunden</span>
+        <div class="err-code" aria-hidden="true">404</div>
+        <h1 id="errTitle" data-i18n="err404.title">Hier fehlt leider ein Bauteil</h1>
+        <p class="err-desc" data-i18n="err404.desc">
+          Diese Seite existiert nicht oder wurde verschoben. Keine Sorge – zurück zur Startseite oder direkt in den Auftragsrechner geht es mit einem Klick.
+        </p>
+
+        <div class="err-actions">
+          <a href="index.html" class="btn btn-primary btn-action">
+            <svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+            <span data-i18n="err404.home">Zur Startseite</span>
+          </a>
+          <a href="index.html#konfigurator" class="btn btn-ink">
+            <svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg>
+            <span data-i18n="err404.calc">Zum Auftragsrechner</span>
+          </a>
+          <a href="https://wa.me/491608194018" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>
+            <span>WhatsApp</span>
+          </a>
+        </div>
+
+        <div class="err-links-wrap">
+          <span class="err-links-lbl" data-i18n="err404.direct">Direkt weiter zu</span>
+          <div class="err-links">
+            <a href="index.html#konfigurator?aisle=kueche&drawer=k_main" class="err-chip">
+              <svg class="ico" aria-hidden="true"><use href="#i-kitchen"/></svg>
+              <span data-i18n="mk.a.kueche">Küche komplett</span>
+            </a>
+            <a href="index.html#konfigurator?aisle=platte&drawer=p_swap" class="err-chip">
+              <svg class="ico" aria-hidden="true"><use href="#i-slab"/></svg>
+              <span data-i18n="mk.a.platte">Arbeitsplatte & Zuschnitt</span>
+            </a>
+            <a href="index.html#konfigurator?aisle=moebel&drawer=m_ikea_grp" class="err-chip">
+              <svg class="ico" aria-hidden="true"><use href="#i-door"/></svg>
+              <span data-i18n="mk.a.moebel">Möbel, PAX, Büro & Garten</span>
+            </a>
+            <a href="index.html#gebiet" class="err-chip">
+              <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
+              <span data-i18n="nav.coverage">Gebiet</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Compact Legal Footer -->
+  <footer class="err-foot">
+    <div class="container err-foot-inner">
+      <span>© <span id="year">2026</span> Raphis Möbelmontage · <span data-i18n="footer.bottomNote">Augsburg, Umland & München</span></span>
+      <nav class="err-legal" aria-label="Rechtliche Pflichtseiten">
+        <a href="impressum.html" data-i18n="footer.link.impressum">Impressum</a>
+        <a href="datenschutz.html" data-i18n="footer.link.datenschutz">Datenschutz</a>
+        <a href="agb.html" data-i18n="footer.link.agbShort">AGB</a>
+        <a href="widerruf.html" data-i18n="footer.link.widerrufShort">Widerruf</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Lightweight 404 Boot (extends RaphisApp.I18N with 404 copy, runs theme + lang) -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var App = window.RaphisApp;
+      var yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+      if (!App) return;
+
+      if (App.I18N && App.I18N.de && App.I18N.en) {
+        var extraDe = {
+          'err404.kicker': 'Fehler 404 · Nicht gefunden',
+          'err404.title': 'Hier fehlt leider ein Bauteil',
+          'err404.desc': 'Diese Seite existiert nicht oder wurde verschoben. Keine Sorge – zurück zur Startseite oder direkt in den Auftragsrechner geht es mit einem Klick.',
+          'err404.home': 'Zur Startseite',
+          'err404.calc': 'Zum Auftragsrechner',
+          'err404.direct': 'Direkt weiter zu'
+        };
+        var extraEn = {
+          'err404.kicker': 'Error 404 · Not found',
+          'err404.title': 'Looks like a part is missing',
+          'err404.desc': 'This page does not exist or has been moved. Jump straight back to the homepage or open the order calculator in one click.',
+          'err404.home': 'Back to homepage',
+          'err404.calc': 'Open order calculator',
+          'err404.direct': 'Quick links'
+        };
+        Object.keys(extraDe).forEach(function (k) { App.I18N.de[k] = extraDe[k]; });
+        Object.keys(extraEn).forEach(function (k) { App.I18N.en[k] = extraEn[k]; });
+      }
+
+      if (typeof App.initTheme === 'function') App.initTheme();
+      if (typeof App.initLang === 'function') App.initLang();
+    });
+  </script>
+</body>
+</html>

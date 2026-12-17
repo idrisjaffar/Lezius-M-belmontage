@@ -1,8 +1,8 @@
 /* =====================================================================
-   04 · PAGE SECTIONS (SERVICES FILTER, COVERAGE, PREP, TAX, FAQ,
-        FOOTER) & APPLICATION BOOT LOADER
+   04 · SECTIONS CONTROLLER, GALLERY, REVIEWS, LIVING UI & MASTER BOOT
    Shared namespace: window.RaphisApp
-   Depends on:       js/01-config.js, js/02-utils.js, (optional) js/03-configurator.js
+   Public API:       window.RaphisSections
+   Depends on:       js/01-config.js, js/02-utils.js, js/03-configurator.js
    Load order:       4 of 4
    ===================================================================== */
 (function (window, document) {
@@ -10,114 +10,195 @@
 
   var App = window.RaphisApp = window.RaphisApp || {};
 
-  /* Shorthand references to shared helpers from 02-utils.js */
   var $ = App.$;
   var $$ = App.$$;
-  var safeRemove = App.safeRemove;
-  var debounce = App.debounce;
   var t = App.t;
+  var esc = App.esc;
   var fmtEur = App.fmtEur;
   var waLink = App.waLink;
   var scrollToEl = App.scrollToEl;
   var toast = App.toast;
   var copyText = App.copyText;
+  var debounce = App.debounce;
+  var prefersReduced = App.prefersReduced || function () { return false; };
+  var isTouch = App.isTouch || function () { return false; };
 
   function curLang() {
     return App.lang || 'de';
   }
 
-  /* ═══════════════════════════════════════════════════════════════
-     04.01 · SERVICES GRID FILTER
-     ═══════════════════════════════════════════════════════════════ */
-  function initServicesGrid() {
-    var chips = $$('[data-filter]');
-    if (!chips.length) return;
-
-    chips.forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        var filter = chip.getAttribute('data-filter');
-        chips.forEach(function (c) {
-          c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
-        });
-
-        var visible = 0;
-        $$('#serviceGrid .svc').forEach(function (card) {
-          var hide = (filter !== 'all' && card.getAttribute('data-category') !== filter);
-          card.hidden = hide;
-          card.setAttribute('data-hidden', hide ? 'true' : 'false');
-          if (!hide) visible++;
-        });
-
-        var cnt = $('#servicesCount');
-        if (cnt) {
-          cnt.textContent = visible + (curLang() === 'en'
-            ? (visible === 1 ? ' service' : ' services')
-            : (visible === 1 ? ' Leistung' : ' Leistungen'));
-        }
-      });
-    });
+  /* Smooth number tween helper for prices & tax savings */
+  function tweenEur(el, targetVal) {
+    if (!el) return;
+    var target = Math.round(Number(targetVal) || 0);
+    if (prefersReduced()) {
+      el.textContent = fmtEur(target);
+      el._numVal = target;
+      return;
+    }
+    var start = typeof el._numVal === 'number' ? el._numVal : target;
+    if (start === target) {
+      el.textContent = fmtEur(target);
+      return;
+    }
+    if (el._raf) cancelAnimationFrame(el._raf);
+    var t0 = null;
+    var dur = 260;
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var cur = Math.round(start + (target - start) * eased);
+      el.textContent = fmtEur(cur);
+      el._numVal = cur;
+      if (p < 1) {
+        el._raf = requestAnimationFrame(step);
+      } else {
+        el.textContent = fmtEur(target);
+        el._numVal = target;
+      }
+    }
+    el._raf = requestAnimationFrame(step);
   }
 
   /* ═══════════════════════════════════════════════════════════════
-     04.02 · COVERAGE RADAR & PLZ / CITY CHECKER
+     04.01 · SERVICES CATEGORY FILTER (Section 07)
      ═══════════════════════════════════════════════════════════════ */
-  function initCoverage() {
-    function selectRegion(zone) {
-      if (!zone) return;
-      $$('.coverage-tab[data-region]').forEach(function (tab) {
-        tab.setAttribute('aria-selected', tab.getAttribute('data-region') === zone ? 'true' : 'false');
-      });
-      $$('.coverage-panel[data-panel]').forEach(function (panel) {
-        panel.classList.toggle('active', panel.getAttribute('data-panel') === zone);
-      });
-      $$('[data-radar-zone]').forEach(function (el) {
-        el.classList.toggle('active', el.getAttribute('data-radar-zone') === zone);
-      });
-    }
+  var activeServiceFilter = 'all';
 
-    function applyZoneToConfigurator(zone, silent) {
-      if (window.RaphisConfigurator && typeof window.RaphisConfigurator.setTravelZone === 'function') {
-        window.RaphisConfigurator.setTravelZone(zone, silent);
+  function applyServiceFilter(filter, animate) {
+    activeServiceFilter = filter || activeServiceFilter || 'all';
+    var chips = $$('.filter-bar .filter-chip[data-filter]');
+    var cards = $$('#serviceGrid .svc[data-category]');
+    var countEl = $('#servicesCount');
+    var shown = 0;
+
+    chips.forEach(function (chip) {
+      var on = chip.getAttribute('data-filter') === activeServiceFilter;
+      chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    cards.forEach(function (card) {
+      var match = activeServiceFilter === 'all' || card.getAttribute('data-category') === activeServiceFilter;
+      card.style.display = match ? '' : 'none';
+      if (match) {
+        if (animate && !prefersReduced()) {
+          card.classList.remove('fx-card-in');
+          card.style.setProperty('--stagger', Math.min(shown, 8));
+          void card.offsetWidth;
+          card.classList.add('fx-card-in');
+        }
+        shown++;
+      }
+    });
+
+    if (countEl) {
+      var isEn = curLang() === 'en';
+      countEl.textContent = shown + (isEn
+        ? (shown === 1 ? ' service' : ' services')
+        : (shown === 1 ? ' Leistung' : ' Leistungen'));
+    }
+  }
+
+  function initServiceFilter() {
+    var bar = $('#leistungen .filter-bar');
+    if (!bar) return;
+
+    bar.addEventListener('click', function (e) {
+      var chip = e.target.closest ? e.target.closest('.filter-chip[data-filter]') : null;
+      if (!chip) return;
+      applyServiceFilter(chip.getAttribute('data-filter'), true);
+    });
+
+    applyServiceFilter('all', false);
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
+     04.02 · COVERAGE AREA: PLZ CHECKER, SVG RADAR & ZONE TABS (Section 09)
+     ═══════════════════════════════════════════════════════════════ */
+  var activeZone = 'augsburg';
+  var lastLookupRaw = '';
+
+  var ZONE_DATA = {
+    augsburg: {
+      plzPrefixes: ['8615', '8616', '8617', '8619', '86316', '86343', '86356', '86368', '86391', '86399', '86420', '86438', '86444', '86453', '86459'],
+      cities: [
+        'augsburg', 'innenstadt', 'lechhausen', 'göggingen', 'goeggingen', 'haunstetten',
+        'pfersee', 'kriegshaber', 'oberhausen', 'hochzoll', 'inningen', 'bergheim',
+        'gersthofen', 'neusäß', 'neusaess', 'stadtbergen', 'diedorf', 'gessertshausen',
+        'täfertingen', 'taefertingen', 'friedberg', 'kissing', 'affing', 'dasing',
+        'königsbrunn', 'koenigsbrunn', 'bobingen'
+      ]
+    },
+    umland: {
+      plzPrefixes: ['86405', '86637', '86609', '86663', '86551', '86529', '86415', '86559', '82256', '82140', '85221', '86830', '86836', '86916', '86899', '86807', '86441', '86424', '89331', '89343', '86381'],
+      cities: [
+        'meitingen', 'wertingen', 'donauwörth', 'donauwoerth', 'mertingen', 'aichach',
+        'schrobenhausen', 'mering', 'adelzhausen', 'odelzhausen', 'fürstenfeldbruck',
+        'fuerstenfeldbruck', 'ffb', 'olching', 'dachau', 'schwabmünchen', 'schwabmuenchen',
+        'untermeitingen', 'kaufering', 'landsberg', 'buchloe', 'zusmarshausen',
+        'dinkelscherben', 'burgau', 'jettingen', 'krumbach'
+      ]
+    },
+    muenchen: {
+      plzPrefixes: ['80', '81', '82008', '82024', '82110', '82131', '82178', '82319', '82362', '85049', '85051', '85053', '85055', '85057', '85540', '85748', '86633', '87600', '87719', '89073', '89075', '89077', '89079', '89081', '89231', '89312'],
+      cities: [
+        'münchen', 'muenchen', 'munich', 'pasing', 'laim', 'schwabing', 'neuhausen',
+        'sendling', 'bogenhausen', 'trudering', 'germering', 'puchheim', 'starnberg',
+        'gauting', 'unterhaching', 'taufkirchen', 'garching', 'haar', 'günzburg',
+        'guenzburg', 'neu-ulm', 'ulm', 'ingolstadt', 'neuburg', 'kaufbeuren',
+        'weilheim', 'mindelheim'
+      ]
+    }
+  };
+
+  function detectZone(raw) {
+    var clean = String(raw || '').trim().toLowerCase();
+    if (!clean) return 'augsburg';
+
+    var digits = clean.replace(/\D/g, '');
+    var zones = ['augsburg', 'umland', 'muenchen'];
+
+    if (digits.length >= 2) {
+      for (var i = 0; i < zones.length; i++) {
+        var prefixes = ZONE_DATA[zones[i]].plzPrefixes;
+        for (var p = 0; p < prefixes.length; p++) {
+          if (digits.indexOf(prefixes[p]) === 0) return zones[i];
+        }
       }
     }
 
+    for (var j = 0; j < zones.length; j++) {
+      var list = ZONE_DATA[zones[j]].cities;
+      for (var c = 0; c < list.length; c++) {
+        if (clean.indexOf(list[c]) !== -1) return zones[j];
+      }
+    }
+
+    return 'unknown';
+  }
+
+  function selectCoverageZone(zone) {
+    if (!ZONE_DATA[zone]) return;
+    activeZone = zone;
+
     $$('.coverage-tab[data-region]').forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        selectRegion(tab.getAttribute('data-region'));
-      });
+      tab.setAttribute('aria-selected', tab.getAttribute('data-region') === zone ? 'true' : 'false');
     });
 
-    $$('[data-radar-zone]').forEach(function (el) {
-      el.addEventListener('click', function () {
-        selectRegion(el.getAttribute('data-radar-zone'));
-      });
-      el.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          selectRegion(el.getAttribute('data-radar-zone'));
-        }
-      });
+    $$('.coverage-panel[data-panel]').forEach(function (panel) {
+      var isOn = panel.getAttribute('data-panel') === zone;
+      panel.classList.toggle('active', isOn);
     });
 
-    $$('[data-select-calc-city]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        applyZoneToConfigurator(btn.getAttribute('data-select-calc-city'));
-        scrollToEl('konfigurator');
-      });
+    $$('[data-radar-zone]').forEach(function (node) {
+      node.classList.toggle('active', node.getAttribute('data-radar-zone') === zone);
     });
+  }
 
-    $$('[data-select-zone]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var z = btn.getAttribute('data-select-zone');
-        selectRegion(z);
-        applyZoneToConfigurator(z);
-        if (btn.hasAttribute('data-footer-zone-scroll')) scrollToEl('konfigurator');
-      });
-    });
-
-    /* PLZ / City Lookup */
-    var form = $('#covCheckForm');
-    var input = $('#covSearchInput');
+  function lookupLocation(raw) {
+    var val = String(raw || '').trim();
+    lastLookupRaw = val;
     var resBox = $('#covResult');
     var resTitle = $('#covResTitle');
     var resFee = $('#covResFee');
@@ -125,90 +206,105 @@
     var resBook = $('#covResBook');
     var resCalc = $('#covResCalc');
     var resWa = $('#covResWa');
-    var matchedZone = 'augsburg';
+    if (!resBox || !resTitle || !resFee || !resDesc) return;
 
-    var Z1_KW = [
-      'augsburg', 'gersthofen', 'neusäß', 'neusaess', 'stadtbergen', 'diedorf',
-      'friedberg', 'kissing', 'königsbrunn', 'koenigsbrunn', 'bobingen', 'affing',
-      'gessertshausen', 'inningen', 'lechhausen', 'göggingen', 'haunstetten',
-      'pfersee', 'kriegshaber', 'oberhausen', 'hochzoll'
-    ];
-    var Z2_KW = [
-      'landsberg', 'dachau', 'fürstenfeldbruck', 'fuerstenfeldbruck', 'ffb',
-      'aichach', 'donauwörth', 'donauwoerth', 'meitingen', 'wertingen', 'mering',
-      'olching', 'schwabmünchen', 'schwabmuenchen', 'kaufering', 'buchloe',
-      'zusmarshausen', 'dinkelscherben', 'burgau', 'krumbach', 'odelzhausen',
-      'dasing', 'schrobenhausen'
-    ];
-    var Z3_KW = [
-      'münchen', 'muenchen', 'munich', 'germering', 'puchheim', 'starnberg',
-      'gauting', 'unterhaching', 'taufkirchen', 'garching', 'haar', 'ulm',
-      'neu-ulm', 'günzburg', 'guenzburg', 'ingolstadt', 'neuburg', 'kaufbeuren',
-      'weilheim', 'mindelheim', 'pasing', 'schwabing', 'sendling', 'laim', 'trudering'
-    ];
+    var isEn = curLang() === 'en';
+    var query = val || '86150 Augsburg';
+    var zone = detectZone(query);
 
-    function lookupLocation(raw) {
-      var val = (raw || '').trim();
-      if (!val || !resBox) return;
+    resBox.classList.add('show');
 
-      var low = val.toLowerCase();
-      var isEn = curLang() === 'en';
-      var zone = null;
-
-      if (/^861\d{2}$/.test(low) || /^863(16|43|56|68|91|99)$/.test(low) || /^86420$/.test(low)) zone = 'augsburg';
-      else if (/^86[345689]\d{2}$/.test(low) || /^822\d{2}$/.test(low) || /^852\d{2}$/.test(low)) zone = 'umland';
-      else if (/^8[0125]\d{3}$/.test(low) || /^89[02]\d{2}$/.test(low)) zone = 'muenchen';
-      else if (Z1_KW.some(function (k) { return low.indexOf(k) !== -1; })) zone = 'augsburg';
-      else if (Z2_KW.some(function (k) { return low.indexOf(k) !== -1; })) zone = 'umland';
-      else if (Z3_KW.some(function (k) { return low.indexOf(k) !== -1; })) zone = 'muenchen';
-
-      resBox.classList.add('show');
-
-      if (zone) {
-        matchedZone = zone;
-        selectRegion(zone);
-        resBox.classList.toggle('is-paid', zone !== 'augsburg');
-
-      if (zone === 'augsburg') {
-          resTitle.textContent = isEn ? 'Zone 1 · Augsburg & nearby (0–10 km)' : 'Zone 1 · Augsburg & Nahbereich (0–10 km)';
-          resFee.textContent = isEn ? '0 € travel' : '0 € Anfahrt';
-          resDesc.textContent = isEn
-            ? 'Great news! Travel to "' + val + '" is completely free (0 €).'
-            : 'Super! Für „' + val + '“ ist die Anfahrt komplett kostenlos (0 €).';
-        } else if (zone === 'umland') {
-          resTitle.textContent = isEn ? 'Zone 2 · Surrounding area (10–40 km)' : 'Zone 2 · Umland (10–40 km)';
-          resFee.textContent = isEn ? '+25 € flat' : '+25 € Pauschale';
-          resDesc.textContent = isEn
-            ? 'For "' + val + '" our flat round-trip travel fee of +25 € applies.'
-            : 'Für „' + val + '“ gilt die faire Hin- & Rückfahrtpauschale von +25 €.';
-        } else {
-          resTitle.textContent = isEn ? 'Zone 3 · Munich & region (40–80 km)' : 'Zone 3 · München & Region (40–80 km)';
-          resFee.textContent = isEn ? '+45 € flat' : '+45 € Pauschale';
-          resDesc.textContent = isEn
-            ? 'For "' + val + '" our flat round-trip travel fee of +45 € applies.'
-            : 'Für „' + val + '“ gilt die feste Hin- & Rückfahrtpauschale von +45 €.';
-        }
-
-        if (resBook) resBook.style.display = '';
-        if (resCalc) resCalc.style.display = '';
-        if (resWa) resWa.style.display = 'none';
-      } else {
-        matchedZone = 'muenchen';
-        resBox.classList.add('is-paid');
-        resTitle.textContent = (isEn ? 'Custom check · "' : 'Individuelle Prüfung · „') + val + (isEn ? '"' : '“');
-        resFee.textContent = isEn ? 'On request' : 'Auf Anfrage';
-        resDesc.textContent = isEn
-          ? 'This location is outside our standard ZIP list. For larger projects we are happy to travel further after a quick check.'
-          : 'Dieser Ort liegt außerhalb unserer Standard-PLZ-Liste. Für größere Projekte fahren wir nach kurzer Abstimmung gerne weiter.';
-        if (resBook) resBook.style.display = 'none';
-        if (resCalc) resCalc.style.display = 'none';
-        if (resWa) {
-          resWa.style.display = '';
-          resWa.setAttribute('href', waLink('Hallo Raphael, fahren Sie auch nach ' + val + ' für eine Montage?'));
-        }
+    if (zone === 'unknown') {
+      resTitle.textContent = isEn ? 'Custom distance (over 80 km)' : 'Individuelle Entfernung (über 80 km)';
+      resFee.textContent = isEn ? 'On request' : 'Auf Anfrage';
+      resDesc.textContent = isEn
+        ? 'For "' + query + '" please send a short WhatsApp message with your project size — larger kitchen builds over 80 km are happily arranged.'
+        : 'Für „' + query + '“ fragen Sie bitte kurz per WhatsApp an – größere Küchenprojekte über 80 km klären wir gerne individuell.';
+      if (resBook) resBook.style.display = 'none';
+      if (resCalc) resCalc.style.display = 'none';
+      if (resWa) {
+        resWa.style.display = '';
+        resWa.setAttribute('href', waLink(isEn
+          ? 'Hi Raphael, do you also cover ' + query + ' for an assembly project?'
+          : 'Hallo Raphael, fährst du für eine Montage auch nach ' + query + '?'));
       }
+      return;
     }
 
+    selectCoverageZone(zone);
+    if (resBook) resBook.style.display = '';
+    if (resCalc) resCalc.style.display = '';
+    if (resWa) resWa.style.display = 'none';
+
+    if (zone === 'augsburg') {
+      resTitle.textContent = isEn ? 'Zone 1 · Augsburg & nearby (0–10 km)' : 'Zone 1 · Augsburg & Nahbereich (0–10 km)';
+      resFee.textContent = isEn ? '0 € travel' : '0 € Anfahrt';
+      resDesc.textContent = isEn
+        ? 'Great news! Travel to "' + query + '" is completely free (0 €).'
+        : 'Super! Für „' + query + '“ ist die Anfahrt komplett kostenlos (0 €).';
+    } else if (zone === 'umland') {
+      resTitle.textContent = isEn ? 'Zone 2 · Surrounding area (10–40 km)' : 'Zone 2 · Umland (10–40 km)';
+      resFee.textContent = isEn ? '+25 € flat' : '+25 € Pauschale';
+      resDesc.textContent = isEn
+        ? 'For "' + query + '" our flat round-trip travel fee of +25 € applies.'
+        : 'Für „' + query + '“ gilt die faire Hin- & Rückfahrtpauschale von +25 €.';
+    } else {
+      resTitle.textContent = isEn ? 'Zone 3 · Munich & region (40–80 km)' : 'Zone 3 · München & Region (40–80 km)';
+      resFee.textContent = isEn ? '+45 € flat' : '+45 € Pauschale';
+      resDesc.textContent = isEn
+        ? 'For "' + query + '" our flat round-trip travel fee of +45 € applies.'
+        : 'Für „' + query + '“ gilt die feste Hin- & Rückfahrtpauschale von +45 €.';
+    }
+  }
+
+  function initCoverage() {
+    var section = $('#gebiet');
+    if (!section) return;
+
+    section.addEventListener('click', function (e) {
+      var tab = e.target.closest ? e.target.closest('.coverage-tab[data-region]') : null;
+      if (tab) {
+        selectCoverageZone(tab.getAttribute('data-region'));
+        return;
+      }
+
+      var radar = e.target.closest ? e.target.closest('[data-radar-zone]') : null;
+      if (radar) {
+        selectCoverageZone(radar.getAttribute('data-radar-zone'));
+        return;
+      }
+
+      var sample = e.target.closest ? e.target.closest('[data-cov-sample]') : null;
+      if (sample) {
+        var val = sample.getAttribute('data-cov-sample');
+        var input = $('#covSearchInput');
+        if (input) input.value = val;
+        lookupLocation(val);
+        return;
+      }
+
+      var toCalcBtn = e.target.closest ? e.target.closest('[data-select-calc-city]') : null;
+      if (toCalcBtn) {
+        var z = toCalcBtn.getAttribute('data-select-calc-city');
+        if (window.RaphisConfigurator) {
+          window.RaphisConfigurator.setTravelZone(z, false);
+        }
+        scrollToEl('konfigurator');
+      }
+    });
+
+    section.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        var radar = e.target.closest ? e.target.closest('[data-radar-zone]') : null;
+        if (radar) {
+          e.preventDefault();
+          selectCoverageZone(radar.getAttribute('data-radar-zone'));
+        }
+      }
+    });
+
+    var form = $('#covCheckForm');
+    var input = $('#covSearchInput');
     if (form && input) {
       form.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -216,323 +312,722 @@
       });
     }
 
-    $$('[data-cov-sample]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var sample = btn.getAttribute('data-cov-sample');
-        if (input) input.value = sample;
-        lookupLocation(sample);
-      });
-    });
-
+    var resBook = $('#covResBook');
     if (resBook) {
       resBook.addEventListener('click', function () {
-        applyZoneToConfigurator(matchedZone);
-        if (input && input.value.trim() && window.RaphisConfigurator && typeof window.RaphisConfigurator.setDetailCity === 'function') {
-          window.RaphisConfigurator.setDetailCity(input.value.trim());
+        if (window.RaphisConfigurator) {
+          window.RaphisConfigurator.setTravelZone(activeZone, true);
+          if (lastLookupRaw) window.RaphisConfigurator.setDetailCity(lastLookupRaw);
+          window.RaphisConfigurator.openAisle('kueche');
         }
         scrollToEl('konfigurator');
       });
     }
 
+    var resCalc = $('#covResCalc');
     if (resCalc) {
       resCalc.addEventListener('click', function () {
-        applyZoneToConfigurator(matchedZone);
+        if (window.RaphisConfigurator) {
+          window.RaphisConfigurator.setTravelZone(activeZone, false);
+          if (lastLookupRaw) window.RaphisConfigurator.setDetailCity(lastLookupRaw);
+        }
         scrollToEl('konfigurator');
       });
     }
+
+    selectCoverageZone('augsburg');
   }
 
   /* ═══════════════════════════════════════════════════════════════
-     04.03 · PRE-APPOINTMENT PREP CHECKLIST
+     04.03 · PRE-APPOINTMENT PREPARATION CHECKLIST (Section 11)
      ═══════════════════════════════════════════════════════════════ */
-  function initPrepChecklist() {
+  function updatePrepProgress() {
     var grid = $('#prepGrid');
     var prog = $('#prepProgress');
-    if (!grid) return;
+    if (!grid || !prog) return;
+    var items = $$('.prep-item', grid);
+    var checked = items.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; }).length;
+    var isEn = curLang() === 'en';
+    prog.textContent = checked + ' / ' + items.length + (isEn ? ' ready' : ' bereit');
+    prog.classList.toggle('is-done', checked === items.length && items.length > 0);
+  }
 
-    function updatePrep() {
-      var items = $$('.prep-item', grid);
-      var done = items.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; }).length;
-      if (prog) {
-        prog.textContent = done + ' / ' + items.length + (curLang() === 'en' ? ' ready' : ' bereit');
-      }
-    }
+  function initPrepChecklist() {
+    var grid = $('#prepGrid');
+    if (!grid) return;
 
     grid.addEventListener('click', function (e) {
       var item = e.target.closest ? e.target.closest('.prep-item') : null;
       if (!item) return;
       var next = item.getAttribute('aria-pressed') !== 'true';
       item.setAttribute('aria-pressed', next ? 'true' : 'false');
-      updatePrep();
+      item.classList.toggle('is-checked', next);
+      updatePrepProgress();
     });
 
-    updatePrep();
+    updatePrepProgress();
   }
 
   /* ═══════════════════════════════════════════════════════════════
-     04.04 · § 35a EStG 20% TAX-BACK CALCULATOR
+     04.04 · LIVE § 35a EStG TAX-BACK CALCULATOR (Section 12)
      ═══════════════════════════════════════════════════════════════ */
-  function initTaxCalc() {
+  function updateTaxCalculator(rawAmount, smooth) {
     var range = $('#taxRange');
     var amountEl = $('#taxAmountVal');
     var saveEl = $('#taxSaveVal');
     var effEl = $('#taxEffVal');
-    var presets = $$('.tax-preset[data-tax-val]');
     if (!range) return;
 
-    function update(val) {
-      var amount = parseInt(val, 10) || 500;
-      var save = Math.min(1200, Math.round(amount * 0.2));
-      var eff = amount - save;
-      if (amountEl) amountEl.textContent = fmtEur(amount);
-      if (saveEl) saveEl.textContent = fmtEur(save);
-      if (effEl) effEl.textContent = fmtEur(eff);
-      presets.forEach(function (b) {
-        b.classList.toggle('active', parseInt(b.getAttribute('data-tax-val'), 10) === amount);
-      });
+    var val = Number(rawAmount !== undefined ? rawAmount : range.value) || 500;
+    val = Math.max(100, Math.min(2500, val));
+    range.value = String(val);
+
+    var save = Math.round(val * 0.2);
+    var eff = val - save;
+
+    if (smooth) {
+      tweenEur(amountEl, val);
+      tweenEur(saveEl, save);
+      tweenEur(effEl, eff);
+    } else {
+      if (amountEl) { amountEl.textContent = fmtEur(val); amountEl._numVal = val; }
+      if (saveEl)   { saveEl.textContent = fmtEur(save);  saveEl._numVal = save; }
+      if (effEl)    { effEl.textContent = fmtEur(eff);    effEl._numVal = eff; }
     }
 
+    $$('.tax-preset[data-tax-val]').forEach(function (btn) {
+      btn.classList.toggle('active', Number(btn.getAttribute('data-tax-val')) === val);
+    });
+  }
+
+  function initTaxCalculator() {
+    var range = $('#taxRange');
+    if (!range) return;
+
     range.addEventListener('input', function () {
-      update(range.value);
+      updateTaxCalculator(range.value, false);
     });
 
-    presets.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var v = btn.getAttribute('data-tax-val');
-        range.value = v;
-        update(v);
-      });
+    document.body.addEventListener('click', function (e) {
+      var preset = e.target.closest ? e.target.closest('.tax-preset[data-tax-val]') : null;
+      if (!preset) return;
+      updateTaxCalculator(preset.getAttribute('data-tax-val'), true);
     });
 
-    update(range.value);
+    updateTaxCalculator(range.value, false);
   }
 
   /* ═══════════════════════════════════════════════════════════════
-     04.05 · FAQ HUB (SEARCH, FILTER TABS, HINTS & ACCORDION)
+     04.05 · FAQ HUB: SEARCH, CATEGORY TABS & ACCORDION (Section 13)
      ═══════════════════════════════════════════════════════════════ */
-  function initFaq() {
+  var activeFaqCat = 'all';
+  var activeFaqQuery = '';
+
+  function filterFaq() {
     var list = $('#faqList');
     if (!list) return;
 
     var items = $$('.faq-item', list);
-    var search = $('#faqSearch');
-    var clearBtn = $('#faqClear');
-    var tabs = $$('.faq-tab[data-faq-cat]');
-    var hints = $$('.faq-hint-btn[data-faq-hint]');
-    var countEl = $('#faqCount');
-    var toggleAll = $('#faqToggleAll');
-    var emptyBox = $('#faqEmpty');
-    var emptyWa = $('#faqEmptyWa');
-    var activeCat = 'all';
+    var q = activeFaqQuery.trim().toLowerCase();
+    var visible = 0;
 
-    function filterFaq() {
-      var q = search ? search.value.trim().toLowerCase() : '';
-      if (clearBtn) clearBtn.classList.toggle('show', q.length > 0);
-      var shown = 0;
-
-      items.forEach(function (item) {
-        var catMatch = (activeCat === 'all' || item.getAttribute('data-cat') === activeCat);
-        var hay = (item.textContent + ' ' + (item.getAttribute('data-keywords') || '')).toLowerCase();
-        var qMatch = (!q || hay.indexOf(q) !== -1);
-        var visible = catMatch && qMatch;
-        item.classList.toggle('hidden', !visible);
-
-        if (visible) {
-          shown++;
-          if (q) {
-            item.classList.add('open');
-            var btn = item.querySelector('.faq-q');
-            if (btn) btn.setAttribute('aria-expanded', 'true');
-          }
+    items.forEach(function (item) {
+      var cat = item.getAttribute('data-cat') || '';
+      var kw = (item.getAttribute('data-keywords') || '') + ' ' + (item.textContent || '');
+      var catOk = activeFaqCat === 'all' || cat === activeFaqCat;
+      var queryOk = !q || kw.toLowerCase().indexOf(q) !== -1;
+      var show = catOk && queryOk;
+      item.style.display = show ? '' : 'none';
+      if (show) {
+        visible++;
+        if (q) {
+          item.classList.add('open');
+          var btn = item.querySelector('.faq-q');
+          if (btn) btn.setAttribute('aria-expanded', 'true');
         }
-      });
-
-      if (countEl) {
-        countEl.textContent = shown + (curLang() === 'en'
-          ? (shown === 1 ? ' answer' : ' answers')
-          : (shown === 1 ? ' Antwort' : ' Antworten'));
       }
-      if (emptyBox) emptyBox.classList.toggle('show', shown === 0);
-      if (emptyWa && q) {
-        emptyWa.setAttribute('href', waLink('Hallo Raphael, ich habe eine Frage zu: ' + search.value.trim()));
-      }
-    }
-
-    list.addEventListener('click', function (e) {
-      var btn = e.target.closest ? e.target.closest('.faq-q') : null;
-      if (!btn) return;
-      var item = btn.closest('.faq-item');
-      if (!item) return;
-      var open = item.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
 
-    if (search) search.addEventListener('input', debounce(filterFaq, 120));
-    if (clearBtn && search) {
+    var countEl = $('#faqCount');
+    if (countEl) {
+      var isEn = curLang() === 'en';
+      countEl.textContent = visible + (isEn
+        ? (visible === 1 ? ' answer' : ' answers')
+        : (visible === 1 ? ' Antwort' : ' Antworten'));
+    }
+
+    var empty = $('#faqEmpty');
+    var emptyWa = $('#faqEmptyWa');
+    if (empty) empty.classList.toggle('show', visible === 0);
+    if (emptyWa && q) {
+      emptyWa.setAttribute('href', waLink(curLang() === 'en'
+        ? 'Hi Raphael, I have a quick question: ' + activeFaqQuery
+        : 'Hallo Raphael, ich habe eine kurze Frage: ' + activeFaqQuery));
+    }
+
+    syncFaqExpandBtn();
+  }
+
+  function syncFaqExpandBtn() {
+    var toggleAll = $('#faqToggleAll');
+    var list = $('#faqList');
+    if (!toggleAll || !list) return;
+    var visibleItems = $$('.faq-item', list).filter(function (el) { return el.style.display !== 'none'; });
+    var anyClosed = visibleItems.some(function (el) { return !el.classList.contains('open'); });
+    toggleAll.setAttribute('data-expanded', anyClosed ? 'false' : 'true');
+    toggleAll.textContent = anyClosed
+      ? t('faq.expandAll')
+      : (curLang() === 'en' ? 'Collapse all' : 'Alle schließen');
+  }
+
+  function initFaq() {
+    var section = $('#faq');
+    var list = $('#faqList');
+    if (!section || !list) return;
+
+    section.addEventListener('click', function (e) {
+      var qBtn = e.target.closest ? e.target.closest('.faq-q') : null;
+      if (qBtn) {
+        var item = qBtn.closest('.faq-item');
+        if (item) {
+          var isOpen = item.classList.toggle('open');
+          qBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          syncFaqExpandBtn();
+        }
+        return;
+      }
+
+      var tab = e.target.closest ? e.target.closest('.faq-tab[data-faq-cat]') : null;
+      if (tab) {
+        activeFaqCat = tab.getAttribute('data-faq-cat') || 'all';
+        $$('.faq-tab[data-faq-cat]', section).forEach(function (b) {
+          b.setAttribute('aria-pressed', b === tab ? 'true' : 'false');
+        });
+        filterFaq();
+        return;
+      }
+
+      var hint = e.target.closest ? e.target.closest('.faq-hint-btn[data-faq-hint]') : null;
+      if (hint) {
+        var sInput = $('#faqSearch');
+        var sClear = $('#faqClear');
+        activeFaqQuery = hint.getAttribute('data-faq-hint') || '';
+        if (sInput) sInput.value = activeFaqQuery;
+        if (sClear) sClear.classList.toggle('show', activeFaqQuery.length > 0);
+        filterFaq();
+      }
+    });
+
+    var searchInput = $('#faqSearch');
+    var clearBtn = $('#faqClear');
+    if (searchInput) {
+      searchInput.addEventListener('input', debounce(function () {
+        activeFaqQuery = searchInput.value;
+        if (clearBtn) clearBtn.classList.toggle('show', activeFaqQuery.trim().length > 0);
+        filterFaq();
+      }, 120));
+    }
+    if (clearBtn && searchInput) {
       clearBtn.addEventListener('click', function () {
-        search.value = '';
+        searchInput.value = '';
+        activeFaqQuery = '';
+        clearBtn.classList.remove('show');
         filterFaq();
-        search.focus();
+        searchInput.focus();
       });
     }
 
-    tabs.forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        activeCat = tab.getAttribute('data-faq-cat');
-        tabs.forEach(function (tb) {
-          tb.setAttribute('aria-pressed', tb === tab ? 'true' : 'false');
-        });
-        filterFaq();
-      });
-    });
-
-    hints.forEach(function (hint) {
-      hint.addEventListener('click', function () {
-        if (!search) return;
-        search.value = hint.getAttribute('data-faq-hint');
-        activeCat = 'all';
-        tabs.forEach(function (tb) {
-          tb.setAttribute('aria-pressed', tb.getAttribute('data-faq-cat') === 'all' ? 'true' : 'false');
-        });
-        filterFaq();
-      });
-    });
-
+    var toggleAll = $('#faqToggleAll');
     if (toggleAll) {
       toggleAll.addEventListener('click', function () {
-        var expand = toggleAll.getAttribute('data-expanded') !== 'true';
-        items.forEach(function (item) {
-          if (item.classList.contains('hidden')) return;
-          item.classList.toggle('open', expand);
+        var visibleItems = $$('.faq-item', list).filter(function (el) { return el.style.display !== 'none'; });
+        var anyClosed = visibleItems.some(function (el) { return !el.classList.contains('open'); });
+        visibleItems.forEach(function (item) {
+          item.classList.toggle('open', anyClosed);
           var btn = item.querySelector('.faq-q');
-          if (btn) btn.setAttribute('aria-expanded', expand ? 'true' : 'false');
+          if (btn) btn.setAttribute('aria-expanded', anyClosed ? 'true' : 'false');
         });
-        toggleAll.setAttribute('data-expanded', expand ? 'true' : 'false');
-        toggleAll.textContent = expand ? t('mk.collapseAll') : t('mk.expandAll');
+        syncFaqExpandBtn();
       });
     }
+
+    filterFaq();
   }
 
   /* ═══════════════════════════════════════════════════════════════
-     04.06 · FOOTER (LIVE STATUS, COPY, MOBILE ACCORDIONS, RESET)
+     04.06 · EDITORIAL BENTO PROJECT GALLERY & LIGHTBOX (Section 10-B)
+     ═══════════════════════════════════════════════════════════════ */
+  var activeGalFilter = 'all';
+  var visibleGallery = [];
+  var lbIndex = 0;
+  var lbLastFocus = null;
+
+  function renderGallery(animate) {
+    var grid = $('#galleryGrid');
+    if (!grid) return;
+    var l = curLang();
+    var all = (App.PORTFOLIO || []).filter(function (p) { return p.published; });
+    visibleGallery = all.filter(function (p) {
+      return activeGalFilter === 'all' || p.category === activeGalFilter;
+    });
+
+    grid.classList.toggle('is-compact', visibleGallery.length <= 2);
+
+    if (!visibleGallery.length) {
+      grid.innerHTML = '<div class="gal-empty">'
+        + '<h3>' + t('gal.emptyTitle') + '</h3>'
+        + '<p>' + t('gal.emptyText') + '</p>'
+        + '</div>';
+      return;
+    }
+
+    grid.innerHTML = visibleGallery.map(function (item, idx) {
+      var copy = item[l] || item.de;
+      var alt = (item.alt && (item.alt[l] || item.alt.de)) || copy.title;
+      var layoutClass = item.layout ? ' gal-card--' + esc(item.layout) : '';
+      var animClass = animate && !prefersReduced() ? ' fx-card-in' : '';
+      var focalStyle = item.focal ? ' style="--focal:' + esc(item.focal) + '"' : '';
+      var staggerStyle = ' style="--stagger:' + Math.min(idx, 8) + '"';
+      var locHtml = item.location
+        ? '<span class="gal-loc"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>' + esc(item.location) + '</span>'
+        : '';
+
+      return '<button type="button" class="gal-card' + layoutClass + animClass + '"' + staggerStyle + ' data-gal-idx="' + idx + '" aria-label="' + esc(copy.title) + '">'
+        + '<div class="gal-media"' + focalStyle + '>'
+        + '<img src="' + esc(item.src) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'is-broken\')" />'
+        + '<div class="gal-top-badges"><span class="gal-chip">' + esc(copy.tag) + '</span>' + locHtml + '</div>'
+        + '<span class="gal-zoom" aria-hidden="true"><svg class="ico"><use href="#i-zoom"/></svg></span>'
+        + '</div>'
+        + '<div class="gal-body">'
+        + '<h3>' + esc(copy.title) + '</h3>'
+        + '<p>' + esc(copy.desc) + '</p>'
+        + '</div></button>';
+    }).join('');
+  }
+
+  function updateLightbox() {
+    var item = visibleGallery[lbIndex];
+    if (!item) return;
+    var l = curLang();
+    var copy = item[l] || item.de;
+    var img = $('#lbImg');
+    var tag = $('#lbTag');
+    var cnt = $('#lbCounter');
+    var ttl = $('#lbTitle');
+    var desc = $('#lbDesc');
+    var prev = $('#lbPrev');
+    var next = $('#lbNext');
+
+    if (img) {
+      img.src = item.src;
+      img.alt = (item.alt && (item.alt[l] || item.alt.de)) || copy.title;
+    }
+    if (tag) tag.textContent = copy.tag + (item.location ? ' · ' + item.location : '');
+    if (cnt) cnt.textContent = (lbIndex + 1) + ' / ' + visibleGallery.length;
+    if (ttl) ttl.textContent = copy.title;
+    if (desc) desc.textContent = copy.desc;
+
+    var single = visibleGallery.length <= 1;
+    if (prev) prev.hidden = single;
+    if (next) next.hidden = single;
+  }
+
+  function openLightbox(idx) {
+    var lb = $('#galleryLightbox');
+    if (!lb || !visibleGallery.length) return;
+    lbLastFocus = document.activeElement;
+    lbIndex = (idx + visibleGallery.length) % visibleGallery.length;
+    updateLightbox();
+    lb.hidden = false;
+    lb.setAttribute('aria-hidden', 'false');
+    requestAnimationFrame(function () { lb.classList.add('open'); });
+    if (typeof App.syncBodyLock === 'function') App.syncBodyLock();
+    var closeBtn = $('#lbClose');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeLightbox() {
+    var lb = $('#galleryLightbox');
+    if (!lb || lb.hidden) return;
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden', 'true');
+    setTimeout(function () {
+      if (!lb.classList.contains('open')) lb.hidden = true;
+      if (typeof App.syncBodyLock === 'function') App.syncBodyLock();
+      if (lbLastFocus && typeof lbLastFocus.focus === 'function') {
+        try { lbLastFocus.focus(); } catch (e) {}
+      }
+      lbLastFocus = null;
+    }, 260);
+  }
+
+  function initPortfolio() {
+    var section = $('#projekte');
+    if (!section) return;
+
+    section.addEventListener('click', function (e) {
+      var chip = e.target.closest ? e.target.closest('[data-gal-filter]') : null;
+      if (chip) {
+        activeGalFilter = chip.getAttribute('data-gal-filter') || 'all';
+        $$('[data-gal-filter]', section).forEach(function (b) {
+          b.setAttribute('aria-pressed', b === chip ? 'true' : 'false');
+        });
+        renderGallery(true);
+        return;
+      }
+
+      var card = e.target.closest ? e.target.closest('.gal-card[data-gal-idx]') : null;
+      if (card) openLightbox(parseInt(card.getAttribute('data-gal-idx'), 10) || 0);
+    });
+
+    var lb = $('#galleryLightbox');
+    if (lb) {
+      var touchX = 0;
+      lb.addEventListener('click', function (e) {
+        if (e.target === lb || (e.target.closest && e.target.closest('#lbClose'))) {
+          closeLightbox();
+        } else if (e.target.closest && e.target.closest('#lbPrev')) {
+          lbIndex = (lbIndex - 1 + visibleGallery.length) % visibleGallery.length;
+          updateLightbox();
+        } else if (e.target.closest && e.target.closest('#lbNext')) {
+          lbIndex = (lbIndex + 1) % visibleGallery.length;
+          updateLightbox();
+        }
+      });
+
+      lb.addEventListener('touchstart', function (e) {
+        if (e.touches && e.touches.length === 1) touchX = e.touches[0].clientX;
+      }, { passive: true });
+      lb.addEventListener('touchend', function (e) {
+        if (!touchX || !e.changedTouches || !e.changedTouches.length || visibleGallery.length <= 1) return;
+        var dx = e.changedTouches[0].clientX - touchX;
+        touchX = 0;
+        if (Math.abs(dx) > 48) {
+          lbIndex = (lbIndex + (dx < 0 ? 1 : -1) + visibleGallery.length) % visibleGallery.length;
+          updateLightbox();
+        }
+      }, { passive: true });
+
+      document.addEventListener('keydown', function (e) {
+        if (lb.hidden || !lb.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        else if (e.key === 'ArrowLeft' && visibleGallery.length > 1) {
+          lbIndex = (lbIndex - 1 + visibleGallery.length) % visibleGallery.length;
+          updateLightbox();
+        } else if (e.key === 'ArrowRight' && visibleGallery.length > 1) {
+          lbIndex = (lbIndex + 1) % visibleGallery.length;
+          updateLightbox();
+        }
+      });
+    }
+
+    renderGallery(false);
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
+     04.07 · VERIFIED PROFILES & REVIEWS HUB (Section 12-B)
+     ═══════════════════════════════════════════════════════════════ */
+  var activeRevFilter = 'all';
+
+  function renderPlatformRatings() {
+    var stats = App.PLATFORM_STATS || {};
+    [
+      { id: '#ratingMh', data: stats.myhammer },
+      { id: '#ratingC24', data: stats.check24 }
+    ].forEach(function (entry) {
+      var el = $(entry.id);
+      if (!el) return;
+      if (entry.data && entry.data.rating) {
+        el.hidden = false;
+        el.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-star"/></svg>'
+          + '<span>' + esc(entry.data.rating) + '/5</span>'
+          + (entry.data.count ? '<small>(' + esc(entry.data.count) + ')</small>' : '');
+      } else {
+        el.hidden = true;
+      }
+    });
+  }
+
+  function renderReviews(animate) {
+    var grid = $('#reviewsGrid');
+    var toolbar = $('#revToolbar');
+    if (!grid) return;
+
+    renderPlatformRatings();
+
+    var l = curLang();
+    var all = (App.REVIEWS || []).filter(function (r) { return r.published; });
+    if (toolbar) toolbar.hidden = all.length < 2;
+
+    var items = all.filter(function (r) {
+      return activeRevFilter === 'all' || r.platform === activeRevFilter;
+    });
+
+    if (!items.length) {
+      grid.innerHTML = '<div class="rev-empty">'
+        + '<h3>' + t('rev.emptyTitle') + '</h3>'
+        + '<p>' + t('rev.emptyText') + '</p>'
+        + '</div>';
+      return;
+    }
+
+    grid.innerHTML = items.map(function (r, idx) {
+      var isMh = r.platform === 'myhammer';
+      var starsHtml = '';
+      var score = Math.max(1, Math.min(5, Number(r.rating) || 5));
+      for (var i = 1; i <= 5; i++) {
+        starsHtml += '<svg class="ico' + (i > score ? ' is-empty' : '') + '" aria-hidden="true"><use href="#i-star"/></svg>';
+      }
+      var text = (r.text && (r.text[l] || r.text.de)) || '';
+      var service = (r.service && (r.service[l] || r.service.de)) || '';
+      var profileUrl = (App.CONFIG && App.CONFIG.profiles && App.CONFIG.profiles[r.platform]) || '#';
+      var animClass = animate && !prefersReduced() ? ' fx-card-in' : '';
+
+      return '<article class="rev-card' + animClass + '" style="--stagger:' + Math.min(idx, 8) + '">'
+        + '<div class="rev-card-top">'
+        + '<span class="rev-stars" role="img" aria-label="' + score + ' / 5">' + starsHtml + '</span>'
+        + '<a href="' + esc(profileUrl) + '" target="_blank" rel="noopener noreferrer" class="rev-source rev-source--' + esc(r.platform) + '">'
+        + (isMh ? 'MyHammer' : 'CHECK24')
+        + '</a></div>'
+        + '<p class="rev-quote">„' + esc(text) + '“</p>'
+        + '<div class="rev-foot">'
+        + '<div><strong>' + esc(r.author || 'Kunde') + '</strong><span>' + esc(service) + (r.location ? ' · ' + esc(r.location) : '') + '</span></div>'
+        + '<span>' + esc(r.date || '') + '</span>'
+        + '</div></article>';
+    }).join('');
+  }
+
+  function initReviews() {
+    var section = $('#bewertungen');
+    if (!section) return;
+
+    section.addEventListener('click', function (e) {
+      var chip = e.target.closest ? e.target.closest('[data-rev-filter]') : null;
+      if (!chip) return;
+      activeRevFilter = chip.getAttribute('data-rev-filter') || 'all';
+      $$('[data-rev-filter]', section).forEach(function (b) {
+        b.setAttribute('aria-pressed', b === chip ? 'true' : 'false');
+      });
+      renderReviews(true);
+    });
+
+    renderReviews(false);
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
+     04.08 · FOOTER LIVE STATUS, COPY, ZONES & PRIVACY RESET (Section 15)
      ═══════════════════════════════════════════════════════════════ */
   function updateFooterLiveStatus() {
     var badge = $('#footerLiveStatus');
     var label = $('#footerLiveLabel');
     if (!badge || !label) return;
+
     var now = new Date();
     var day = now.getDay();
     var hour = now.getHours();
-    var isOpen = day >= 1 && day <= 5 && hour >= 18 && hour < 20;
+    var h = (App.CONFIG && App.CONFIG.hours) || { days: [1, 2, 3, 4, 5], openHour: 18, closeHour: 20 };
+    var isOpen = h.days.indexOf(day) !== -1 && hour >= h.openHour && hour < h.closeHour;
+
     badge.classList.toggle('is-away', !isOpen);
     label.textContent = isOpen ? t('footer.statusOpen') : t('footer.statusAway');
   }
 
   function initFooter() {
+    var yearEl = $('#year');
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
     updateFooterLiveStatus();
+    setInterval(updateFooterLiveStatus, 60000);
 
-    $$('.f-copy-btn[data-copy]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var val = btn.getAttribute('data-copy');
-        copyText(val, t('toast.copied') + ': ' + val);
-        btn.classList.add('copied');
-        setTimeout(function () { btn.classList.remove('copied'); }, 1400);
-      });
-    });
+    document.body.addEventListener('click', function (e) {
+      var copyBtn = e.target.closest ? e.target.closest('[data-copy]') : null;
+      if (copyBtn) {
+        copyText(copyBtn.getAttribute('data-copy'), t('toast.copied'));
+        return;
+      }
 
-    $$('.f-group-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        if (window.innerWidth > 680) return;
-        var grp = btn.closest('.f-group');
-        if (!grp) return;
-        var open = grp.classList.toggle('open');
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-    });
+      var zonePill = e.target.closest ? e.target.closest('[data-select-zone]') : null;
+      if (zonePill) {
+        var z = zonePill.getAttribute('data-select-zone');
+        if (window.RaphisConfigurator) {
+          window.RaphisConfigurator.setTravelZone(z, false);
+        }
+        if (zonePill.hasAttribute('data-footer-zone-scroll')) {
+          scrollToEl('konfigurator');
+        }
+        return;
+      }
 
-    var resetBtn = $('#footerResetStorage');
-    if (resetBtn) {
-      resetBtn.addEventListener('click', function () {
+      var grpBtn = e.target.closest ? e.target.closest('.f-group-btn') : null;
+      if (grpBtn) {
+        var grp = grpBtn.closest('.f-group');
+        if (grp) {
+          var open = grp.classList.toggle('open');
+          grpBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        return;
+      }
+
+      var resetBtn = e.target.closest ? e.target.closest('#footerResetStorage, [data-reset-local]') : null;
+      if (resetBtn) {
         if (App.CONFIG) {
-          safeRemove(App.CONFIG.basketKey);
-          safeRemove(App.CONFIG.themeKey);
-          safeRemove(App.CONFIG.langKey);
+          App.safeRemove(App.CONFIG.themeKey);
+          App.safeRemove(App.CONFIG.langKey);
+          App.safeRemove(App.CONFIG.basketKey);
         }
         if (window.RaphisConfigurator && typeof window.RaphisConfigurator.resetBasket === 'function') {
           window.RaphisConfigurator.resetBasket();
         }
+        document.documentElement.setAttribute('data-theme', 'light');
+        if (typeof App.applyLang === 'function') App.applyLang('de');
         toast(t('toast.storageCleared'));
+      }
+    });
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
+     04.09 · LIVING UI & TACTILE MOTION ENGINE
+     (Hero chat choreography, 3D tilt, extended spotlight, cart pop)
+     ═══════════════════════════════════════════════════════════════ */
+  function initLivingUI() {
+    if (prefersReduced()) {
+      var heroCard = $('.hq-card');
+      if (heroCard) heroCard.classList.add('is-live');
+      return;
+    }
+
+    /* 1. Staggered Hero WhatsApp Chat Entrance */
+    var hqCard = $('.hq-card');
+    if (hqCard) {
+      setTimeout(function () {
+        hqCard.classList.add('is-live');
+      }, 160);
+    }
+
+    /* 2. Tactile Cart-Add Pop on Mobile Bar & Desktop Floating Pill */
+    var mobCount = $('#mkMobCount');
+    var mobBar = $('#mkMobBar');
+    var floatPill = $('#receiptFloat');
+    if ('MutationObserver' in window && mobCount) {
+      var prevCount = mobCount.textContent;
+      var cartObs = new MutationObserver(function () {
+        if (mobCount.textContent === prevCount) return;
+        prevCount = mobCount.textContent;
+        [mobBar, floatPill].forEach(function (el) {
+          if (!el) return;
+          el.classList.remove('fx-pop');
+          void el.offsetWidth;
+          el.classList.add('fx-pop');
+        });
+      });
+      cartObs.observe(mobCount, { childList: true, characterData: true, subtree: true });
+    }
+
+    /* 3. Desktop-Only Subtle 3D Tilt + Cursor Light Sheen */
+    if (!isTouch()) {
+      var tiltTargets = $$('.hq-card, .prof-card, .tax-card');
+      tiltTargets.forEach(function (card) {
+        var maxDeg = card.classList.contains('hq-card') ? 4.5 : 3;
+        card.addEventListener('mousemove', function (e) {
+          var r = card.getBoundingClientRect();
+          var px = (e.clientX - r.left) / r.width;
+          var py = (e.clientY - r.top) / r.height;
+          var rx = (0.5 - py) * (maxDeg * 2);
+          var ry = (px - 0.5) * (maxDeg * 2);
+          card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+          card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+          card.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-2px)';
+        });
+        card.addEventListener('mouseleave', function () {
+          card.style.transform = '';
+        });
+      });
+
+      /* Extended spotlight for steps, gallery & quality cards */
+      document.body.addEventListener('mousemove', function (e) {
+        var card = e.target.closest ? e.target.closest('.step, .quality-card, .gal-card') : null;
+        if (!card) return;
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 100) + '%');
+        card.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 100) + '%');
       });
     }
   }
 
-  App.updateFooterLiveStatus = updateFooterLiveStatus;
-
   /* ═══════════════════════════════════════════════════════════════
-     04.07 · APPLICATION BOOT LOADER
+     04.10 · DEEP-LINK HASH SUPPORT & MASTER BOOT SEQUENCE
      ═══════════════════════════════════════════════════════════════ */
-  function handleInitialDeepLink() {
-    if (!window.location.hash || window.location.hash.indexOf('#konfigurator?') !== 0) return;
-    if (!window.RaphisConfigurator || typeof window.RaphisConfigurator.openAisle !== 'function') return;
+  function handleInitialHash() {
+    var hash = window.location.hash || '';
+    if (hash.indexOf('#konfigurator?') !== 0) return;
 
-    var qs = window.location.hash.split('?')[1] || '';
+    var query = hash.slice('#konfigurator?'.length);
     var params = {};
-    qs.split('&').forEach(function (pair) {
-      var parts = pair.split('=');
-      if (parts[0]) params[decodeURIComponent(parts[0])] = decodeURIComponent(parts[1] || '');
+    query.split('&').forEach(function (pair) {
+      var idx = pair.indexOf('=');
+      if (idx > 0) {
+        params[decodeURIComponent(pair.slice(0, idx))] = decodeURIComponent(pair.slice(idx + 1));
+      }
     });
 
-    if (params.aisle) {
+    if (params.aisle && window.RaphisConfigurator) {
       window.RaphisConfigurator.openAisle(params.aisle, params.drawer || null, params.item || null);
-      setTimeout(function () { scrollToEl('konfigurator'); }, 150);
+      setTimeout(function () { scrollToEl('konfigurator'); }, 120);
     }
   }
 
-  function initCore() {
-    var log = [];
-    function safe(name, fn) {
-      if (typeof fn !== 'function') return;
-      try {
-        fn();
-        log.push('✓ ' + name);
-      } catch (e) {
-        log.push('✗ ' + name + ': ' + e.message);
-        console.error('init ' + name, e);
-      }
-    }
+  function rerenderSections() {
+    applyServiceFilter(activeServiceFilter, false);
+    updatePrepProgress();
+    updateTaxCalculator(undefined, false);
+    filterFaq();
+    renderGallery(false);
+    renderReviews(false);
+    if (lastLookupRaw) lookupLocation(lastLookupRaw);
+    updateFooterLiveStatus();
+  }
 
-    safe('Theme', App.initTheme);
-    safe('Lang', App.initLang);
-    safe('Menu', App.initMenu);
-    safe('ScrollFX', App.initScrollFX);
-    safe('Reveal', App.initReveal);
-    safe('Magnetic', App.initMagnetic);
-    safe('Spotlight', App.initSpotlight);
-    safe('Anchors', App.initAnchors);
-    safe('Configurator', App.initConfigurator);
-    safe('ServiceModal', App.initServiceModal);
-    safe('FloatingReceipt', App.initFloatingReceipt);
-    safe('ServicesGrid', initServicesGrid);
-    safe('Coverage', initCoverage);
-    safe('PrepChecklist', initPrepChecklist);
-    safe('TaxCalc', initTaxCalc);
-    safe('FAQ', initFaq);
-    safe('Footer', initFooter);
-    safe('DeepLink', handleInitialDeepLink);
+  function boot() {
+    if (typeof App.initTheme === 'function') App.initTheme();
+    if (typeof App.initLang === 'function') App.initLang();
+    if (typeof App.initMenu === 'function') App.initMenu();
+    if (typeof App.initScrollFX === 'function') App.initScrollFX();
+    if (typeof App.initReveal === 'function') App.initReveal();
+    if (typeof App.initMagnetic === 'function') App.initMagnetic();
+    if (typeof App.initSpotlight === 'function') App.initSpotlight();
+    if (typeof App.initAnchors === 'function') App.initAnchors();
 
-    var year = $('#year');
-    if (year) year.textContent = new Date().getFullYear();
+    if (typeof App.initConfigurator === 'function') App.initConfigurator();
+    if (typeof App.initServiceModal === 'function') App.initServiceModal();
+    if (typeof App.initFloatingReceipt === 'function') App.initFloatingReceipt();
 
-    console.log('%c Raphis boot: ' + log.join(' · '), 'color:#C2410C;font-weight:700');
-    if (typeof App.updateFloatingReceipt === 'function') {
-      setTimeout(function () { App.updateFloatingReceipt(); }, 120);
+    initServiceFilter();
+    initCoverage();
+    initPrepChecklist();
+    initTaxCalculator();
+    initFaq();
+    initPortfolio();
+    initReviews();
+    initFooter();
+    initLivingUI();
+    handleInitialHash();
+
+    if (window.console && console.info) {
+      console.info('%cRaphis boot: ✓', 'color:#C2410C;font-weight:700');
     }
   }
+
+  App.updateFooterLiveStatus = updateFooterLiveStatus;
+  window.RaphisSections = {
+    rerender: rerenderSections,
+    selectCoverageZone: selectCoverageZone,
+    lookupLocation: lookupLocation
+  };
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initCore);
+    document.addEventListener('DOMContentLoaded', boot);
   } else {
-    initCore();
+    boot();
   }
 
 })(window, document);

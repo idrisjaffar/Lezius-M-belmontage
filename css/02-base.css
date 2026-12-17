@@ -641,6 +641,223 @@ h4 { font-size: 1rem; line-height: 1.3; letter-spacing: -.015em; }
   text-align: center;
 }
 
+/* 05.09 · Desktop Nav Dropdowns (Services & Legal) */
+.nav-dd {
+  position: relative;
+}
+
+.nav-dd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nav-dd-chev {
+  width: .9em;
+  height: .9em;
+  opacity: .72;
+  transition: transform .24s var(--ease-out);
+}
+.nav-dd.open .nav-dd-btn {
+  color: var(--ink);
+  background: var(--paper-2);
+}
+.nav-dd.open .nav-dd-chev {
+  transform: rotate(180deg);
+}
+
+.nav-dd-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  min-width: 268px;
+  padding: 8px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--line-2);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  z-index: 910;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-6px) scale(.98);
+  transform-origin: top left;
+  transition: opacity .22s var(--ease-out), transform .24s var(--ease-out), visibility .22s;
+}
+.nav-dd-menu--wide {
+  width: min(560px, calc(100vw - 40px));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+.nav-dd-menu--right {
+  left: auto;
+  right: 0;
+  transform-origin: top right;
+}
+.nav-dd.open .nav-dd-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.nav-dd-divider {
+  grid-column: 1 / -1;
+  height: 1px;
+  background: var(--line);
+  margin: 4px 6px;
+}
+
+.nav-dd-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: var(--ink);
+  transition: background .18s var(--ease-out), color .18s var(--ease-out);
+}
+.nav-dd-item .ico {
+  width: 18px;
+  height: 18px;
+  color: var(--color-action);
+  flex-shrink: 0;
+}
+.nav-dd-item span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.nav-dd-item strong {
+  font-size: .84rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.nav-dd-item small {
+  font-family: var(--font-mono);
+  font-size: .65rem;
+  color: var(--ink-3);
+  margin-top: 2px;
+}
+.nav-dd-item--all {
+  grid-column: 1 / -1;
+  background: var(--paper-2);
+}
+.nav-dd-go {
+  width: 15px !important;
+  height: 15px !important;
+  color: var(--ink-3) !important;
+  transition: transform .2s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .nav-dd-item:hover {
+    background: var(--paper-2);
+  }
+  .nav-dd-item--all:hover {
+    background: var(--accent-soft);
+  }
+  .nav-dd-item:hover strong {
+    color: var(--color-action);
+  }
+  .nav-dd-item:hover .nav-dd-go {
+    transform: translateX(3px);
+    color: var(--color-action) !important;
+  }
+}
+
+/* Compact desktop pill spacing on mid-size laptops (1081px–1240px) */
+@media (min-width: 1081px) and (max-width: 1240px) {
+  .nav-link {
+    padding: .44em .68em;
+    font-size: .8rem;
+  }
+}
+
+/* 05.10 · Mobile Menu Expandable Accordions (Services & Legal) */
+.m-acc {
+  border-bottom: 1px solid var(--line);
+}
+.m-acc-btn {
+  width: 100%;
+  text-align: left;
+  border-bottom: none !important;
+}
+.m-acc-chev {
+  width: 1rem !important;
+  height: 1rem !important;
+  color: var(--ink-3) !important;
+  transition: transform .26s var(--ease-out);
+}
+.m-acc.open .m-acc-btn {
+  color: var(--color-action);
+}
+.m-acc.open .m-acc-chev {
+  transform: rotate(180deg);
+  color: var(--color-action) !important;
+}
+
+.m-acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .3s var(--ease-out);
+}
+.m-acc.open .m-acc-panel {
+  grid-template-rows: 1fr;
+}
+.m-acc-panel > div {
+  overflow: hidden;
+}
+
+.m-sub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 2px 0 14px 4px;
+}
+.m-sub-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: .92rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  transition: background .18s, color .18s, border-color .18s;
+}
+.m-sub-link .ico {
+  width: 17px;
+  height: 17px;
+  color: var(--color-action);
+  flex-shrink: 0;
+}
+.m-sub-link--all {
+  background: var(--accent-soft);
+  border-color: var(--accent-a20);
+  color: var(--ink);
+  font-weight: 600;
+}
+.m-sub-link:active {
+  transform: scale(.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-dd-menu,
+  .nav-dd-chev,
+  .m-acc-panel,
+  .m-acc-chev {
+    transition: none;
+  }
+}
 
 /* ============================================================
    06 · GLOBAL EFFECTS, VIEW TRANSITIONS & SCROLL-DRIVEN PROGRESS

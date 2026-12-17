@@ -83,7 +83,7 @@
 <!-- ===================================================================
      01 · SVG ICON SPRITE (referenced across the page via <use href="#i-...">)
      =================================================================== -->
-<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true" focusable="false">
   <!-- UI / Navigation -->
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
@@ -96,15 +96,22 @@
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 6v6l4 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 6v6l4 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
 
   <!-- Contact -->
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.3 0-.4 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4C8.7 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.2.8.9-3.1-.2-.3c-.8-1.3-1.3-2.9-1.3-4.5 0-4.6 3.7-8.3 8.3-8.3s8.3 3.7 8.3 8.3-3.7 8.5-8.1 8.5z"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m22 6-10 7L2 6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m22 6-10 7L2 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+
+  <!-- Gallery & Reviews -->
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 5.88 6.5.94-4.7 4.58 1.1 6.46L12 17.3l-5.8 3.06 1.1-6.46-4.7-4.58 6.5-.94L12 2.5z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M10 14 20 4M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M20 20l-4-4M11 8v6M8 11h6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M4 11Q4 6 9 5l.8 2Q7.2 7.8 7.2 11H10v7H4zM14 11Q14 6 19 5l.8 2Q17.2 7.8 17.2 11H20v7h-6z" fill="currentColor"/></symbol>
+  <symbol id="i-verified" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m8.5 12.2 2.4 2.4 4.8-5.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 
   <!-- Service Icons -->
   <symbol id="i-kitchen" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M9 3v7M15 14h.01M15 18h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
@@ -117,12 +124,12 @@
   <symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 11h20v8M2 19V5M2 11V9a2 2 0 0 1 2-2h6v4M10 11h12v4M6 9a1 1 0 1 0 0-2 1 1 0 0 0 0 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 21h8M12 17v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-bath" viewBox="0 0 24 24"><path d="M3 12h18v4a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-4zM6 12V7a3 3 0 0 1 3-3h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="9" cy="7" r="1" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m3 8 9 5 9-5M12 13v8" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m3 8 9 5 9-5M12 13v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
   <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 16v4M8 20h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 2 5 13h4l-3 5h12l-3-5h4L12 2zM12 18v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
   <symbol id="i-door" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="15.5" cy="12" r=".8" fill="currentColor"/></symbol>
   <symbol id="i-hook" viewBox="0 0 24 24"><path d="M12 3v13a4 4 0 1 0 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="3" r="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-  <symbol id="i-fan" viewBox="0 0 24 24"><path d="M12 3v7l6 4M12 3l-6 4v7M4 14l6-4M20 14l-6-4M12 10v11M8 21h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fan" viewBox="0 0 24 24"><path d="M9 3h6v5l6 6v2H3v-2l6-6V3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 19v1M12 19v2M17 19v1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-fridge" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 12h12M9 6v3M9 15v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11c1 1 1 2 1 3v1h4v-1c0-1 0-2 1-3a6 6 0 0 0-3-11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-island" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 17v4M18 17v4M8 9V5h8v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
@@ -196,7 +203,7 @@
 </nav>
 
 <!-- ===================================================================
-     03 · HEADER NAVIGATION & MOBILE SLIDE-OUT MENU
+     03 · HEADER NAVIGATION (SERVICES & LEGAL DROPDOWNS) & MOBILE MENU
      =================================================================== -->
 <header class="nav" id="nav">
   <div class="nav-inner">
@@ -224,12 +231,77 @@
     </a>
 
     <nav class="nav-links" aria-label="Hauptnavigation">
-      <a href="#leistungen" class="nav-link" data-i18n="nav.services">Leistungen</a>
+      <!-- Services Dropdown -->
+      <div class="nav-dd">
+        <button type="button" class="nav-link nav-dd-btn" aria-expanded="false" aria-haspopup="true">
+          <span data-i18n="nav.services">Leistungen</span>
+          <svg class="ico nav-dd-chev" aria-hidden="true"><use href="#i-chev"/></svg>
+        </button>
+        <div class="nav-dd-menu nav-dd-menu--wide" role="menu">
+          <a href="#leistungen" class="nav-dd-item nav-dd-item--all" role="menuitem">
+            <svg class="ico" aria-hidden="true"><use href="#i-sparkle"/></svg>
+            <span><strong data-i18n="nav.allServices">Alle 12 Leistungen</strong></span>
+            <svg class="ico nav-dd-go" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
+          <div class="nav-dd-divider"></div>
+          <a href="#konfigurator?aisle=kueche&amp;drawer=k_main" class="nav-dd-item" data-open-aisle="kueche" data-open-drawer="k_main" role="menuitem">
+            <svg class="ico" aria-hidden="true"><use href="#i-kitchen"/></svg>
+            <span><strong data-i18n="mk.a.kueche">Küche komplett</strong><small>200 € / lfm</small></span>
+          </a>
+          <a href="#konfigurator?aisle=platte&amp;drawer=p_swap" class="nav-dd-item" data-open-aisle="platte" data-open-drawer="p_swap" role="menuitem">
+            <svg class="ico" aria-hidden="true"><use href="#i-slab"/></svg>
+            <span><strong data-i18n="mk.a.platte">Arbeitsplatte &amp; Zuschnitt</strong><small data-i18n="mk.as.platte">Alt → Neu · Sonderform</small></span>
+          </a>
+          <a href="#konfigurator?aisle=wasser&amp;drawer=w_conn" class="nav-dd-item" data-open-aisle="wasser" data-open-drawer="w_conn" role="menuitem">
+            <svg class="ico" aria-hidden="true"><use href="#i-drop"/></svg>
+            <span><strong data-i18n="mk.a.wasser">Wasser, Silikon &amp; Wand</strong><small data-i18n="mk.as.wasser">Zertifiziert · Boiler · GS</small></span>
+          </a>
+          <a href="#konfigurator?aisle=diy&amp;drawer=d_cabs" class="nav-dd-item" data-open-aisle="diy" data-open-drawer="d_cabs" role="menuitem">
+            <svg class="ico" aria-hidden="true"><use href="#i-ladder"/></svg>
+            <span><strong data-i18n="mk.a.diy">Schränke, Geräte &amp; DIY</strong><small data-i18n="mk.as.diy">Abzug · Kühlschrank · LED</small></span>
+          </a>
+          <a href="#konfigurator?aisle=moebel&amp;drawer=m_ikea_grp" class="nav-dd-item" data-open-aisle="moebel" data-open-drawer="m_ikea_grp" role="menuitem">
+            <svg class="ico" aria-hidden="true"><use href="#i-sofa"/></svg>
+            <span><strong data-i18n="mk.a.moebel">Möbel, PAX, Büro &amp; Garten</strong><small>95 € / Std.</small></span>
+          </a>
+          <a href="#konfigurator?aisle=wand&amp;drawer=b_wall" class="nav-dd-item" data-open-aisle="wand" data-open-drawer="b_wall" role="menuitem">
+            <svg class="ico" aria-hidden="true"><use href="#i-tv"/></svg>
+            <span><strong data-i18n="mk.a.wand">TV, Wand, Bad, Rep. &amp; Abbau</strong><small data-i18n="mk.as.wand">75–95 € · o. Transport</small></span>
+          </a>
+        </div>
+      </div>
+
       <a href="#konfigurator" class="nav-link" data-i18n="nav.calc">Festpreis</a>
       <a href="#gebiet" class="nav-link" data-i18n="nav.coverage">Gebiet</a>
-      <a href="#standard" class="nav-link" data-i18n="nav.standard">Standard</a>
-      <a href="#ablauf" class="nav-link" data-i18n="nav.process">Ablauf</a>
+      <a href="#projekte" class="nav-link" data-i18n="nav.gallery">Projekte</a>
+      <a href="#bewertungen" class="nav-link" data-i18n="nav.reviews">Bewertungen</a>
       <a href="#faq" class="nav-link" data-i18n="nav.faq">FAQ</a>
+
+      <!-- Legal Documents Dropdown (PC) -->
+      <div class="nav-dd">
+        <button type="button" class="nav-link nav-dd-btn" aria-expanded="false" aria-haspopup="true">
+          <span data-i18n="nav.legal">Rechtliches</span>
+          <svg class="ico nav-dd-chev" aria-hidden="true"><use href="#i-chev"/></svg>
+        </button>
+        <div class="nav-dd-menu nav-dd-menu--right" role="menu">
+          <a href="impressum.html" class="nav-dd-item" role="menuitem">
+            <svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>
+            <span><strong data-i18n="footer.link.impressum">Impressum</strong><small>§ 5 DDG</small></span>
+          </a>
+          <a href="datenschutz.html" class="nav-dd-item" role="menuitem">
+            <svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>
+            <span><strong data-i18n="footer.link.datenschutz">Datenschutzerklärung</strong><small>DSGVO</small></span>
+          </a>
+          <a href="agb.html" class="nav-dd-item" role="menuitem">
+            <svg class="ico" aria-hidden="true"><use href="#i-clipboard"/></svg>
+            <span><strong data-i18n="footer.link.agb">AGB &amp; Montagebedingungen</strong><small>B2C / B2B</small></span>
+          </a>
+          <a href="widerruf.html" class="nav-dd-item" role="menuitem">
+            <svg class="ico" aria-hidden="true"><use href="#i-receipt"/></svg>
+            <span><strong data-i18n="footer.link.widerruf">Widerrufsbelehrung</strong><small>§ 312d BGB</small></span>
+          </a>
+        </div>
+      </div>
     </nav>
 
     <div class="nav-actions">
@@ -261,12 +333,73 @@
     </div>
   </div>
 
-  <a href="#leistungen" class="m-link"><span data-i18n="nav.services">Leistungen</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+  <!-- Expandable Services List (Mobile) -->
+  <div class="m-acc">
+    <button type="button" class="m-link m-acc-btn" aria-expanded="false">
+      <span data-i18n="nav.services">Leistungen</span>
+      <svg class="ico m-acc-chev" aria-hidden="true"><use href="#i-chev"/></svg>
+    </button>
+    <div class="m-acc-panel">
+      <div>
+        <div class="m-sub-list">
+          <a href="#leistungen" class="m-sub-link m-sub-link--all">
+            <svg class="ico" aria-hidden="true"><use href="#i-sparkle"/></svg>
+            <span data-i18n="nav.allServices">Alle 12 Leistungen</span>
+          </a>
+          <a href="#konfigurator?aisle=kueche&amp;drawer=k_main" class="m-sub-link" data-open-aisle="kueche" data-open-drawer="k_main">
+            <svg class="ico" aria-hidden="true"><use href="#i-kitchen"/></svg>
+            <span data-i18n="mk.a.kueche">Küche komplett</span>
+          </a>
+          <a href="#konfigurator?aisle=platte&amp;drawer=p_swap" class="m-sub-link" data-open-aisle="platte" data-open-drawer="p_swap">
+            <svg class="ico" aria-hidden="true"><use href="#i-slab"/></svg>
+            <span data-i18n="mk.a.platte">Arbeitsplatte &amp; Zuschnitt</span>
+          </a>
+          <a href="#konfigurator?aisle=wasser&amp;drawer=w_conn" class="m-sub-link" data-open-aisle="wasser" data-open-drawer="w_conn">
+            <svg class="ico" aria-hidden="true"><use href="#i-drop"/></svg>
+            <span data-i18n="mk.a.wasser">Wasser, Silikon &amp; Wand</span>
+          </a>
+          <a href="#konfigurator?aisle=diy&amp;drawer=d_cabs" class="m-sub-link" data-open-aisle="diy" data-open-drawer="d_cabs">
+            <svg class="ico" aria-hidden="true"><use href="#i-ladder"/></svg>
+            <span data-i18n="mk.a.diy">Schränke, Geräte &amp; DIY</span>
+          </a>
+          <a href="#konfigurator?aisle=moebel&amp;drawer=m_ikea_grp" class="m-sub-link" data-open-aisle="moebel" data-open-drawer="m_ikea_grp">
+            <svg class="ico" aria-hidden="true"><use href="#i-sofa"/></svg>
+            <span data-i18n="mk.a.moebel">Möbel, PAX, Büro &amp; Garten</span>
+          </a>
+          <a href="#konfigurator?aisle=wand&amp;drawer=b_wall" class="m-sub-link" data-open-aisle="wand" data-open-drawer="b_wall">
+            <svg class="ico" aria-hidden="true"><use href="#i-tv"/></svg>
+            <span data-i18n="mk.a.wand">TV, Wand, Bad, Rep. &amp; Abbau</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <a href="#konfigurator" class="m-link"><span data-i18n="nav.calc">Festpreis</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
   <a href="#gebiet" class="m-link"><span data-i18n="nav.coverage">Gebiet</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+  <a href="#projekte" class="m-link"><span data-i18n="nav.gallery">Projekte</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+  <a href="#bewertungen" class="m-link"><span data-i18n="nav.reviews">Bewertungen</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
   <a href="#standard" class="m-link"><span data-i18n="nav.standard">Standard</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
   <a href="#ablauf" class="m-link"><span data-i18n="nav.process">Ablauf</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
   <a href="#faq" class="m-link"><span data-i18n="nav.faq">FAQ</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+
+  <!-- Expandable Legal Documents (Mobile) -->
+  <div class="m-acc">
+    <button type="button" class="m-link m-acc-btn" aria-expanded="false">
+      <span data-i18n="nav.legal">Rechtliches</span>
+      <svg class="ico m-acc-chev" aria-hidden="true"><use href="#i-chev"/></svg>
+    </button>
+    <div class="m-acc-panel">
+      <div>
+        <div class="m-sub-list">
+          <a href="impressum.html" class="m-sub-link"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg> <span data-i18n="footer.link.impressum">Impressum</span></a>
+          <a href="datenschutz.html" class="m-sub-link"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg> <span data-i18n="footer.link.datenschutz">Datenschutzerklärung</span></a>
+          <a href="agb.html" class="m-sub-link"><svg class="ico" aria-hidden="true"><use href="#i-clipboard"/></svg> <span data-i18n="footer.link.agb">AGB &amp; Montagebedingungen</span></a>
+          <a href="widerruf.html" class="m-sub-link"><svg class="ico" aria-hidden="true"><use href="#i-receipt"/></svg> <span data-i18n="footer.link.widerruf">Widerrufsbelehrung</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div class="m-foot">
     <button type="button" class="btn btn-primary btn-full" data-open-drawer>
@@ -281,7 +414,6 @@
 </aside>
 
 <main id="main">
-  <!-- [QUARTER 2 GOES DIRECTLY BELOW THIS LINE] -->
 
   <!-- ===================================================================
      04 · HERO SECTION
@@ -1670,6 +1802,55 @@
 </section>
 
 <!-- ===================================================================
+     10-B · PROJECT GALLERY (FILTERABLE + MOBILE SWIPE + LIGHTBOX)
+     =================================================================== -->
+<section class="section section--gallery" id="projekte">
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      <span class="eyebrow" data-i18n="gal.eyebrow">Einblicke &amp; Projekte</span>
+      <h2 data-i18n="gal.title">Echte Montagen aus Augsburg &amp; Umgebung</h2>
+      <p class="lead" data-i18n="gal.lead">Saubere Fugen, präzise Zuschnitte und ausgerichtete Fronten – ein Auszug aus fertigen Küchen-, Arbeitsplatten- und Möbelprojekten.</p>
+    </div>
+
+    <div class="gal-controls reveal">
+      <div class="filter-bar" role="group" aria-label="Projekte filtern">
+        <button type="button" class="filter-chip" data-gal-filter="all" aria-pressed="true">
+          <svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg>
+          <span data-i18n="gal.f.all">Alle</span>
+        </button>
+        <button type="button" class="filter-chip" data-gal-filter="kueche" aria-pressed="false">
+          <svg class="ico" aria-hidden="true"><use href="#i-kitchen"/></svg>
+          <span data-i18n="gal.f.kueche">Küchen</span>
+        </button>
+        <button type="button" class="filter-chip" data-gal-filter="platte" aria-pressed="false">
+          <svg class="ico" aria-hidden="true"><use href="#i-slab"/></svg>
+          <span data-i18n="gal.f.platte">Arbeitsplatten</span>
+        </button>
+        <button type="button" class="filter-chip" data-gal-filter="moebel" aria-pressed="false">
+          <svg class="ico" aria-hidden="true"><use href="#i-door"/></svg>
+          <span data-i18n="gal.f.moebel">PAX &amp; Möbel</span>
+        </button>
+        <button type="button" class="filter-chip" data-gal-filter="wand" aria-pressed="false">
+          <svg class="ico" aria-hidden="true"><use href="#i-tv"/></svg>
+          <span data-i18n="gal.f.wand">Wand &amp; Bad</span>
+        </button>
+      </div>
+      <p class="gal-hint" data-i18n="gal.swipeHint">Tippen zum Vergrößern</p>
+    </div>
+
+    <div class="gal-grid reveal" id="galleryGrid" aria-live="polite"></div>
+
+    <div class="gal-cta reveal">
+      <p data-i18n="gal.ctaText">Ähnliches Projekt geplant? Schicken Sie kurz Ihren Plan oder ein Foto – Sie bekommen schnell einen klaren Festpreis.</p>
+      <a href="https://wa.me/491608194018" target="_blank" rel="noopener noreferrer" class="btn btn-ink btn-sm">
+        <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>
+        <span data-i18n="gal.ctaBtn">Eigenes Projekt anfragen</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================
      11 · PROCESS TIMELINE & PRE-APPOINTMENT CHECKLIST
      =================================================================== -->
 <section class="section section--process" id="ablauf">
@@ -1847,6 +2028,100 @@
       </aside>
 
     </div>
+  </div>
+</section>
+
+<!-- ===================================================================
+     12-B · VERIFIED PROFILES, REVIEWS & LEAVE-A-REVIEW HUB
+     =================================================================== -->
+<section class="section section--reviews" id="bewertungen">
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      <span class="eyebrow" data-i18n="rev.eyebrow">Kundenstimmen &amp; Profile</span>
+      <h2 data-i18n="rev.title">Unabhängig bewertet auf MyHammer &amp; CHECK24</h2>
+      <p class="lead" data-i18n="rev.lead">Alle öffentlichen Kundenbewertungen finden Sie direkt auf meinen verifizierten Handwerkerprofilen – transparent und ohne Selbstzensur.</p>
+    </div>
+
+    <!-- Direct Links to External Profiles -->
+    <div class="prof-grid reveal-stagger">
+      <article class="prof-card prof-card--mh">
+        <div class="prof-head">
+          <div class="prof-mark prof-mark--mh" aria-hidden="true">MH</div>
+          <div class="prof-id">
+            <strong>MyHammer</strong>
+            <span data-i18n="rev.mhSub">Handwerkerprofil · Raphael Lezius</span>
+          </div>
+          <span class="prof-rating" id="ratingMh" hidden></span>
+        </div>
+        <p class="prof-desc" data-i18n="rev.mhDesc">Sehen Sie echte Bewertungen, abgeschlossene Aufträge und meine Leistungen direkt auf meinem offiziellen MyHammer-Profil.</p>
+        <div class="prof-actions">
+          <a href="https://www.my-hammer.de/auftragnehmer/raphael-lezius" target="_blank" rel="noopener noreferrer" class="btn btn-ink btn-sm">
+            <span data-i18n="rev.viewProfile">Profil &amp; Bewertungen ansehen</span>
+            <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="prof-card prof-card--c24">
+        <div class="prof-head">
+          <div class="prof-mark prof-mark--c24" aria-hidden="true">C24</div>
+          <div class="prof-id">
+            <strong>CHECK24 Profis</strong>
+            <span data-i18n="rev.c24Sub">Fachbetrieb-Profil · Raphis Möbelmontage</span>
+          </div>
+          <span class="prof-rating" id="ratingC24" hidden></span>
+        </div>
+        <p class="prof-desc" data-i18n="rev.c24Desc">Unabhängige Kundenstimmen, Serviceübersicht und direkte Kontaktmöglichkeit auf meinem CHECK24 Handwerkerprofil.</p>
+        <div class="prof-actions">
+          <a href="https://handwerk.check24.de/craftsmen/cs/profile/sp_JQWAr" target="_blank" rel="noopener noreferrer" class="btn btn-ink btn-sm">
+            <span data-i18n="rev.viewProfile">Profil &amp; Bewertungen ansehen</span>
+            <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg>
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <!-- Platform Filter + Real Review Excerpts -->
+    <div class="rev-toolbar reveal" id="revToolbar" hidden>
+      <div class="filter-bar" role="group" aria-label="Bewertungen nach Plattform filtern">
+        <button type="button" class="filter-chip" data-rev-filter="all" aria-pressed="true" data-i18n="rev.f.all">Alle Stimmen</button>
+        <button type="button" class="filter-chip" data-rev-filter="myhammer" aria-pressed="false">MyHammer</button>
+        <button type="button" class="filter-chip" data-rev-filter="check24" aria-pressed="false">CHECK24</button>
+      </div>
+    </div>
+
+    <div class="rev-grid reveal" id="reviewsGrid" aria-live="polite"></div>
+
+    <p class="rev-legal-note reveal" data-i18n="rev.legalNote">
+      <strong>Transparenz-Hinweis:</strong> Hier gezeigte Auszüge stammen von unseren externen Plattform-Profilen bei MyHammer und CHECK24. Die Echtheitsprüfung der Kundenbewertungen erfolgt über die jeweilige Plattform (sofern dort entsprechend gekennzeichnet) – über die Links oben gelangen Sie direkt zur vollständigen Originalansicht.
+    </p>
+
+    <!-- Leave-a-Review Hub -->
+    <div class="rev-hub reveal">
+      <div class="rev-hub-copy">
+        <span class="rev-hub-kicker">
+          <svg class="ico" aria-hidden="true"><use href="#i-star"/></svg>
+          <span data-i18n="rev.hubKicker">Bereits bei Ihnen montiert?</span>
+        </span>
+        <h3 data-i18n="rev.hubTitle">Teilen Sie Ihre Erfahrung – hilft mir enorm weiter</h3>
+        <p data-i18n="rev.hubText">Eine kurze, ehrliche Bewertung auf MyHammer oder CHECK24 dauert unter einer Minute und hilft anderen Kunden in Augsburg &amp; München. Oder schicken Sie mir Feedback &amp; Fotos direkt per WhatsApp.</p>
+      </div>
+      <div class="rev-hub-actions">
+        <a href="https://www.my-hammer.de/auftragnehmer/raphael-lezius" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          <svg class="ico" aria-hidden="true"><use href="#i-star"/></svg>
+          <span data-i18n="rev.btnMh">Auf MyHammer bewerten</span>
+        </a>
+        <a href="https://handwerk.check24.de/craftsmen/cs/profile/sp_JQWAr" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+          <svg class="ico" aria-hidden="true"><use href="#i-star"/></svg>
+          <span data-i18n="rev.btnC24">Auf CHECK24 bewerten</span>
+        </a>
+        <a href="https://wa.me/491608194018?text=Hallo%20Raphael%2C%20kurzes%20Feedback%20zu%20unserer%20Montage%3A%20" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+          <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>
+          <span data-i18n="rev.btnWa">Direkt-Feedback</span>
+        </a>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -2078,7 +2353,8 @@
             <div class="faq-a">
               <div>
                 <div class="faq-a-inner">
-                <p data-i18n="faq.a7">Sie erhalten meist innerhalb von 24 Stunden ein Angebot mit konkreten Terminvorschlägen – kleinere Montagen klappen in Augsburg oft noch <strong>in derselben Woche</strong>. Regulär montiere ich Mo–Fr von 18:00 bis 20:00 Uhr; <strong>Samstagstermine</strong> sind auf Wunsch mit Wochenend-Pauschale (<strong>+60 €</strong>) möglich.</p>  
+                  <p data-i18n="faq.a7">Sie erhalten meist innerhalb von 24 Stunden ein Angebot mit konkreten Terminvorschlägen – kleinere Montagen klappen in Augsburg oft noch <strong>in derselben Woche</strong>. Regulär montiere ich Mo–Fr von 18:00 bis 20:00 Uhr; <strong>Samstagstermine</strong> sind auf Wunsch mit Wochenend-Pauschale (<strong>+60 €</strong>) möglich.</p>
+                </div>
               </div>
             </div>
           </div>
@@ -2495,7 +2771,8 @@
               <a href="#ablauf" data-i18n="footer.link.process">Ablauf &amp; Vorbereitung</a>
               <a href="#qualitaet" data-i18n="footer.link.quality">Qualität &amp; § 35a Steuer-Tipp</a>
               <a href="#faq" data-i18n="footer.link.faq">Häufige Fragen (FAQ)</a>
-            </nav>
+              </nav><a href="#projekte" data-i18n="nav.gallery">Projekte</a>
+              <a href="#bewertungen" data-i18n="nav.reviews">Bewertungen</a>
           </div>
         </div>
       </div>
@@ -2696,5 +2973,33 @@
 <!-- 16-E · Global Toast Notification -->
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- 16-F · Project Gallery Lightbox -->
+<div class="lb-backdrop" id="galleryLightbox" hidden aria-hidden="true">
+  <div class="lb-dialog" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <button type="button" class="lb-close" id="lbClose" aria-label="Schließen">
+      <svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>
+    </button>
+    <button type="button" class="lb-nav lb-nav--prev" id="lbPrev" aria-label="Vorheriges Bild">
+      <svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+    </button>
+    <figure class="lb-figure">
+      <div class="lb-media">
+        <img id="lbImg" src="" alt="" decoding="async" />
+      </div>
+      <figcaption class="lb-caption">
+        <div class="lb-meta">
+          <span class="lb-tag" id="lbTag"></span>
+          <span class="lb-counter" id="lbCounter">1 / 1</span>
+        </div>
+        <h3 id="lbTitle"></h3>
+        <p id="lbDesc"></p>
+      </figcaption>
+    </figure>
+    <button type="button" class="lb-nav lb-nav--next" id="lbNext" aria-label="Nächstes Bild">
+      <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+    </button>
+  </div>
+</div>
 </body>
 </html>
+
