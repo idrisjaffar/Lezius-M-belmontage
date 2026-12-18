@@ -1,6 +1,9 @@
 /* ============================================================
    00 · LOCAL WEBFONTS (DSGVO-compliant — zero external calls)
    Load before css/01-tokens.css
+   Requires sibling folder: ../fonts/*.woff2
+   Note: Intentionally omits local() and guessed unicode-range
+         to prevent OS metric mismatches or missing DE/UI glyphs.
    ============================================================ */
 
 /* Space Grotesk (Display / Headings) */
@@ -82,6 +85,15 @@
   font-family: 'JetBrains Mono';
   font-style: normal;
   font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/jetbrains-mono-600.woff2') format('woff2');
+}
+/* Prevents faux-bolding on font-weight: 700 mono badges/prices.
+   If you add fonts/jetbrains-mono-700.woff2 later, swap the URL below. */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
   font-display: swap;
   src: url('../fonts/jetbrains-mono-600.woff2') format('woff2');
 }
