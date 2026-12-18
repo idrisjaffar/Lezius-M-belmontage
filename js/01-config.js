@@ -37,7 +37,6 @@
      01.02 · COMPLETE INTERNATIONALIZATION (DE / EN)
      Note: Icons sit outside data-i18n spans in index.html so switching
            languages preserves SVG icons without duplicating markup.
-           Keys rendered via .textContent / esc() use plain UTF-8 text.
      ═══════════════════════════════════════════════════════════════ */
   App.I18N = {
     de: {
@@ -2413,11 +2412,13 @@
   */
 
   /* ═══════════════════════════════════════════════════════════════
-     01.06 · PROJECT GALLERY DATA (20 Live Cards / 22 Photos + 3 Optional)
-     Ensure matching .webp files sit in /images/projekte/
+     01.06 · PROJECT GALLERY DATA (31 Live Projects · 35 Photos)
+     Synced 1:1 to all 35 clean .webp files in /images/projekte/
+     Category breakdown: 11 Küchen · 11 PAX & Möbel · 6 Wand & Büro · 3 Garten
      ═══════════════════════════════════════════════════════════════ */
   App.PORTFOLIO = [
-    /* ── FEATURED TOP-8 BENTO MOSAIC (exact alternating 12-col rhythm) ── */
+    /* ── FEATURED TOP-8 BENTO MOSAIC (exact alternating 12-col rhythm)
+          Portrait slots: #2 & #4 · Wide landscape slots: #1, #3, #5, #6, #7, #8 ── */
     {
       id: 'kueche_insel_weiss',
       category: 'kueche',
@@ -2433,7 +2434,7 @@
       de: {
         tag: 'Küche · Insel',
         title: 'Große Einbauküche mit Kochinsel',
-        desc: 'Komplettaufbau inkl. Insel, Backofen-/Mikrowellen-Hochschrank, Nischenrückwand, Dunstabzug sowie Spülen- & Waschmaschinenanschluss.'
+        desc: 'Komplettaufbau inkl. zentraler Kochinsel, Backofen-/Mikrowellen-Hochschrank, Nischenrückwand, Dunstabzug sowie Spülen- & Waschmaschinenanschluss.'
       },
       en: {
         tag: 'Kitchen · Island',
@@ -2468,12 +2469,12 @@
       de: {
         tag: 'Küche · Dachschräge',
         title: 'Dachschrägen-Küche in Graugrün & Holz',
-        desc: 'Maßgenaue Montage unter der Schräge inkl. Dunstabzug, Kochfeld, Backofen, Rückwand und schwarzer Einbauspüle.'
+        desc: 'Maßgenaue Montage unter der Dachschräge inkl. schwarzer Haube, Kochfeld, Backofen, Rückwand und dichtheitsgeprüfter schwarzer Spüle.'
       },
       en: {
         tag: 'Kitchen · Sloped Roof',
         title: 'Sloped-Ceiling Kitchen in Grey-Green',
-        desc: 'Precision fit under the eaves incl. chimney hood, hob, built-in oven, backsplash, and black inset sink.'
+        desc: 'Precision fit under the eaves incl. black hood, hob, built-in oven, backsplash, and leak-tested black inset sink.'
       }
     },
     {
@@ -2491,12 +2492,12 @@
       de: {
         tag: 'IKEA PAX',
         title: '7-türiger PAX-Schrank mit Glastüren',
-        desc: 'Mehrteilige Schrankwand mit mittleren Glas-Kassettentüren, schwarzen Griffen, Innenausbau und exakter Fugenausrichtung.'
+        desc: 'Raumbreite Schrankwand mit mittleren Glas-Kassettentüren, schwarzen Griffen, Innenausbau, Wandverankerung und exaktem Fugenbild.'
       },
       en: {
         tag: 'IKEA PAX',
         title: '7-Door White Wardrobe with Glass Panels',
-        desc: 'Multi-unit wardrobe wall with central glass-front doors, black handles, interior fittings, and aligned gaps.'
+        desc: 'Wall-wide wardrobe with central glass-front doors, black handles, interior fittings, wall anchoring, and razor-even gaps.'
       }
     },
     {
@@ -2504,17 +2505,17 @@
       category: 'kueche',
       layout: 'tall',
       focal: '50% 42%',
-      src: 'images/projekte/kueche-holz-schwarz-01.webp',
+      src: 'images/projekte/kueche-holz-schwarz-02.webp',
       photos: [
         {
-          src: 'images/projekte/kueche-holz-schwarz-01.webp',
+          src: 'images/projekte/kueche-holz-schwarz-02.webp',
           alt: {
             de: 'Einbauküche mit schwarzer Kopffreihaube, Holz-Nischenrückwand, Doppelsteckdose und LED-Beleuchtung',
             en: 'Fitted kitchen with angled black hood, wood-look backsplash, double socket cutout and LED strip'
           }
         },
         {
-          src: 'images/projekte/kueche-holz-schwarz-02.webp',
+          src: 'images/projekte/kueche-holz-schwarz-01.webp',
           alt: {
             de: 'Gesamtansicht der Einbauküche mit Essplatz und Kühl-Gefrierkombination',
             en: 'Wide view of the fitted kitchen showing dining area and freestanding fridge'
@@ -2526,12 +2527,12 @@
       de: {
         tag: 'Küche & Rückwand',
         title: 'Einbauküche mit Kopffreihaube & LED',
-        desc: 'Laminatplatte, Holz-Nischenrückwand mit Doppel-Steckdosenausschnitt, schwarze Schräghaube, Spüle & Geräte.'
+        desc: 'Laminat-Arbeitsplatte, Holz-Nischenrückwand mit Doppel-Steckdosenausschnitt, schwarze Schräghaube, Unterbau-LED, Spüle & Geräte.'
       },
       en: {
         tag: 'Kitchen & Backsplash',
         title: 'Fitted Kitchen with Angled Hood & LED',
-        desc: 'Laminate worktop, wood backsplash with double-socket cutout, angled black hood, sink, and built-in appliances.'
+        desc: 'Laminate worktop, wood backsplash with double-socket cutout, angled black hood, under-cabinet LED, sink, and built-in appliances.'
       }
     },
     {
@@ -2554,7 +2555,7 @@
       en: {
         tag: 'Garden & Outdoor',
         title: 'Anthracite Metal Shed & Roof Overhang',
-        desc: 'Rigid assembly of a double-door metal shed including attached side shelter and evenly aligned doors.'
+        desc: 'Rigid assembly of a double-door metal shed including attached side shelter and evenly aligned double doors.'
       }
     },
     {
@@ -2572,41 +2573,65 @@
       de: {
         tag: 'Wohnzimmer',
         title: 'Eiche-Lamellen-Wohnwand & Glasvitrinen',
-        desc: 'Aufbau und präzise Fronten-Justierung von TV-Lowboard mit drei Schubladen sowie zwei hohen Glasvitrinen.'
+        desc: 'Aufbau und präzise Fronten-Justierung von TV-Lowboard mit drei Schubladen sowie zwei hohen, symmetrischen Glasvitrinen.'
       },
       en: {
         tag: 'Living Room',
         title: 'Oak Slatted Living Wall & Glass Cabinets',
-        desc: 'Assembly and front alignment for a 3-drawer TV sideboard flanked by two tall glass display cabinets.'
+        desc: 'Assembly and front alignment for a 3-drawer TV sideboard flanked symmetrically by two tall glass display cabinets.'
       }
     },
     {
-      id: 'kleiderschrank_anthrazit',
+      id: 'stufenschrank_dachschraege_weiss',
       category: 'moebel',
       layout: 'std',
-      focal: '50% 45%',
-      src: 'images/projekte/kleiderschrank-anthrazit-01.webp',
+      focal: '46% 48%',
+      src: 'images/projekte/stufenschrank-dachschraege-weiss-01.webp',
       alt: {
-        de: 'Sechstüriger mattanthrazitfarbener Kleiderschrank wandbündig aufgebaut',
-        en: 'Six-door matte anthracite wardrobe fitted flush against the wall'
+        de: 'Weißer Stufenschrank passgenau unter einer Dachschräge mit grifflosen Türen montiert',
+        en: 'White stepped modular storage cabinet fitted neatly under a sloped ceiling with handleless doors'
       },
       published: true,
       location: 'Augsburg & Umland',
       de: {
-        tag: 'Kleiderschrank',
-        title: '6-türiger Kleiderschrank in Anthrazit',
-        desc: 'Wandbündige Dreifach-Kombination mit exakt ausgerichteten Fugenbildern und schwarzen Bügelgriffen.'
+        tag: 'Dachschräge · Schrank',
+        title: 'Stufenschrank passgenau unter Dachschräge',
+        desc: 'Fünfteilige modulare Schrankkombination exakt an den Schrägenverlauf angepasst, sicher verankert und mit gleichmäßigem Fugenbild ausgerichtet.'
       },
       en: {
-        tag: 'Wardrobe',
-        title: '6-Door Anthracite Wardrobe',
-        desc: 'Flush wall-to-wall triple unit with laser-even door seams and matte black bar handles.'
+        tag: 'Sloped Ceiling',
+        title: 'Stepped Wardrobe Under Sloped Ceiling',
+        desc: 'Five-column modular cabinet build stepped cleanly beneath the eaves, securely anchored, and aligned with uniform door seams.'
       }
     },
     {
-      id: 'kueche_l_form',
+      id: 'kuechenzeile_grau_kassettenfront',
       category: 'kueche',
       layout: 'std',
+      focal: '46% 52%',
+      src: 'images/projekte/kuechenzeile-grau-kassettenfront-01.webp',
+      alt: {
+        de: 'Graue Küchenzeile mit Kassettenfronten, heller Arbeitsplatte, Edelstahl-Dunstabzug und Beko-Backofen',
+        en: 'Grey shaker-front kitchen line with light marbled worktop, stainless chimney hood and Beko oven'
+      },
+      published: true,
+      location: 'Augsburg & Umland',
+      de: {
+        tag: 'Küche · Landhaus',
+        title: 'Graue Küchenzeile mit Kassettenfronten',
+        desc: 'Aufbau inkl. heller Arbeitsplatte, Edelstahlspüle mit Armatur, Kaminhaube, Kochfeld, Backofen und offenen Abschlussregalen.'
+      },
+      en: {
+        tag: 'Kitchen · Shaker',
+        title: 'Grey Shaker-Front Kitchen Line',
+        desc: 'Full assembly with light worktop, stainless sink and tap, chimney hood, hob, built-in oven, and open end shelving.'
+      }
+    },
+
+    /* ── KÜCHEN (Additional Kitchen Builds · shown via "Weitere anzeigen" or filter) ── */
+    {
+      id: 'kueche_l_form',
+      category: 'kueche',
       focal: '50% 55%',
       src: 'images/projekte/kueche-l-form-01.webp',
       alt: {
@@ -2626,23 +2651,43 @@
         desc: 'Complete build incl. chimney hood, hob & oven cutout, under-counter dishwasher, and leak-tested sink hookup.'
       }
     },
-
-    /* ── ADDITIONAL PROJECTS (shown via "Show more" or category filter) ── */
+    {
+      id: 'kuechenzeile_waschmaschine',
+      category: 'kueche',
+      focal: '48% 50%',
+      src: 'images/projekte/kuechenzeile-waschmaschine-01.webp',
+      alt: {
+        de: 'Weiße Küchenzeile mit schwarzer Arbeitsplatte, integrierter Waschmaschine, weißer Spüle und Backofen',
+        en: 'White single-wall kitchen with dark worktop, integrated washing machine, white sink and built-in oven'
+      },
+      published: true,
+      location: 'Augsburg & Umland',
+      de: {
+        tag: 'Küche & Waschmaschine',
+        title: 'Küchenzeile mit integrierter Waschmaschine',
+        desc: 'Kompaktküche mit dunkler Arbeitsplatte, weißer Einbauspüle, Armatur, untergebauter Waschmaschine, Backofen, Kochfeld und Dunstabzug.'
+      },
+      en: {
+        tag: 'Kitchen & Washer',
+        title: 'Single-Wall Kitchen with Integrated Washer',
+        desc: 'Compact kitchen featuring dark worktop, white inset sink, mixer tap, under-counter washer, oven, hob, and extractor hood.'
+      }
+    },
     {
       id: 'kueche_kompakt',
       category: 'kueche',
       focal: '50% 42%',
       src: 'images/projekte/kueche-kompakt-01.webp',
       alt: {
-        de: 'Kompakte Einbauküche mit schwarzer Schräghaube, Holzrückwand und Kühl-Hochschrank',
-        en: 'Compact fitted kitchen with angled black hood, wood backsplash and tall fridge tower'
+        de: 'Kompakte Einbauküche mit schwarzer Schräghaube, Holzrückwand und abgeschrägtem Eckregal',
+        en: 'Compact fitted kitchen with angled black hood, wood backsplash and beveled open end shelf'
       },
       published: true,
       location: 'Augsburg & Umland',
       de: {
         tag: 'Küche · Kompakt',
         title: 'Kompaktküche mit Kopffreihaube & Eckregal',
-        desc: 'Schmaler Küchenraum optimal genutzt inkl. 3fach-Steckdosenausschnitt, abgeschrägtem Eckregal und Hochschrank.'
+        desc: 'Schmaler Küchenraum optimal genutzt inkl. 3fach-Steckdosenausschnitt, abgeschrägtem Eckregal und Kühl-Hochschrank.'
       },
       en: {
         tag: 'Kitchen · Compact',
@@ -2664,7 +2709,7 @@
       de: {
         tag: 'Küchenzeile',
         title: 'Kompakte Küchenzeile in Betonoptik',
-        desc: 'Ideal für Apartments: Unterschränke, Hängeschränke, Hochschrank, Herd-/Spülenausschnitt inkl. Wasseranschluss.'
+        desc: 'Ideal für Apartments: Unterschränke, Hängeschränke, Hochschrank, Herd-/Spülenausschnitt inkl. dichtheitsgeprüftem Wasseranschluss.'
       },
       en: {
         tag: 'Kitchenette',
@@ -2686,12 +2731,80 @@
       de: {
         tag: 'Spüle & Wasser',
         title: 'Kompakte Spülenzeile & Hängeschrank',
-        desc: 'Kassettenfronten, Holzarbeitsplatte, Einbauspüle, Armatur und zertifizierter, dichtheitsgeprüfter Wasseranschluss.'
+        desc: 'Kassettenfronten, Holzarbeitsplatte, Einbauspüle, Chromarmatur und zertifizierter, dichtheitsgeprüfter Wasseranschluss.'
       },
       en: {
         tag: 'Sink & Water',
         title: 'Compact Sink Unit & Wall Cabinet',
-        desc: 'Paneled fronts, wood-look worktop, stainless sink, tap, and certified leak-tested water connection.'
+        desc: 'Paneled fronts, wood-look worktop, stainless sink, chrome tap, and certified leak-tested water connection.'
+      }
+    },
+    {
+      id: 'kueche_l_form_beton_weiss',
+      category: 'kueche',
+      focal: '48% 54%',
+      src: 'images/projekte/kueche-l-form-beton-weiss-01.webp',
+      alt: {
+        de: 'Weiße L-förmige Einbauküche mit dunkler Arbeitsplatte, grauer Rückwand in Betonoptik, Backofen und Kochfeld',
+        en: 'White L-shaped fitted kitchen with dark worktop, concrete-look grey backsplash, oven and hob'
+      },
+      published: true,
+      location: 'Augsburg & Umland',
+      de: {
+        tag: 'Küche · L-Form',
+        title: 'Weiße L-Küche mit Betonoptik-Rückwand',
+        desc: 'Präzise Korpus-, Arbeitsplatten- und Nischenrückwand-Montage inkl. Hochschrank, Backofen, Kochfeld- und Spülenausschnitt.'
+      },
+      en: {
+        tag: 'Kitchen · L-Shape',
+        title: 'White L-Kitchen & Concrete-Look Backsplash',
+        desc: 'Precision cabinet, dark worktop, and concrete-look backsplash install incl. tall housing, built-in oven, hob, and sink cutouts.'
+      }
+    },
+    {
+      id: 'kuechenzeile_hellblau_hochglanz',
+      category: 'kueche',
+      focal: '48% 52%',
+      src: 'images/projekte/kuechenzeile-hellblau-hochglanz-01.webp',
+      alt: {
+        de: 'Hellblaue grifflose Hochglanz-Küchenzeile mit dunkler Arbeitsplatte, Rückwand, schwarzem Backofen und Spüle',
+        en: 'Light-blue glossy handleless kitchen with dark worktop, matching backsplash, black oven and sink'
+      },
+      published: true,
+      location: 'Augsburg & Umland',
+      de: {
+        tag: 'Küche · Hochglanz',
+        title: 'Hellblaue grifflose Hochglanz-Küchenzeile',
+        desc: 'Aufbau einer grifflosen Küchenzeile mit Hochschrank, dunkler Arbeitsplatte, passender Rückwand, Backofen, Kochfeld und schwarzer Spüle.'
+      },
+      en: {
+        tag: 'Kitchen · Gloss',
+        title: 'Light-Blue Glossy Handleless Kitchen',
+        desc: 'Assembly of a handleless kitchen line with tall unit, dark worktop, matching backsplash, built-in oven, hob, and black inset sink.'
+      }
+    },
+
+    /* ── PAX & MÖBEL (Wardrobes, Beds, Living Room & Kids) ── */
+    {
+      id: 'kleiderschrank_anthrazit',
+      category: 'moebel',
+      focal: '50% 45%',
+      src: 'images/projekte/kleiderschrank-anthrazit-01.webp',
+      alt: {
+        de: 'Sechstüriger mattanthrazitfarbener Kleiderschrank wandbündig aufgebaut',
+        en: 'Six-door matte anthracite wardrobe fitted flush against the wall'
+      },
+      published: true,
+      location: 'Augsburg & Umland',
+      de: {
+        tag: 'Kleiderschrank',
+        title: '6-türiger Kleiderschrank in Anthrazit',
+        desc: 'Wandbündige Dreifach-Kombination mit exakt ausgerichteten Fugenbildern, stabiler Verankerung und schwarzen Bügelgriffen.'
+      },
+      en: {
+        tag: 'Wardrobe',
+        title: '6-Door Anthracite Wardrobe',
+        desc: 'Flush wall-to-wall triple unit with laser-even door seams, secure anchoring, and matte black bar handles.'
       }
     },
     {
@@ -2714,6 +2827,28 @@
         tag: 'IKEA PAX · Corner',
         title: 'Floor-to-Ceiling PAX Corner Wardrobe',
         desc: 'Multi-unit L-shaped wardrobe with evenly aligned paneled doors, knobs, and secure wall anchoring.'
+      }
+    },
+    {
+      id: 'hausbett_kinder_weiss',
+      category: 'moebel',
+      focal: '50% 52%',
+      src: 'images/projekte/hausbett-kinder-weiss-01.webp',
+      alt: {
+        de: 'Weißes Kinder-Hausbett aus Holz mit Rausfallschutz, Matratze und großer Schublade',
+        en: 'White wooden kids house bed with safety rails, mattress and large pull-out storage drawer'
+      },
+      published: true,
+      location: 'Augsburg & Umland',
+      de: {
+        tag: 'Kinderzimmer',
+        title: 'Weißes Kinder-Hausbett mit Schublade',
+        desc: 'Stabiler Aufbau des Holz-Hausbetts inkl. Rausfallschutz, Einstiegsöffnung und sauber laufender Bettkastenschublade.'
+      },
+      en: {
+        tag: 'Kids Room',
+        title: 'White Kids House Bed with Storage Drawer',
+        desc: 'Solid assembly of a timber house bed including safety guard rails, side entry opening, and smooth pull-out drawer.'
       }
     },
     {
@@ -2805,6 +2940,74 @@
       }
     },
     {
+      id: 'ecksofa_grau',
+      category: 'moebel',
+      focal: '50% 50%',
+      src: 'images/projekte/ecksofa-grau-01.webp',
+      alt: {
+        de: 'Graues Ecksofa mit Schlaffunktion und Kissen im Wohnzimmer',
+        en: 'Grey L-shaped sleeper corner sofa with cushions in living room'
+      },
+      published: true,
+      location: 'Augsburg & Umland',
+      de: {
+        tag: 'Wohnzimmer',
+        title: 'Graues Ecksofa / Schlafsofa',
+        desc: 'Schneller, sauberer Aufbau inkl. Verbindungsbeschlägen, Bettkasten-Mechanik und Schlaffunktion.'
+      },
+      en: {
+        tag: 'Living Room',
+        title: 'Grey Sleeper Corner Sofa',
+        desc: 'Clean assembly incl. connector brackets, pull-out bed mechanism, and storage box.'
+      }
+    },
+
+    /* ── WAND, BAD & BÜRO (Wall Mounts, Bath & Commercial) ── */
+    {
+      id: 'badmoebel_set_hochglanz_weiss',
+      category: 'wand',
+      focal: '50% 52%',
+      src: 'images/projekte/badmoebel-set-hochglanz-weiss-01.webp',
+      alt: {
+        de: 'Weißes geschwungenes Hochglanz-Badmöbel-Set mit Waschtisch, Glasablage, Spiegel und zwei Hängeschränken',
+        en: 'White glossy curved bathroom furniture set with vanity, glass shelf, mirror and two floating side cabinets'
+      },
+      published: true,
+      location: 'Augsburg & Umland',
+      de: {
+        tag: 'Badmöbel',
+        title: 'Hochglanz-Badmöbel-Set mit zwei Hängeschränken',
+        desc: 'Rissfreie Fliesenbohrung und Wandmontage von geschwungenem Waschtisch, Armatur, Glasablage, Spiegel und beiden Seitenschränken.'
+      },
+      en: {
+        tag: 'Bathroom',
+        title: 'Glossy White Bathroom Set & Wall Cabinets',
+        desc: 'Crack-free tile drilling and wall mounting of curved floating vanity, basin tap, glass shelf, mirror, and twin side cabinets.'
+      }
+    },
+    {
+      id: 'duschkabine_glas',
+      category: 'wand',
+      focal: '50% 48%',
+      src: 'images/projekte/duschkabine-glas-01.webp',
+      alt: {
+        de: 'Eck-Duschkabine aus Klarglas mit Aluminiumprofilen montiert',
+        en: 'Corner glass shower enclosure with aluminum frame'
+      },
+      published: true,
+      location: 'Augsburg & Umland',
+      de: {
+        tag: 'Bad & Dusche',
+        title: 'Eck-Duschkabine aus Glas',
+        desc: 'Lotrechte Ausrichtung, sichere Befestigung an der Fliesenwand und saubere Abdichtung der Profile.'
+      },
+      en: {
+        tag: 'Bath & Shower',
+        title: 'Glass Corner Shower Cabin',
+        desc: 'Plumb alignment, tile-safe wall anchoring, and clean profile sealing.'
+      }
+    },
+    {
       id: 'schliessfachschrank_holz',
       category: 'wand',
       focal: '35% 50%',
@@ -2827,6 +3030,50 @@
       }
     },
     {
+      id: 'schreibtisch_hoehenverstellbar',
+      category: 'wand',
+      focal: '50% 48%',
+      src: 'images/projekte/schreibtisch-hoehenverstellbar-01.webp',
+      alt: {
+        de: 'Weißer elektrisch höhenverstellbarer Steh-Sitz-Schreibtisch',
+        en: 'White electric sit-stand desk'
+      },
+      published: true,
+      location: 'Augsburg & Umland',
+      de: {
+        tag: 'Homeoffice',
+        title: 'Elektrischer Steh-Sitz-Schreibtisch (Weiß)',
+        desc: 'Stabiles Gestell, präzise zentrierte Tischplatte, Nivellierung und aufgeräumte Kabelführung.'
+      },
+      en: {
+        tag: 'Home Office',
+        title: 'Electric Sit-Stand Desk (White)',
+        desc: 'Solid motorized frame, centered tabletop, leveling, and tidy cable setup.'
+      }
+    },
+    {
+      id: 'schreibtisch_holz_hoehenverstellbar',
+      category: 'wand',
+      focal: '50% 50%',
+      src: 'images/projekte/schreibtisch-holzplatte-01.webp',
+      alt: {
+        de: 'Höhenverstellbarer Schreibtisch mit heller Holz-Tischplatte und silbernem Metallgestell',
+        en: 'Height-adjustable desk with light wood tabletop and silver metal frame'
+      },
+      published: true,
+      location: 'Augsburg & Umland',
+      de: {
+        tag: 'Homeoffice',
+        title: 'Steh-Sitz-Schreibtisch mit Holz-Tischplatte',
+        desc: 'Montage eines stabilen Metallgestells inkl. exakt ausgerichteter Holz-Tischplatte und sauberer Nivellierung.'
+      },
+      en: {
+        tag: 'Home Office',
+        title: 'Sit-Stand Desk with Wood Tabletop',
+        desc: 'Assembly of a sturdy metal desk frame with centered wood tabletop and level alignment.'
+      }
+    },
+    {
       id: 'tv_halterung_schwenkbar',
       category: 'wand',
       focal: '50% 45%',
@@ -2840,34 +3087,55 @@
       de: {
         tag: 'Wand & TV',
         title: 'Schwenkbare TV-Wandhalterung',
-        desc: 'Sichere Wandbefestigung mit Leitungssucher, Laser-Ausrichtung und auf den Untergrund abgestimmten Dübeln.'
+        desc: 'Sichere Wandbefestigung mit Leitungssucher, Laser-Ausrichtung und auf den Wandtyp abgestimmten Marken-Dübeln.'
       },
       en: {
         tag: 'Wall & TV',
         title: 'Articulating TV Wall Mount',
-        desc: 'Wall-scanned, laser-leveled mount anchored with heavy-duty plugs matched to the wall type.'
+        desc: 'Wall-scanned, laser-leveled mount anchored with heavy-duty brand plugs matched to the wall type.'
       }
     },
+
+    /* ── GARTEN & OUTDOOR (Sheds & Terrace Privacy) ── */
     {
       id: 'gartenhaus_holz',
       category: 'garten',
       focal: '50% 48%',
       src: 'images/projekte/gartenhaus-holz-01.webp',
-      alt: {
-        de: 'Helles Holz-Gartenhaus mit Doppeltür auf Plattenfundament',
-        en: 'Light timber garden shed with double doors on patio pavers'
-      },
+      photos: [
+        {
+          src: 'images/projekte/gartenhaus-holz-01.webp',
+          alt: {
+            de: 'Helles Holz-Gartenhaus mit Doppeltür auf Plattenfundament in Frontalansicht',
+            en: 'Front view of a light timber garden shed with double doors on patio pavers'
+          }
+        },
+        {
+          src: 'images/projekte/gartenhaus-holz-02.webp',
+          alt: {
+            de: 'Seitenansicht des fertig aufgebauten Holz-Gartenhauses mit Dachüberstand',
+            en: 'Angled side view of the finished wooden garden shed with roof overhang'
+          }
+        },
+        {
+          src: 'images/projekte/gartenhaus-holz-aufbau-01.webp',
+          alt: {
+            de: 'Aufbauphase des Holz-Gartenhauses mit Bodenrahmen und unteren Wandbohlen auf Plattenfundament',
+            en: 'Assembly stage of the wooden garden shed showing base frame and lower wall planks on pavers'
+          }
+        }
+      ],
       published: true,
       location: 'Augsburg & Umland',
       de: {
         tag: 'Gartenhaus',
         title: 'Holz-Gartenhaus & Doppeltür',
-        desc: 'Passgenauer Aufbau auf Plattenfundament inkl. Dachpappe und sauber schließender Doppeltür.'
+        desc: 'Passgenauer Aufbau vom Bodenrahmen über die Wandbohlen bis zur Dachpappe und sauber schließender Doppeltür (inkl. Aufbauphase).'
       },
       en: {
         tag: 'Garden Shed',
         title: 'Wooden Garden Shed Build',
-        desc: 'Level timber assembly on stone pavers incl. roof felt and aligned double doors.'
+        desc: 'Level timber assembly from base frame and wall planks to roof felt and aligned double doors (incl. build progress).'
       }
     },
     {
@@ -2884,57 +3152,13 @@
       de: {
         tag: 'Terrasse & Balkon',
         title: 'Seitenmarkise / Terrassen-Sichtschutz',
-        desc: 'Feste Boden- & Wandbefestigung mit geradem Auszug für zuverlässigen Wind- und Sichtschutz.'
+        desc: 'Feste Boden- & Wandbefestigung mit geradem, straffem Auszug für zuverlässigen Wind- und Sichtschutz.'
       },
       en: {
         tag: 'Patio & Balcony',
         title: 'Retractable Patio Side Awning',
-        desc: 'Rigid wall and floor anchoring with straight tensioned screen for wind and privacy protection.'
+        desc: 'Rigid wall and floor anchoring with straight tensioned screen for reliable wind and privacy protection.'
       }
-    },
-
-    /* ── OPTIONAL PROJECTS (flip published: true after cropping in Squoosh) ── */
-    {
-      id: 'duschkabine_glas',
-      category: 'wand',
-      focal: '50% 48%',
-      src: 'images/projekte/duschkabine-glas-01.webp',
-      alt: {
-        de: 'Eck-Duschkabine aus Klarglas mit Aluminiumprofilen montiert',
-        en: 'Corner glass shower enclosure with aluminum frame'
-      },
-      published: false, /* Crop margins tightly around glass first */
-      location: 'Augsburg & Umland',
-      de: { tag: 'Bad & Dusche', title: 'Eck-Duschkabine aus Glas', desc: 'Präzise Ausrichtung, sichere Befestigung an der Fliesenwand und saubere Abdichtung.' },
-      en: { tag: 'Bath & Shower', title: 'Glass Corner Shower Cabin', desc: 'Level alignment, tile-safe anchoring, and watertight sealing.' }
-    },
-    {
-      id: 'schreibtisch_hoehenverstellbar',
-      category: 'wand',
-      focal: '50% 48%',
-      src: 'images/projekte/schreibtisch-hoehenverstellbar-01.webp',
-      alt: {
-        de: 'Weißer elektrisch höhenverstellbarer Steh-Sitz-Schreibtisch',
-        en: 'White electric sit-stand desk'
-      },
-      published: false, /* Crop side clutter & cables first */
-      location: 'Augsburg & Umland',
-      de: { tag: 'Homeoffice', title: 'Elektrischer Steh-Sitz-Schreibtisch', desc: 'Stabiles Gestell, präzise verschraubte Platte und aufgeräumte Kabelführung.' },
-      en: { tag: 'Home Office', title: 'Electric Sit-Stand Desk', desc: 'Solid motorized frame, centered tabletop, and tidy cable setup.' }
-    },
-    {
-      id: 'ecksofa_grau',
-      category: 'moebel',
-      focal: '50% 50%',
-      src: 'images/projekte/ecksofa-grau-01.webp',
-      alt: {
-        de: 'Graues Ecksofa mit Schlaffunktion im Wohnzimmer',
-        en: 'Grey L-shaped sleeper sofa'
-      },
-      published: false, /* Optional backup shot */
-      location: 'Augsburg & Umland',
-      de: { tag: 'Wohnzimmer', title: 'Graues Ecksofa / Schlafsofa', desc: 'Schneller, sauberer Aufbau inkl. Bettkasten-Mechanik und Schlaffunktion.' },
-      en: { tag: 'Living Room', title: 'Grey Sleeper Corner Sofa', desc: 'Clean assembly incl. pull-out bed mechanism and storage box.' }
     }
   ];
 
