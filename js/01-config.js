@@ -1,5 +1,6 @@
 /* =====================================================================
-   01 · CONFIG, FULL BILINGUAL I18N (DE/EN), CATALOG SCHEMA & PRESETS
+   01 · CONFIG, FULL BILINGUAL I18N (DE/EN), CATALOG SCHEMA, PRESETS
+        & PORTFOLIO GALLERY DATA
    Shared namespace: window.RaphisApp
    Load order:       1 of 4 (must load before 02-utils, 03-configurator, 04-sections)
    ===================================================================== */
@@ -12,6 +13,7 @@
      01.01 · CORE CONFIGURATION (Single Source of Truth)
      ═══════════════════════════════════════════════════════════════ */
   App.CONFIG = {
+    siteUrl: 'https://raphis-moebelmontage.de/',
     phoneIntl: '491608194018',
     phoneDisplay: '+49 160 8194018',
     email: 'r.lezius@gmail.com',
@@ -19,7 +21,12 @@
     langKey: 'raphis-lang',
     basketKey: 'raphis-basket-v7',
     navOffset: 80,
+    profiles: {
+      myhammer: 'https://www.my-hammer.de/auftragnehmer/raphael-lezius',
+      check24: 'https://handwerk.check24.de/craftsmen/cs/profile/sp_JQWAr'
+    },
     hours: {
+      timeZone: 'Europe/Berlin',
       days: [1, 2, 3, 4, 5],
       openHour: 18,
       closeHour: 20
@@ -28,18 +35,24 @@
 
   /* ═══════════════════════════════════════════════════════════════
      01.02 · COMPLETE INTERNATIONALIZATION (DE / EN)
-     Covers 100% of data-i18n & data-i18n-ph attributes across all sections
+     Note: Icons sit outside data-i18n spans in index.html so switching
+           languages preserves SVG icons without duplicating markup.
+           Keys rendered via .textContent / esc() use plain UTF-8 text.
      ═══════════════════════════════════════════════════════════════ */
   App.I18N = {
     de: {
       /* Accessibility & Navigation */
       'a11y.skip': 'Zum Hauptinhalt springen',
       'nav.services': 'Leistungen',
+      'nav.allServices': 'Alle 12 Leistungen',
       'nav.calc': 'Festpreis',
       'nav.coverage': 'Gebiet',
+      'nav.gallery': 'Projekte',
+      'nav.reviews': 'Bewertungen',
       'nav.standard': 'Standard',
       'nav.process': 'Ablauf',
       'nav.faq': 'FAQ',
+      'nav.legal': 'Rechtliches',
       'nav.cta': 'Festpreis',
       'nav.ctaLong': 'Festpreis berechnen',
       'bar.call': 'Anrufen',
@@ -196,7 +209,7 @@
       'svc.customWa': 'Foto per WhatsApp senden',
       'svc.customBtn': 'Unten selbst zusammenstellen',
 
-      /* Configurator & Receipt */
+      /* Configurator & Receipt (plain labels where icons live outside data-i18n) */
       'mk.eyebrow': 'Auftragsrechner · Einkaufsliste',
       'mk.title': 'Wählen Sie nur das, was Sie wirklich brauchen',
       'mk.lead': 'Wie im Supermarkt: Nichts ist vorgegeben. Öffnen Sie nur die Schubladen, die zu Ihrem Projekt passen, haken Sie einzelne Aufgaben ab und senden Sie Ihren Auftragsbon direkt per WhatsApp.',
@@ -232,15 +245,15 @@
       'mk.minTitle': 'Mindestauftrag 95 €:',
       'mk.minText': 'Unter 95 € Arbeitswert gilt die Mindestpauschale von 95 € (zzgl. Anfahrt) – kombinieren Sie gern eine zweite Kleinigkeit dazu.',
       'mk.zoneLbl': 'Anfahrtszone (Hin- &amp; Rückfahrt)',
-      'mk.z.umland': '<svg class="ico" style="width:.9em;height:.9em;vertical-align:-.1em;margin-right:2px" aria-hidden="true"><use href="#i-route"/></svg>Umland',
-      'mk.z.muc': '<svg class="ico" style="width:.9em;height:.9em;vertical-align:-.1em;margin-right:2px" aria-hidden="true"><use href="#i-building"/></svg>München',
+      'mk.z.umland': 'Umland',
+      'mk.z.muc': 'München',
       'mk.extraLbl': 'Optionale Extras',
-      'mk.ex.trash': '<svg class="ico" style="width:.95em;height:.95em;vertical-align:-.15em;margin-right:4px" aria-hidden="true"><use href="#i-recycle"/></svg>Verpackungsentsorgung',
-      'mk.ex.sat': '<svg class="ico" style="width:.95em;height:.95em;vertical-align:-.15em;margin-right:4px" aria-hidden="true"><use href="#i-calendar"/></svg>Samstagstermin',
-      'mk.detToggle': '<svg class="ico" style="width:.95em;height:.95em;vertical-align:-.15em;margin-right:4px" aria-hidden="true"><use href="#i-clipboard"/></svg>Projekt-Details ergänzen (optional)',
+      'mk.ex.trash': 'Verpackungsentsorgung',
+      'mk.ex.sat': 'Samstagstermin',
+      'mk.detToggle': 'Projekt-Details ergänzen (optional)',
       'mk.det.plan': 'Plan / Fotos vorhanden?',
-      'mk.det.p1': '<svg class="ico" style="width:.9em;height:.9em;vertical-align:-.12em;margin-right:3px" aria-hidden="true"><use href="#i-clipboard"/></svg>IKEA-Plan / PDF',
-      'mk.det.p2': '<svg class="ico" style="width:.9em;height:.9em;vertical-align:-.12em;margin-right:3px" aria-hidden="true"><use href="#i-camera"/></svg>Fotos bereit',
+      'mk.det.p1': 'IKEA-Plan / PDF',
+      'mk.det.p2': 'Fotos bereit',
       'mk.det.p3': 'Noch offen',
       'mk.det.floor': 'Etage &amp; Zugang',
       'mk.det.elev': 'Aufzug vorhanden?',
@@ -371,6 +384,27 @@
       'craft.b3': 'Kein 400V-Starkstrom · Kein Stein/Granit · Keine Kernbohrung · Kein Transport',
       'craft.cta': 'Zum Auftragsrechner',
 
+      /* Project Gallery (Section 10-B) */
+      'gal.eyebrow': 'Einblicke &amp; Projekte',
+      'gal.title': 'Echte Montagen aus Augsburg &amp; Umgebung',
+      'gal.lead': 'Saubere Fugen, präzise Zuschnitte und ausgerichtete Fronten – ein Auszug aus fertigen Küchen-, Möbel-, Wand- und Outdoor-Projekten.',
+      'gal.f.all': 'Alle',
+      'gal.f.kueche': 'Küchen',
+      'gal.f.moebel': 'PAX &amp; Möbel',
+      'gal.f.wand': 'Wand &amp; Büro',
+      'gal.f.garten': 'Garten &amp; Outdoor',
+      'gal.swipeHint': 'Tippen zum Vergrößern',
+      'gal.showing': '{shown} von {total} Projekten',
+      'gal.showMore': 'Weitere {n} Projekte anzeigen',
+      'gal.showLess': 'Weniger anzeigen',
+      'gal.photosCount': '{n} Fotos',
+      'gal.emptyTitle': 'Noch keine Projekte in dieser Kategorie',
+      'gal.emptyText': 'Schauen Sie bald wieder vorbei oder fragen Sie Ihr Projekt direkt per WhatsApp an.',
+      'gal.ctaTitle': 'Ähnliches Projekt geplant?',
+      'gal.ctaText': 'Schicken Sie kurz Ihren Plan oder ein Foto – Sie bekommen schnell einen klaren Festpreis vorab.',
+      'gal.ctaBtn': 'Eigenes Projekt anfragen',
+      'gal.askSimilar': 'Ähnliches Projekt anfragen',
+
       /* Process & Prep Checklist */
       'process.eyebrow': 'Ablauf',
       'process.title': 'In drei Schritten zur fertigen Montage',
@@ -401,7 +435,7 @@
       /* Quality & § 35a Tax Calculator */
       'qual.eyebrow': 'Qualitätsversprechen',
       'qual.title': 'Worauf Sie sich verlassen können',
-      'qual.lead': 'Keine erfundenen Bewertungszahlen – sondern vier verbindliche Zusagen und echte Steuerersparnis auf jeder Rechnung.',
+      'qual.lead': 'Vier verbindliche Zusagen und echte Steuerersparnis auf jeder Rechnung – ergänzt durch verifizierte Kundenstimmen auf MyHammer &amp; CHECK24.',
       'qual1.title': 'Festpreis vorab',
       'qual1.text': 'Angebot = Endpreis. Keine Nachforderungen bei korrekt beschriebener Leistung.',
       'qual2.title': 'Keine Vorkasse',
@@ -416,6 +450,26 @@
       'tax.resLbl': 'Möglicher Steuervorteil (20 %)',
       'tax.effLbl': 'Effektiv nur ca.',
       'tax.note': 'Gilt für Privathaushalte in Deutschland bei unbarer Zahlung (Überweisung) bis max. 1.200 € Steuerermäßigung/Jahr. Keine Steuerberatung.',
+
+      /* Verified Profiles & Reviews Hub (Section 12-B) */
+      'rev.eyebrow': 'Kundenstimmen &amp; Profile',
+      'rev.title': 'Unabhängig bewertet auf MyHammer &amp; CHECK24',
+      'rev.lead': 'Alle öffentlichen Kundenbewertungen finden Sie direkt auf meinen verifizierten Handwerkerprofilen – transparent und ohne Selbstzensur.',
+      'rev.mhSub': 'Handwerkerprofil · Raphael Lezius',
+      'rev.mhDesc': 'Sehen Sie echte Bewertungen, abgeschlossene Aufträge und meine Leistungen direkt auf meinem offiziellen MyHammer-Profil.',
+      'rev.c24Sub': 'Fachbetrieb-Profil · Raphis Möbelmontage',
+      'rev.c24Desc': 'Unabhängige Kundenstimmen, Serviceübersicht und direkte Kontaktmöglichkeit auf meinem CHECK24 Handwerkerprofil.',
+      'rev.viewProfile': 'Profil &amp; Bewertungen ansehen',
+      'rev.f.all': 'Alle Stimmen',
+      'rev.legalNote': '<strong>Transparenz-Hinweis:</strong> Hier gezeigte Auszüge stammen von unseren externen Plattform-Profilen bei MyHammer und CHECK24. Die Echtheitsprüfung der Kundenbewertungen erfolgt über die jeweilige Plattform (sofern dort entsprechend gekennzeichnet) – über die Links oben gelangen Sie direkt zur vollständigen Originalansicht.',
+      'rev.hubKicker': 'Bereits bei Ihnen montiert?',
+      'rev.hubTitle': 'Teilen Sie Ihre Erfahrung – hilft mir enorm weiter',
+      'rev.hubText': 'Eine kurze, ehrliche Bewertung auf MyHammer oder CHECK24 dauert unter einer Minute und hilft anderen Kunden in Augsburg &amp; München. Oder schicken Sie mir Feedback &amp; Fotos direkt per WhatsApp.',
+      'rev.btnMh': 'Auf MyHammer bewerten',
+      'rev.btnC24': 'Auf CHECK24 bewerten',
+      'rev.btnWa': 'Direkt-Feedback',
+      'rev.emptyTitle': 'Alle Kundenstimmen direkt auf den Profilen',
+      'rev.emptyText': 'Nutzen Sie die Links oben, um aktuelle Bewertungen direkt bei MyHammer und CHECK24 zu lesen.',
 
       /* FAQ */
       'faq.eyebrow': 'Häufige Fragen',
@@ -480,7 +534,7 @@
       'cta.t3': 'Rechnung (§ 35a EStG)',
       'cta.t4': 'Direkt mit Raphael',
 
-      /* Footer (Complete live DE translation) */
+      /* Footer (icons sit outside data-i18n spans) */
       'footer.brandsKicker': 'Herstellerunabhängige Montage · Erfahrung mit allen gängigen Marken',
       'footer.brandsCount': '25+ Möbel- &amp; Küchensysteme',
       'footer.brandsDisclaimer': 'Unabhängiger Montageservice: Alle genannten Marken- und Herstellernamen sind Eigentum der jeweiligen Rechteinhaber und dienen ausschließlich der Beschreibung unserer herstellerunabhängigen Montageleistungen.',
@@ -488,10 +542,10 @@
       'footer.statusAway': 'Aktuell außer Haus · WhatsApp 24/7',
       'footer.desc': 'Küchen- und Möbelmontage ab Augsburg in alle Richtungen bis München. Festpreis vorab, zertifizierter Wasseranschluss, staubarm und 1:1 persönlich montiert.',
       'footer.payTitle': 'Bezahlung nach Abnahme',
-      'footer.noCash': '🚫 Keine Barzahlung',
+      'footer.noCash': 'Keine Barzahlung',
       'footer.payBill': 'Rechnung (Überweisung)',
       'footer.payCard': 'Kreditkarte',
-      'footer.payTax': '✓ 100 % bargeldlos &amp; mit ordentlicher Rechnung – direkt steuerlich absetzbar (§ 35a EStG).',
+      'footer.payTax': '100 % bargeldlos &amp; mit ordentlicher Rechnung – direkt steuerlich absetzbar (§ 35a EStG).',
       'footer.col4': 'Direktkontakt',
       'footer.reply24': 'Antwort &lt; 24 h',
       'footer.waSub': 'Schnellster Weg · Fotos &amp; IKEA-Plan senden',
@@ -525,7 +579,7 @@
       'footer.colScope': 'Klare Grenzen &amp; Datenschutz',
       'footer.boundsTitle': 'Leistungsgrenzen',
       'footer.boundsText': 'Kein 400V-Starkstrom, kein Gas, kein Naturstein/Granit, keine Kernbohrungen und kein Möbeltransport.',
-      'footer.privTitle': '🔒 Kein Tracking · 100 % lokal',
+      'footer.privTitle': 'Kein Tracking · 100 % lokal',
       'footer.privText': 'Diese Website setzt keine Werbe-Cookies. Ihr Auftragsbon wird nur lokal auf Ihrem Gerät gespeichert.',
       'footer.resetLocal': 'Lokale Browser-Daten löschen',
       'footer.colLegal': 'Rechtliches (DE)',
@@ -562,11 +616,15 @@
       /* Accessibility & Navigation */
       'a11y.skip': 'Skip to main content',
       'nav.services': 'Services',
+      'nav.allServices': 'All 12 services',
       'nav.calc': 'Pricing',
       'nav.coverage': 'Coverage',
+      'nav.gallery': 'Projects',
+      'nav.reviews': 'Reviews',
       'nav.standard': 'How I work',
       'nav.process': 'Process',
       'nav.faq': 'FAQ',
+      'nav.legal': 'Legal',
       'nav.cta': 'Get quote',
       'nav.ctaLong': 'Calculate price',
       'bar.call': 'Call',
@@ -723,7 +781,7 @@
       'svc.customWa': 'Send photo via WhatsApp',
       'svc.customBtn': 'Build your own list below',
 
-      /* Configurator & Receipt */
+      /* Configurator & Receipt (plain labels where icons live outside data-i18n) */
       'mk.eyebrow': 'Order Calculator · Shopping List',
       'mk.title': 'Pick only what you truly need',
       'mk.lead': 'Just like a grocery list: nothing is pre-selected. Open only the drawers that match your project, check off individual tasks, and send your order sheet directly via WhatsApp.',
@@ -759,15 +817,15 @@
       'mk.minTitle': 'Minimum order 95 €:',
       'mk.minText': 'A 95 € minimum labor charge applies below 95 € (plus travel) — feel free to combine a second small task.',
       'mk.zoneLbl': 'Travel zone (round trip)',
-      'mk.z.umland': '<svg class="ico" style="width:.9em;height:.9em;vertical-align:-.1em;margin-right:2px" aria-hidden="true"><use href="#i-route"/></svg>Surrounding',
-      'mk.z.muc': '<svg class="ico" style="width:.9em;height:.9em;vertical-align:-.1em;margin-right:2px" aria-hidden="true"><use href="#i-building"/></svg>Munich',
+      'mk.z.umland': 'Surrounding',
+      'mk.z.muc': 'Munich',
       'mk.extraLbl': 'Optional extras',
-      'mk.ex.trash': '<svg class="ico" style="width:.95em;height:.95em;vertical-align:-.15em;margin-right:4px" aria-hidden="true"><use href="#i-recycle"/></svg>Packaging disposal',
-      'mk.ex.sat': '<svg class="ico" style="width:.95em;height:.95em;vertical-align:-.15em;margin-right:4px" aria-hidden="true"><use href="#i-calendar"/></svg>Saturday slot',
-      'mk.detToggle': '<svg class="ico" style="width:.95em;height:.95em;vertical-align:-.15em;margin-right:4px" aria-hidden="true"><use href="#i-clipboard"/></svg>Add project details (optional)',
+      'mk.ex.trash': 'Packaging disposal',
+      'mk.ex.sat': 'Saturday slot',
+      'mk.detToggle': 'Add project details (optional)',
       'mk.det.plan': 'Plan / photos ready?',
-      'mk.det.p1': '<svg class="ico" style="width:.9em;height:.9em;vertical-align:-.12em;margin-right:3px" aria-hidden="true"><use href="#i-clipboard"/></svg>IKEA plan / PDF',
-      'mk.det.p2': '<svg class="ico" style="width:.9em;height:.9em;vertical-align:-.12em;margin-right:3px" aria-hidden="true"><use href="#i-camera"/></svg>Photos ready',
+      'mk.det.p1': 'IKEA plan / PDF',
+      'mk.det.p2': 'Photos ready',
       'mk.det.p3': 'Not yet',
       'mk.det.floor': 'Floor &amp; access',
       'mk.det.elev': 'Elevator available?',
@@ -898,6 +956,27 @@
       'craft.b3': 'No 400V high-voltage · No stone/granite · No core drilling · No transport',
       'craft.cta': 'Open order calculator',
 
+      /* Project Gallery (Section 10-B) */
+      'gal.eyebrow': 'Gallery &amp; Projects',
+      'gal.title': 'Real Installations Around Augsburg',
+      'gal.lead': 'Clean seams, precise cuts, and aligned fronts — a selection of completed kitchen, furniture, wall, and outdoor builds.',
+      'gal.f.all': 'All',
+      'gal.f.kueche': 'Kitchens',
+      'gal.f.moebel': 'PAX &amp; Furniture',
+      'gal.f.wand': 'Wall &amp; Office',
+      'gal.f.garten': 'Garden &amp; Outdoor',
+      'gal.swipeHint': 'Tap to enlarge',
+      'gal.showing': 'Showing {shown} of {total} projects',
+      'gal.showMore': 'Show {n} more projects',
+      'gal.showLess': 'Show less',
+      'gal.photosCount': '{n} photos',
+      'gal.emptyTitle': 'No projects in this category yet',
+      'gal.emptyText': 'Check back soon or ask about your project directly via WhatsApp.',
+      'gal.ctaTitle': 'Planning a similar project?',
+      'gal.ctaText': 'Send your plan or a quick photo — you will get a clear fixed price upfront.',
+      'gal.ctaBtn': 'Ask about your project',
+      'gal.askSimilar': 'Request a similar project',
+
       /* Process & Prep Checklist */
       'process.eyebrow': 'Process',
       'process.title': 'Three simple steps to a finished build',
@@ -928,7 +1007,7 @@
       /* Quality & § 35a Tax Calculator */
       'qual.eyebrow': 'Quality Promise',
       'qual.title': 'What you can count on',
-      'qual.lead': 'No made-up review counts — just four binding commitments and real tax savings on every invoice.',
+      'qual.lead': 'Four binding commitments and real tax savings on every invoice — complemented by verified customer reviews on MyHammer &amp; CHECK24.',
       'qual1.title': 'Fixed price upfront',
       'qual1.text': 'Quote = final price. No surprise add-ons when the scope matches your description.',
       'qual2.title': 'Zero deposit',
@@ -943,6 +1022,26 @@
       'tax.resLbl': 'Potential tax credit (20%)',
       'tax.effLbl': 'Effective net cost approx.',
       'tax.note': 'Applies to private households in Germany paying cashlessly by bank transfer, up to 1,200 € tax credit/year. Not tax advice.',
+
+      /* Verified Profiles & Reviews Hub (Section 12-B) */
+      'rev.eyebrow': 'Customer Reviews &amp; Profiles',
+      'rev.title': 'Independently Reviewed on MyHammer &amp; CHECK24',
+      'rev.lead': 'All public customer reviews can be found directly on my verified tradesperson profiles — transparent and unfiltered.',
+      'rev.mhSub': 'Tradesperson Profile · Raphael Lezius',
+      'rev.mhDesc': 'See real reviews, completed jobs, and services directly on my official MyHammer profile.',
+      'rev.c24Sub': 'Specialist Profile · Raphis Möbelmontage',
+      'rev.c24Desc': 'Independent customer feedback, service overview, and direct contact on my CHECK24 profile.',
+      'rev.viewProfile': 'View profile &amp; reviews',
+      'rev.f.all': 'All reviews',
+      'rev.legalNote': '<strong>Transparency note:</strong> Excerpts shown here come from our external profiles on MyHammer and CHECK24. Review authenticity checks are performed by the respective platform (where labeled accordingly) — use the links above to view the full original listings.',
+      'rev.hubKicker': 'Already worked together?',
+      'rev.hubTitle': 'Share your experience — it helps enormously',
+      'rev.hubText': 'A short, honest review on MyHammer or CHECK24 takes under a minute and helps other customers in Augsburg &amp; Munich. Or send feedback &amp; photos directly via WhatsApp.',
+      'rev.btnMh': 'Review on MyHammer',
+      'rev.btnC24': 'Review on CHECK24',
+      'rev.btnWa': 'Direct feedback',
+      'rev.emptyTitle': 'All reviews available on the profiles',
+      'rev.emptyText': 'Use the links above to read current reviews directly on MyHammer and CHECK24.',
 
       /* FAQ */
       'faq.eyebrow': 'FAQ',
@@ -1007,7 +1106,7 @@
       'cta.t3': 'Invoice (§ 35a EStG)',
       'cta.t4': 'Direct with Raphael',
 
-      /* Footer (Complete live EN translation) */
+      /* Footer (icons sit outside data-i18n spans) */
       'footer.brandsKicker': 'Brand-independent assembly · Experienced with all major brands',
       'footer.brandsCount': '25+ Furniture &amp; Kitchen Systems',
       'footer.brandsDisclaimer': 'Independent assembly service: All brand and manufacturer names listed belong to their respective trademark owners and are used solely to describe our brand-independent installation services.',
@@ -1015,10 +1114,10 @@
       'footer.statusAway': 'Currently away · WhatsApp 24/7',
       'footer.desc': 'Kitchen and furniture assembly from Augsburg in all directions up to Munich. Fixed price upfront, certified water hookup, low-dust, and assembled 1:1 personally.',
       'footer.payTitle': 'Payment after inspection',
-      'footer.noCash': '🚫 No cash payments',
+      'footer.noCash': 'No cash payments',
       'footer.payBill': 'Invoice (Bank transfer)',
       'footer.payCard': 'Credit card',
-      'footer.payTax': '✓ 100% cashless with itemized invoice — directly tax-deductible in Germany (§ 35a EStG).',
+      'footer.payTax': '100% cashless with itemized invoice — directly tax-deductible in Germany (§ 35a EStG).',
       'footer.col4': 'Direct Contact',
       'footer.reply24': 'Reply &lt; 24 h',
       'footer.waSub': 'Fastest way · Send photos &amp; IKEA plan',
@@ -1052,7 +1151,7 @@
       'footer.colScope': 'Clear Boundaries &amp; Privacy',
       'footer.boundsTitle': 'Service boundaries',
       'footer.boundsText': 'No 400V high-voltage wiring, no gas, no natural stone/granite, no core drilling, and no furniture transport.',
-      'footer.privTitle': '🔒 Zero Tracking · 100% Local',
+      'footer.privTitle': 'Zero Tracking · 100% Local',
       'footer.privText': 'This website sets no advertising cookies. Your order sheet is stored strictly locally on your device.',
       'footer.resetLocal': 'Clear local browser data',
       'footer.colLegal': 'Legal (Germany)',
@@ -2291,74 +2390,325 @@
     }
   };
 
-})(window);
+  /* ═══════════════════════════════════════════════════════════════
+     01.05 · VERIFIED PLATFORM STATS & REVIEWS (populate with real data)
+     ═══════════════════════════════════════════════════════════════ */
+  App.PLATFORM_STATS = {
+    myhammer: null, /* e.g. { rating: '5.0', count: 12 } */
+    check24: null
+  };
 
-/* ═══════════════════════════════════════════════════════════════
-     01.05 · PROJECT GALLERY DATA (Mixed 16:9 & 9:16 Pixel Builds)
+  App.REVIEWS = [];
+  /* Example entry:
+  {
+    platform: 'myhammer', // 'myhammer' | 'check24'
+    rating: 5,
+    author: 'M. Weber',
+    location: 'Augsburg',
+    date: '2026-10',
+    published: true,
+    service: { de: 'Küchenmontage', en: 'Kitchen assembly' },
+    text: { de: '...', en: '...' }
+  }
+  */
+
+  /* ═══════════════════════════════════════════════════════════════
+     01.06 · PROJECT GALLERY DATA (20 Live Cards / 22 Photos + 3 Optional)
+     Ensure matching .webp files sit in /images/projekte/
      ═══════════════════════════════════════════════════════════════ */
   App.PORTFOLIO = [
+    /* ── FEATURED TOP-8 BENTO MOSAIC (exact alternating 12-col rhythm) ── */
     {
-      id: 'proj_kitchen_l_01',
+      id: 'kueche_insel_weiss',
       category: 'kueche',
       layout: 'wide',
+      focal: '48% 58%',
+      src: 'images/projekte/kueche-insel-weiss-01.webp',
+      alt: {
+        de: 'Große weiße Einbauküche mit Kochinsel, dunkler Holzarbeitsplatte, Dunstabzug und Hochschrank',
+        en: 'Large white fitted kitchen with island, dark wood-look worktop, chimney hood and tall appliance cabinet'
+      },
+      published: true,
+      location: 'Augsburg & Umland',
+      de: {
+        tag: 'Küche · Insel',
+        title: 'Große Einbauküche mit Kochinsel',
+        desc: 'Komplettaufbau inkl. Insel, Backofen-/Mikrowellen-Hochschrank, Nischenrückwand, Dunstabzug sowie Spülen- & Waschmaschinenanschluss.'
+      },
+      en: {
+        tag: 'Kitchen · Island',
+        title: 'Large Fitted Kitchen with Island',
+        desc: 'Full build incl. central island, oven/microwave tower, matching backsplash, chimney hood, sink & washing machine hookup.'
+      }
+    },
+    {
+      id: 'kueche_dachschraege_grau',
+      category: 'kueche',
+      layout: 'tall',
+      focal: '45% 48%',
+      src: 'images/projekte/kueche-dachschraege-grau-01.webp',
+      photos: [
+        {
+          src: 'images/projekte/kueche-dachschraege-grau-01.webp',
+          alt: {
+            de: 'Dachschrägen-Einbauküche in Graugrün mit Messinggriffen, schwarzem Dunstabzug und Holzarbeitsplatte',
+            en: 'Sloped-ceiling grey-green kitchen with brass handles, black hood and wood-look worktop'
+          }
+        },
+        {
+          src: 'images/projekte/kueche-dachschraege-grau-02.webp',
+          alt: {
+            de: 'Zweite Perspektive der Dachschrägen-Küche mit schwarzer Spüle und Fensterfront',
+            en: 'Second angle of the sloped-ceiling kitchen showing the black sink and window'
+          }
+        }
+      ],
+      published: true,
+      location: 'Augsburg & Umland',
+      de: {
+        tag: 'Küche · Dachschräge',
+        title: 'Dachschrägen-Küche in Graugrün & Holz',
+        desc: 'Maßgenaue Montage unter der Schräge inkl. Dunstabzug, Kochfeld, Backofen, Rückwand und schwarzer Einbauspüle.'
+      },
+      en: {
+        tag: 'Kitchen · Sloped Roof',
+        title: 'Sloped-Ceiling Kitchen in Grey-Green',
+        desc: 'Precision fit under the eaves incl. chimney hood, hob, built-in oven, backsplash, and black inset sink.'
+      }
+    },
+    {
+      id: 'pax_glas_weiss',
+      category: 'moebel',
+      layout: 'std',
+      focal: '45% 45%',
+      src: 'images/projekte/pax-glas-weiss-01.webp',
+      alt: {
+        de: 'Siebentüriger weißer IKEA PAX Kleiderschrank mit zwei Glastüren in der Mitte',
+        en: 'Seven-door white IKEA PAX wardrobe featuring two center glass-panel doors'
+      },
+      published: true,
+      location: 'Augsburg & Umland',
+      de: {
+        tag: 'IKEA PAX',
+        title: '7-türiger PAX-Schrank mit Glastüren',
+        desc: 'Mehrteilige Schrankwand mit mittleren Glas-Kassettentüren, schwarzen Griffen, Innenausbau und exakter Fugenausrichtung.'
+      },
+      en: {
+        tag: 'IKEA PAX',
+        title: '7-Door White Wardrobe with Glass Panels',
+        desc: 'Multi-unit wardrobe wall with central glass-front doors, black handles, interior fittings, and aligned gaps.'
+      }
+    },
+    {
+      id: 'kueche_holz_schwarz',
+      category: 'kueche',
+      layout: 'tall',
+      focal: '50% 42%',
+      src: 'images/projekte/kueche-holz-schwarz-01.webp',
+      photos: [
+        {
+          src: 'images/projekte/kueche-holz-schwarz-01.webp',
+          alt: {
+            de: 'Einbauküche mit schwarzer Kopffreihaube, Holz-Nischenrückwand, Doppelsteckdose und LED-Beleuchtung',
+            en: 'Fitted kitchen with angled black hood, wood-look backsplash, double socket cutout and LED strip'
+          }
+        },
+        {
+          src: 'images/projekte/kueche-holz-schwarz-02.webp',
+          alt: {
+            de: 'Gesamtansicht der Einbauküche mit Essplatz und Kühl-Gefrierkombination',
+            en: 'Wide view of the fitted kitchen showing dining area and freestanding fridge'
+          }
+        }
+      ],
+      published: true,
+      location: 'Augsburg & Umland',
+      de: {
+        tag: 'Küche & Rückwand',
+        title: 'Einbauküche mit Kopffreihaube & LED',
+        desc: 'Laminatplatte, Holz-Nischenrückwand mit Doppel-Steckdosenausschnitt, schwarze Schräghaube, Spüle & Geräte.'
+      },
+      en: {
+        tag: 'Kitchen & Backsplash',
+        title: 'Fitted Kitchen with Angled Hood & LED',
+        desc: 'Laminate worktop, wood backsplash with double-socket cutout, angled black hood, sink, and built-in appliances.'
+      }
+    },
+    {
+      id: 'geraetehaus_metall',
+      category: 'garten',
+      layout: 'wide',
+      focal: '55% 50%',
+      src: 'images/projekte/geraetehaus-metall-01.webp',
+      alt: {
+        de: 'Anthrazitfarbenes Metall-Gerätehaus mit Doppeltür und angebauter Terrassen-Überdachung',
+        en: 'Anthracite metal garden shed with double doors and attached flat roof overhang'
+      },
+      published: true,
+      location: 'Augsburg & Umland',
+      de: {
+        tag: 'Garten & Outdoor',
+        title: 'Metall-Gerätehaus mit Überdachung',
+        desc: 'Stabiler Aufbau eines doppelten Gerätehauses in Anthrazit inkl. seitlichem Dachanbau und sauber schließender Doppeltür.'
+      },
+      en: {
+        tag: 'Garden & Outdoor',
+        title: 'Anthracite Metal Shed & Roof Overhang',
+        desc: 'Rigid assembly of a double-door metal shed including attached side shelter and evenly aligned doors.'
+      }
+    },
+    {
+      id: 'wohnwand_lamellen',
+      category: 'moebel',
+      layout: 'std',
+      focal: '52% 50%',
+      src: 'images/projekte/wohnwand-lamellen-01.webp',
+      alt: {
+        de: 'Moderne Wohnwand in Eiche-Lamellenoptik mit TV-Lowboard und zwei Glasvitrinen',
+        en: 'Modern oak slatted living room set with TV sideboard and two glass display cabinets'
+      },
+      published: true,
+      location: 'Augsburg & Umland',
+      de: {
+        tag: 'Wohnzimmer',
+        title: 'Eiche-Lamellen-Wohnwand & Glasvitrinen',
+        desc: 'Aufbau und präzise Fronten-Justierung von TV-Lowboard mit drei Schubladen sowie zwei hohen Glasvitrinen.'
+      },
+      en: {
+        tag: 'Living Room',
+        title: 'Oak Slatted Living Wall & Glass Cabinets',
+        desc: 'Assembly and front alignment for a 3-drawer TV sideboard flanked by two tall glass display cabinets.'
+      }
+    },
+    {
+      id: 'kleiderschrank_anthrazit',
+      category: 'moebel',
+      layout: 'std',
+      focal: '50% 45%',
+      src: 'images/projekte/kleiderschrank-anthrazit-01.webp',
+      alt: {
+        de: 'Sechstüriger mattanthrazitfarbener Kleiderschrank wandbündig aufgebaut',
+        en: 'Six-door matte anthracite wardrobe fitted flush against the wall'
+      },
+      published: true,
+      location: 'Augsburg & Umland',
+      de: {
+        tag: 'Kleiderschrank',
+        title: '6-türiger Kleiderschrank in Anthrazit',
+        desc: 'Wandbündige Dreifach-Kombination mit exakt ausgerichteten Fugenbildern und schwarzen Bügelgriffen.'
+      },
+      en: {
+        tag: 'Wardrobe',
+        title: '6-Door Anthracite Wardrobe',
+        desc: 'Flush wall-to-wall triple unit with laser-even door seams and matte black bar handles.'
+      }
+    },
+    {
+      id: 'kueche_l_form',
+      category: 'kueche',
+      layout: 'std',
       focal: '50% 55%',
       src: 'images/projekte/kueche-l-form-01.webp',
       alt: {
-        de: 'L-förmige Einbauküche mit Holz-Arbeitsplatte, Edelstahl-Dunstabzug, Backofen, Geschirrspüler und Rundspüle',
-        en: 'L-shaped fitted kitchen with wood-look worktop, stainless chimney hood, oven, dishwasher and round sink'
+        de: 'L-förmige Einbauküche mit Holz-Arbeitsplatte, Edelstahlhaube, Backofen, Geschirrspüler und Rundspüle',
+        en: 'L-shaped fitted kitchen with wood-look worktop, stainless hood, oven, dishwasher and round sink'
       },
       published: true,
       location: 'Augsburg & Umland',
       de: {
         tag: 'Küche · L-Form',
         title: 'L-Küche mit Holz-Arbeitsplatte & Geräten',
-        desc: 'Komplettaufbau inkl. Wandhaube, Backofen & Kochfeld-Ausschnitt, Geschirrspüler und dichtheitsgeprüftem Spülenanschluss.'
+        desc: 'Komplettaufbau inkl. Wandhaube, Kochfeld- & Backofen-Ausschnitt, Geschirrspüler und dichtheitsgeprüftem Spülenanschluss.'
       },
       en: {
         tag: 'Kitchen · L-Shape',
-        title: 'L-Shaped Kitchen with Wood Worktop & Appliances',
-        desc: 'Complete build incl. chimney hood, hob & oven fit, under-counter dishwasher, and leak-tested sink hookup.'
+        title: 'L-Shaped Kitchen with Wood Worktop',
+        desc: 'Complete build incl. chimney hood, hob & oven cutout, under-counter dishwasher, and leak-tested sink hookup.'
       }
     },
+
+    /* ── ADDITIONAL PROJECTS (shown via "Show more" or category filter) ── */
     {
-      id: 'proj_kitchen_compact_01',
+      id: 'kueche_kompakt',
       category: 'kueche',
-      layout: 'tall',
       focal: '50% 42%',
       src: 'images/projekte/kueche-kompakt-01.webp',
       alt: {
-        de: 'Kompakte Einbauküche mit schwarzer Kopffreihaube, Holz-Nischenrückwand mit Steckdosenausschnitt und Hochschrank',
-        en: 'Compact fitted kitchen with angled black glass hood, matching wood backsplash with socket cutout and tall fridge tower'
+        de: 'Kompakte Einbauküche mit schwarzer Schräghaube, Holzrückwand und Kühl-Hochschrank',
+        en: 'Compact fitted kitchen with angled black hood, wood backsplash and tall fridge tower'
       },
       published: true,
       location: 'Augsburg & Umland',
       de: {
-        tag: 'Küche & Rückwand',
-        title: 'Kompaktküche mit Kopffreihaube & Rückwand',
-        desc: 'Präziser Aufbau im schmalen Raum inkl. schwarzer Schräghaube, Holz-Nischenrückwand mit 3fach-Steckdosenausschnitt, Eckregal und Kühl-Hochschrank.'
+        tag: 'Küche · Kompakt',
+        title: 'Kompaktküche mit Kopffreihaube & Eckregal',
+        desc: 'Schmaler Küchenraum optimal genutzt inkl. 3fach-Steckdosenausschnitt, abgeschrägtem Eckregal und Hochschrank.'
       },
       en: {
-        tag: 'Kitchen & Backsplash',
-        title: 'Compact Kitchen with Angled Hood & Backsplash',
-        desc: 'Precision fit in a narrow layout incl. angled glass hood, matching wood backsplash with triple-socket cutout, beveled end shelf, and fridge tower.'
+        tag: 'Kitchen · Compact',
+        title: 'Compact Kitchen & Beveled End Shelf',
+        desc: 'Narrow layout fitted cleanly incl. triple-socket backsplash cutout, beveled open shelf, and fridge tower.'
       }
     },
     {
-      id: 'proj_pax_corner_01',
+      id: 'kuechenzeile_betonoptik',
+      category: 'kueche',
+      focal: '50% 50%',
+      src: 'images/projekte/kuechenzeile-betonoptik-01.webp',
+      alt: {
+        de: 'Kompakte Küchenzeile in Betonoptik und Weiß mit Herd, Spüle und Hochschrank',
+        en: 'Compact concrete-grey and white kitchen block with oven, hob, sink and tall cabinet'
+      },
+      published: true,
+      location: 'Augsburg & Umland',
+      de: {
+        tag: 'Küchenzeile',
+        title: 'Kompakte Küchenzeile in Betonoptik',
+        desc: 'Ideal für Apartments: Unterschränke, Hängeschränke, Hochschrank, Herd-/Spülenausschnitt inkl. Wasseranschluss.'
+      },
+      en: {
+        tag: 'Kitchenette',
+        title: 'Compact Concrete-Look Kitchen Unit',
+        desc: 'Apartment-friendly block: base/wall units, tall cabinet, hob & sink cutouts, plus leak-tested water hookup.'
+      }
+    },
+    {
+      id: 'spuelenzeile_weiss',
+      category: 'kueche',
+      focal: '45% 52%',
+      src: 'images/projekte/spuelenzeile-weiss-01.webp',
+      alt: {
+        de: 'Weiße Spülenzeile mit Kassettenfronten, Nussbaum-Arbeitsplatte, Glas-Hängeschrank und Chromarmatur',
+        en: 'White paneled sink unit with walnut-look worktop, glass wall cabinet and chrome tap'
+      },
+      published: true,
+      location: 'Augsburg & Umland',
+      de: {
+        tag: 'Spüle & Wasser',
+        title: 'Kompakte Spülenzeile & Hängeschrank',
+        desc: 'Kassettenfronten, Holzarbeitsplatte, Einbauspüle, Armatur und zertifizierter, dichtheitsgeprüfter Wasseranschluss.'
+      },
+      en: {
+        tag: 'Sink & Water',
+        title: 'Compact Sink Unit & Wall Cabinet',
+        desc: 'Paneled fronts, wood-look worktop, stainless sink, tap, and certified leak-tested water connection.'
+      }
+    },
+    {
+      id: 'pax_eckschrank',
       category: 'moebel',
-      layout: 'std',
-      focal: '38% 50%',
+      focal: '40% 48%',
       src: 'images/projekte/pax-eckschrank-01.webp',
       alt: {
-        de: 'Weißer IKEA PAX Eck-Kleiderschrank mit Kassettentüren und Eiche-Seitenwand sauber ausgerichtet',
-        en: 'White IKEA PAX L-shaped corner wardrobe with paneled doors and oak side panel cleanly aligned'
+        de: 'Weißer IKEA PAX Eck-Kleiderschrank mit Kassettentüren und Eiche-Seitenwand',
+        en: 'White IKEA PAX L-shaped corner wardrobe with paneled doors and oak side panel'
       },
       published: true,
       location: 'Augsburg & Umland',
       de: {
         tag: 'IKEA PAX · L-Form',
         title: 'PAX Eck-Kleiderschrank raumhoch montiert',
-        desc: 'Mehrteilige Eck-Kombination mit perfekt ausgerichteten Kassettentüren, Knöpfen und sicherer Wandverankerung.'
+        desc: 'Mehrteilige Eck-Kombination mit ausgerichteten Kassettentüren, Knöpfen und sicherer Wandverankerung.'
       },
       en: {
         tag: 'IKEA PAX · Corner',
@@ -2367,26 +2717,225 @@
       }
     },
     {
-      id: 'proj_living_slat_01',
+      id: 'wohnwand_eiche_hell',
       category: 'moebel',
-      layout: 'std',
-      focal: '52% 50%',
-      src: 'images/projekte/wohnwand-lamellen-01.webp',
+      focal: '50% 45%',
+      src: 'images/projekte/wohnwand-eiche-hell-01.webp',
       alt: {
-        de: 'Moderne Wohnwand in Eiche-Lamellenoptik mit zwei Glasvitrinen und TV-Lowboard',
-        en: 'Modern oak slatted living room set with two glass display cabinets and TV sideboard'
+        de: 'Modulare Wohnwand in heller Eiche mit Lowboard, offenen Regalen und Glasvitrine',
+        en: 'Modular light-oak living room wall with TV unit, open shelving and glass cabinet'
       },
       published: true,
       location: 'Augsburg & Umland',
       de: {
-        tag: 'Wohnzimmer · Möbel',
-        title: 'Eiche-Lamellen-Wohnwand & Glasvitrinen',
-        desc: 'Aufbau und präzise Fronten-Justierung von TV-Lowboard mit drei Schubladen sowie zwei hohen Glasvitrinen.'
+        tag: 'Wohnzimmer',
+        title: 'Modulare Wohnwand in Eiche hell',
+        desc: 'Komplettaufbau aus Lowboard, offenen Regalelementen und Glasvitrine inkl. Tür- & Schubladenjustierung.'
       },
       en: {
         tag: 'Living Room',
-        title: 'Oak Slatted Living Wall & Glass Cabinets',
-        desc: 'Full assembly and door/drawer alignment for a 3-drawer TV sideboard flanked by two tall glass display cabinets.'
+        title: 'Modular Light-Oak Living Wall',
+        desc: 'Full assembly of lowboard, open cubbies, and glass tower with aligned doors and drawers.'
       }
+    },
+    {
+      id: 'tagesbett_weiss',
+      category: 'moebel',
+      focal: '50% 52%',
+      src: 'images/projekte/tagesbett-weiss-01.webp',
+      alt: {
+        de: 'Weißes Auszieh-Tagesbett mit Lattenrosten und drei Schubladen',
+        en: 'White pull-out daybed with wooden slats and three storage drawers'
+      },
+      published: true,
+      location: 'Augsburg & Umland',
+      de: {
+        tag: 'Bett & Stauraum',
+        title: 'Weißes Auszieh-Tagesbett mit 3 Schubladen',
+        desc: 'Komplettaufbau inkl. Auszugmechanik, Lattenrosten und sauber laufenden Schubladenfronten.'
+      },
+      en: {
+        tag: 'Bed & Storage',
+        title: 'White Pull-Out Daybed with 3 Drawers',
+        desc: 'Complete build incl. pull-out frame, slatted bases, and smooth-gliding storage drawers.'
+      }
+    },
+    {
+      id: 'tagesbett_grau',
+      category: 'moebel',
+      focal: '48% 55%',
+      src: 'images/projekte/tagesbett-grau-01.webp',
+      alt: {
+        de: 'Graues Tagesbett mit drei geöffneten Schubladen und Holzlattenrost',
+        en: 'Dark grey daybed with three open drawers and wooden slatted base'
+      },
+      published: true,
+      location: 'Augsburg & Umland',
+      de: {
+        tag: 'Bett & Stauraum',
+        title: 'Graues Tagesbett inkl. Lattenrost',
+        desc: 'Stabiler Aufbau mit drei geräumigen Schubladen, exakter Auszugführung und montierten Knöpfen.'
+      },
+      en: {
+        tag: 'Bed & Storage',
+        title: 'Grey Daybed with Storage Drawers',
+        desc: 'Solid assembly featuring three spacious drawers, smooth runners, and aligned knobs.'
+      }
+    },
+    {
+      id: 'kommode_weiss',
+      category: 'moebel',
+      focal: '50% 50%',
+      src: 'images/projekte/kommode-weiss-01.webp',
+      alt: {
+        de: 'Weiße Kommode mit acht Schubladen und schwarzen Rundknöpfen',
+        en: 'White eight-drawer chest with matte black round knobs'
+      },
+      published: true,
+      location: 'Augsburg & Umland',
+      de: {
+        tag: 'Kommode',
+        title: 'Weiße 8-Schubladen-Kommode',
+        desc: 'Präzise Montage und gleichmäßige Ausrichtung aller Schubladenfronten und Möbelknöpfe.'
+      },
+      en: {
+        tag: 'Dresser',
+        title: 'White 8-Drawer Chest',
+        desc: 'Clean assembly with flush drawer gaps and evenly mounted round knobs.'
+      }
+    },
+    {
+      id: 'schliessfachschrank_holz',
+      category: 'wand',
+      focal: '35% 50%',
+      src: 'images/projekte/schliessfachschrank-holz-01.webp',
+      alt: {
+        de: 'Lange Schließfach- und Spindanlage aus hellem Holz mit 30 abschließbaren Fächern',
+        en: 'Long light-wood locker wall with 30 lockable compartments'
+      },
+      published: true,
+      location: 'Augsburg & Umland',
+      de: {
+        tag: 'Büro & Gewerbe',
+        title: 'Schließfach- & Spindanlage (30 Fächer)',
+        desc: 'Reihenmontage und saubere Türenausrichtung für Gewerberäume, Studios, Büros oder Vereine.'
+      },
+      en: {
+        tag: 'Commercial',
+        title: '30-Door Wooden Locker Wall',
+        desc: 'Row installation and precise door alignment for offices, gyms, clinics, or clubs.'
+      }
+    },
+    {
+      id: 'tv_halterung_schwenkbar',
+      category: 'wand',
+      focal: '50% 45%',
+      src: 'images/projekte/tv-halterung-schwenkbar-01.webp',
+      alt: {
+        de: 'Seitenansicht einer schwarz schwenkbaren TV-Wandhalterung hinter einem Flachbildfernseher',
+        en: 'Side profile of a black articulating TV wall mount secured behind a flat-screen TV'
+      },
+      published: true,
+      location: 'Augsburg & Umland',
+      de: {
+        tag: 'Wand & TV',
+        title: 'Schwenkbare TV-Wandhalterung',
+        desc: 'Sichere Wandbefestigung mit Leitungssucher, Laser-Ausrichtung und auf den Untergrund abgestimmten Dübeln.'
+      },
+      en: {
+        tag: 'Wall & TV',
+        title: 'Articulating TV Wall Mount',
+        desc: 'Wall-scanned, laser-leveled mount anchored with heavy-duty plugs matched to the wall type.'
+      }
+    },
+    {
+      id: 'gartenhaus_holz',
+      category: 'garten',
+      focal: '50% 48%',
+      src: 'images/projekte/gartenhaus-holz-01.webp',
+      alt: {
+        de: 'Helles Holz-Gartenhaus mit Doppeltür auf Plattenfundament',
+        en: 'Light timber garden shed with double doors on patio pavers'
+      },
+      published: true,
+      location: 'Augsburg & Umland',
+      de: {
+        tag: 'Gartenhaus',
+        title: 'Holz-Gartenhaus & Doppeltür',
+        desc: 'Passgenauer Aufbau auf Plattenfundament inkl. Dachpappe und sauber schließender Doppeltür.'
+      },
+      en: {
+        tag: 'Garden Shed',
+        title: 'Wooden Garden Shed Build',
+        desc: 'Level timber assembly on stone pavers incl. roof felt and aligned double doors.'
+      }
+    },
+    {
+      id: 'seitenmarkise_terrasse',
+      category: 'garten',
+      focal: '50% 50%',
+      src: 'images/projekte/seitenmarkise-terrasse-01.webp',
+      alt: {
+        de: 'Anthrazitfarbene ausziehbare Seitenmarkise als Sichtschutz auf einer Terrasse',
+        en: 'Retractable anthracite patio side awning installed on stone terrace tiles'
+      },
+      published: true,
+      location: 'Augsburg & Umland',
+      de: {
+        tag: 'Terrasse & Balkon',
+        title: 'Seitenmarkise / Terrassen-Sichtschutz',
+        desc: 'Feste Boden- & Wandbefestigung mit geradem Auszug für zuverlässigen Wind- und Sichtschutz.'
+      },
+      en: {
+        tag: 'Patio & Balcony',
+        title: 'Retractable Patio Side Awning',
+        desc: 'Rigid wall and floor anchoring with straight tensioned screen for wind and privacy protection.'
+      }
+    },
+
+    /* ── OPTIONAL PROJECTS (flip published: true after cropping in Squoosh) ── */
+    {
+      id: 'duschkabine_glas',
+      category: 'wand',
+      focal: '50% 48%',
+      src: 'images/projekte/duschkabine-glas-01.webp',
+      alt: {
+        de: 'Eck-Duschkabine aus Klarglas mit Aluminiumprofilen montiert',
+        en: 'Corner glass shower enclosure with aluminum frame'
+      },
+      published: false, /* Crop margins tightly around glass first */
+      location: 'Augsburg & Umland',
+      de: { tag: 'Bad & Dusche', title: 'Eck-Duschkabine aus Glas', desc: 'Präzise Ausrichtung, sichere Befestigung an der Fliesenwand und saubere Abdichtung.' },
+      en: { tag: 'Bath & Shower', title: 'Glass Corner Shower Cabin', desc: 'Level alignment, tile-safe anchoring, and watertight sealing.' }
+    },
+    {
+      id: 'schreibtisch_hoehenverstellbar',
+      category: 'wand',
+      focal: '50% 48%',
+      src: 'images/projekte/schreibtisch-hoehenverstellbar-01.webp',
+      alt: {
+        de: 'Weißer elektrisch höhenverstellbarer Steh-Sitz-Schreibtisch',
+        en: 'White electric sit-stand desk'
+      },
+      published: false, /* Crop side clutter & cables first */
+      location: 'Augsburg & Umland',
+      de: { tag: 'Homeoffice', title: 'Elektrischer Steh-Sitz-Schreibtisch', desc: 'Stabiles Gestell, präzise verschraubte Platte und aufgeräumte Kabelführung.' },
+      en: { tag: 'Home Office', title: 'Electric Sit-Stand Desk', desc: 'Solid motorized frame, centered tabletop, and tidy cable setup.' }
+    },
+    {
+      id: 'ecksofa_grau',
+      category: 'moebel',
+      focal: '50% 50%',
+      src: 'images/projekte/ecksofa-grau-01.webp',
+      alt: {
+        de: 'Graues Ecksofa mit Schlaffunktion im Wohnzimmer',
+        en: 'Grey L-shaped sleeper sofa'
+      },
+      published: false, /* Optional backup shot */
+      location: 'Augsburg & Umland',
+      de: { tag: 'Wohnzimmer', title: 'Graues Ecksofa / Schlafsofa', desc: 'Schneller, sauberer Aufbau inkl. Bettkasten-Mechanik und Schlaffunktion.' },
+      en: { tag: 'Living Room', title: 'Grey Sleeper Corner Sofa', desc: 'Clean assembly incl. pull-out bed mechanism and storage box.' }
     }
   ];
+
+})(window);

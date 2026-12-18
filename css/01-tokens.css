@@ -5,6 +5,8 @@
    ============================================================ */
 
 :root {
+  color-scheme: light;
+
   /* Typography */
   --font-display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-body:    'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -17,11 +19,11 @@
   --surface:       #FBF9F5;
   --surface-hover: #F4EFE6;
 
-  /* Ink & Contrast Hierarchy */
+  /* Ink & Contrast Hierarchy (AA-safe on #F0ECE3, #F8F6F1 & #FFFFFF) */
   --ink:           #1C1A16;
   --ink-2:         #433E36;
   --ink-3:         #6B6459;
-  --ink-4:         #8F877B;
+  --ink-4:         #70695E;
   --btn-ink:       #F8F6F1;
 
   /* Hairlines & Borders */
@@ -34,6 +36,7 @@
   --accent-2:      #EA580C;
   --accent-3:      #9A3412;
   --accent-on:     #FFFFFF;
+  --accent-text:   #B53B09; /* AA-safe on #F0ECE3 (~5.0:1) */
   --accent-soft:   rgba(194, 65, 12, .10);
   --accent-a20:    rgba(194, 65, 12, .20);
   --accent-a40:    rgba(194, 65, 12, .40);
@@ -50,14 +53,16 @@
   --trust-on:       #FFFFFF;
   --color-trust-fg: #FFFFFF;
   --trust-soft:     rgba(14, 116, 144, .10);
-  --trust-a15:      rgba(14, 116, 144, .18);
+  --trust-a15:      rgba(14, 116, 144, .18); /* Legacy alias name (0.18 alpha) */
   --trust-a35:      rgba(14, 116, 144, .35);
 
-  /* Status & Warning */
+  /* Status, Brand Channel & Warning */
   --ok:             #059669;
+  --ok-text:        #047857; /* AA-safe for body/label text (~4.7:1+ on light surfaces) */
   --ok-soft:        rgba(5, 150, 105, .11);
   --warn:           #B45309;
   --warn-soft:      rgba(180, 83, 9, .10);
+  --wa:             #25D366;
 
   /* Accessibility Focus */
   --color-focus:      #C2410C;
@@ -89,6 +94,8 @@
 
 /* Dark Theme Palette */
 [data-theme="dark"] {
+  color-scheme: dark;
+
   --paper:         #0C0B09;
   --paper-2:       #141210;
   --card:          #1A1815;
@@ -98,7 +105,7 @@
   --ink:           #F4F1EA;
   --ink-2:         #CFC9BE;
   --ink-3:         #9E9689;
-  --ink-4:         #756E63;
+  --ink-4:         #8E867A; /* AA-safe on #211E1A, #1A1815 & #0C0B09 */
   --btn-ink:       #11100E;
 
   --line:          rgba(244, 241, 234, .10);
@@ -108,7 +115,8 @@
   --accent:        #EA580C;
   --accent-2:      #FB923C;
   --accent-3:      #C2410C;
-  --accent-on:     #FFFFFF;
+  --accent-on:     #11100E; /* High-contrast on #EA580C / #FB923C gradient */
+  --accent-text:   #FB923C;
   --accent-soft:   rgba(251, 146, 60, .14);
   --accent-a20:    rgba(251, 146, 60, .22);
   --accent-a40:    rgba(251, 146, 60, .42);
@@ -116,7 +124,7 @@
 
   --color-action:       #EA580C;
   --color-action-hover: #F97316;
-  --color-action-fg:    #FFFFFF;
+  --color-action-fg:    #11100E; /* ~5.3:1 on #EA580C, ~6.8:1 on #F97316 */
 
   --trust:          #22D3EE;
   --trust-2:        #67E8F9;
@@ -127,6 +135,7 @@
   --trust-a35:      rgba(34, 211, 238, .35);
 
   --ok:             #34D399;
+  --ok-text:        #34D399;
   --ok-soft:        rgba(52, 211, 153, .14);
   --warn:           #FBBF24;
   --warn-soft:      rgba(251, 191, 36, .14);

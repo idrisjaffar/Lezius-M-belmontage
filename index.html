@@ -2,78 +2,127 @@
 <html lang="de" data-theme="light">
 
 <!-- ===================================================================
-     00 · HEAD — Meta, SEO, Schema, Theme Bootstrap, External CSS & JS
+     00 · HEAD — Meta, SEO, Structured Data, Theme Bootstrap & Assets
      =================================================================== -->
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Raphis Möbelmontage — Küchen &amp; Möbelmontage Augsburg &amp; München</title>
-  <meta name="description" content="Montage, die man nicht nachbessern muss. Küchen, Möbel und Designstücke in Augsburg, München und A8-Korridor. Festpreis vorab, staubarm, Rechnung nach Abnahme." />
+  <meta name="description" content="Montage, die man nicht nachbessern muss. Küchen-, Arbeitsplatten- und Möbelmontage in Augsburg, Umland und München. Festpreis vorab, zertifizierter Wasseranschluss, staubarm, Rechnung nach Abnahme." />
+  <meta name="robots" content="index, follow" />
+  <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#F8F6F1" id="themeColor" />
-  <link rel="canonical" href="https://raphis-moebelmontage.de" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="canonical" href="https://raphis-moebelmontage.de/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
-  <!-- Open Graph -->
- <meta property="og:title" content="Raphis Möbelmontage — Augsburg &amp; München" />
-  <meta property="og:description" content="Festpreis vorab. Staubarm. Rechnung nach Abnahme." />
+  <!-- Open Graph (WhatsApp / Social Sharing Preview) -->
+  <meta property="og:site_name" content="Raphis Möbelmontage" />
+  <meta property="og:title" content="Raphis Möbelmontage — Küchen &amp; Möbelmontage Augsburg &amp; München" />
+  <meta property="og:description" content="Festpreis vorab · Zertifizierter Wasseranschluss · Staubarm · 0 € Anfahrt in Augsburg · Rechnung nach Abnahme (§ 35a EStG)." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://raphis-moebelmontage.de/" />
   <meta property="og:locale" content="de_DE" />
+  <!-- Optional: add og:image once a 1200x630 preview asset exists (e.g. assets/og-cover.jpg) -->
 
-  <!-- 00-A · Theme Bootstrap (stays inline to prevent light/dark flash on load) -->
+  <!-- Twitter / X Preview -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Raphis Möbelmontage — Küchen &amp; Möbelmontage Augsburg &amp; München" />
+  <meta name="twitter:description" content="Festpreis vorab · Zertifizierter Wasseranschluss · Staubarm · 0 € Anfahrt in Augsburg · Rechnung nach Abnahme (§ 35a EStG)." />
+
+  <!-- 00-A · Theme Bootstrap (inline to prevent light/dark & browser-bar flash) -->
   <script>
     (function () {
       try {
-        var t = localStorage.getItem('raphis-theme');
-        if (t !== 'dark' && t !== 'light') {
-          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        }
-        document.documentElement.setAttribute('data-theme', t);
+        var saved = localStorage.getItem('raphis-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = (saved === 'dark' || saved === 'light') ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('themeColor');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0F1115' : '#F8F6F1');
       } catch (e) {}
     })();
   </script>
 
-  <!-- 00-B · Google Fonts -->
- <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:..." rel="stylesheet" />
-
- <!-- 00-C · Modular Stylesheets (order matters: fonts -> tokens -> base -> sections -> overlays) -->
+  <!-- 00-B · Modular Local Stylesheets (DSGVO-safe: zero external font calls) -->
   <link rel="stylesheet" href="css/00-fonts.css" />
   <link rel="stylesheet" href="css/01-tokens.css" />
   <link rel="stylesheet" href="css/02-base.css" />
   <link rel="stylesheet" href="css/03-sections.css" />
   <link rel="stylesheet" href="css/04-overlays.css" />
 
-  <!-- 00-D · Modular Scripts (defer loads in parallel & executes in exact order after HTML) -->
+  <!-- 00-B2 · Lightweight Utility Bridge (move into css/02-base.css when refactoring CSS) -->
+  <style id="ui-helpers">
+    .ico--inline { display: inline-block; vertical-align: -.16em; margin-right: 4px; }
+    .ico--sm     { width: .95em; height: .95em; vertical-align: -.15em; margin-right: 4px; flex-shrink: 0; }
+    .ico--xs     { width: .9em;  height: .9em;  vertical-align: -.11em; margin-right: 3px; flex-shrink: 0; }
+    .mk-det-label {
+      display: block;
+      font-size: inherit;
+      font-weight: 600;
+      color: inherit;
+      margin-bottom: .35rem;
+    }
+    .sr-sprite {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+  </style>
+
+  <!-- 00-C · Modular Scripts (defer loads in parallel & executes in exact order) -->
   <script src="js/01-config.js" defer></script>
   <script src="js/02-utils.js" defer></script>
   <script src="js/03-configurator.js" defer></script>
   <script src="js/04-sections.js" defer></script>
 
-  <!-- 00-E · LocalBusiness Schema (updated email synced with footer & JS) -->
+  <!-- 00-D · Structured Data (LocalBusiness / HomeAndConstructionBusiness) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": "HomeAndConstructionBusiness",
     "name": "Raphis Möbelmontage",
-    "description": "Küchen- und Möbelmontage mit Festpreis-Garantie in Augsburg, München und dem A8-Korridor.",
+    "url": "https://raphis-moebelmontage.de/",
+    "description": "Küchen-, Arbeitsplatten- und Möbelmontage mit Festpreis-Garantie und zertifiziertem Wasseranschluss in Augsburg, Umland und München.",
     "telephone": "+49 160 8194018",
     "email": "r.lezius@gmail.com",
+    "currenciesAccepted": "EUR",
+    "paymentAccepted": "Bank transfer, Credit card, PayPal",
+    "priceRange": "€€",
+    "sameAs": [
+      "https://www.my-hammer.de/auftragnehmer/raphael-lezius",
+      "https://handwerk.check24.de/craftsmen/cs/profile/sp_JQWAr"
+    ],
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Augsburg",
       "addressRegion": "Bayern",
       "addressCountry": "DE"
     },
-    "areaServed": ["Augsburg", "München", "Dachau", "Fürstenfeldbruck", "Friedberg", "Landsberg"],
-    "priceRange": "€€",
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      "opens": "18:00",
-      "closes": "20:00"
-    }
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 48.3705,
+      "longitude": 10.8978
+    },
+    "areaServed": [
+      "Augsburg",
+      "Friedberg",
+      "Gersthofen",
+      "Königsbrunn",
+      "Landsberg am Lech",
+      "Dachau",
+      "Fürstenfeldbruck",
+      "München"
+    ],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "18:00",
+        "closes": "20:00"
+      }
+    ]
   }
   </script>
 </head>
@@ -83,7 +132,7 @@
 <!-- ===================================================================
      01 · SVG ICON SPRITE (referenced across the page via <use href="#i-...">)
      =================================================================== -->
-<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true" focusable="false">
+<svg xmlns="http://www.w3.org/2000/svg" class="sr-sprite" aria-hidden="true" focusable="false">
   <!-- UI / Navigation -->
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
@@ -175,7 +224,8 @@
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
 <!-- Floating WhatsApp (Desktop > 768px only) -->
-<a href="https://wa.me/491608194018" target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="WhatsApp Direktkontakt">
+<a href="https://wa.me/491608194018?text=Hallo%20Raphael%2C%20ich%20habe%20eine%20Frage%20zu%20einer%20Montage."
+   target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="WhatsApp Direktkontakt">
   <span class="ring" aria-hidden="true"></span>
   <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>
   <span class="wa-float-lbl">WhatsApp</span>
@@ -192,7 +242,8 @@
     <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>
     <span data-i18n="bar.call">Anrufen</span>
   </a>
-  <a href="https://wa.me/491608194018" target="_blank" rel="noopener noreferrer" class="mb-wa">
+  <a href="https://wa.me/491608194018?text=Hallo%20Raphael%2C%20ich%20m%C3%B6chte%20eine%20Montage%20anfragen."
+     target="_blank" rel="noopener noreferrer" class="mb-wa">
     <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>
     <span>WhatsApp</span>
   </a>
@@ -203,25 +254,26 @@
 </nav>
 
 <!-- ===================================================================
-     03 · HEADER NAVIGATION (SERVICES & LEGAL DROPDOWNS) & MOBILE MENU
+     03 · HEADER NAVIGATION (DROPDOWNS) & MOBILE MENU
      =================================================================== -->
 <header class="nav" id="nav">
   <div class="nav-inner">
-    <a href="#top" class="brand" aria-label="Raphis Möbelmontage">
+    <a href="#top" class="brand" aria-label="Raphis Möbelmontage — Startseite">
       <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
         <defs>
+          <!-- Shared gradient ID (#rmGrad) referenced by footer brand mark -->
           <linearGradient id="rmGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" style="stop-color: var(--accent)"/>
-            <stop offset=".52" style="stop-color: var(--accent-2)"/>
-            <stop offset="1" style="stop-color: var(--accent-3)"/>
+            <stop offset="0" style="stop-color: var(--accent)" />
+            <stop offset=".52" style="stop-color: var(--accent-2)" />
+            <stop offset="1" style="stop-color: var(--accent-3)" />
           </linearGradient>
         </defs>
-        <rect width="48" height="48" rx="13" fill="url(#rmGrad)"/>
+        <rect width="48" height="48" rx="13" fill="url(#rmGrad)" />
         <g stroke="var(--accent-on)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <path d="M11 12 V36"/>
-          <path d="M11 12 H17.5 Q21.5 12 21.5 17 Q21.5 21.5 17.5 21.5 H11"/>
-          <path d="M17.5 21.5 L21.5 36"/>
-          <path d="M26.5 36 V12 L32.5 25 L38.5 12 V36"/>
+          <path d="M11 12 V36" />
+          <path d="M11 12 H17.5 Q21.5 12 21.5 17 Q21.5 21.5 17.5 21.5 H11" />
+          <path d="M17.5 21.5 L21.5 36" />
+          <path d="M26.5 36 V12 L32.5 25 L38.5 12 V36" />
         </g>
       </svg>
       <span class="brand-text">
@@ -231,19 +283,19 @@
     </a>
 
     <nav class="nav-links" aria-label="Hauptnavigation">
-      <!-- Services Dropdown -->
+      <!-- Desktop Services Dropdown -->
       <div class="nav-dd">
-        <button type="button" class="nav-link nav-dd-btn" aria-expanded="false" aria-haspopup="true">
+        <button type="button" class="nav-link nav-dd-btn" aria-expanded="false" aria-haspopup="menu" aria-controls="navServicesMenu">
           <span data-i18n="nav.services">Leistungen</span>
           <svg class="ico nav-dd-chev" aria-hidden="true"><use href="#i-chev"/></svg>
         </button>
-        <div class="nav-dd-menu nav-dd-menu--wide" role="menu">
+        <div class="nav-dd-menu nav-dd-menu--wide" id="navServicesMenu" role="menu">
           <a href="#leistungen" class="nav-dd-item nav-dd-item--all" role="menuitem">
             <svg class="ico" aria-hidden="true"><use href="#i-sparkle"/></svg>
             <span><strong data-i18n="nav.allServices">Alle 12 Leistungen</strong></span>
             <svg class="ico nav-dd-go" aria-hidden="true"><use href="#i-arrow-right"/></svg>
           </a>
-          <div class="nav-dd-divider"></div>
+          <div class="nav-dd-divider" role="separator"></div>
           <a href="#konfigurator?aisle=kueche&amp;drawer=k_main" class="nav-dd-item" data-open-aisle="kueche" data-open-drawer="k_main" role="menuitem">
             <svg class="ico" aria-hidden="true"><use href="#i-kitchen"/></svg>
             <span><strong data-i18n="mk.a.kueche">Küche komplett</strong><small>200 € / lfm</small></span>
@@ -277,13 +329,13 @@
       <a href="#bewertungen" class="nav-link" data-i18n="nav.reviews">Bewertungen</a>
       <a href="#faq" class="nav-link" data-i18n="nav.faq">FAQ</a>
 
-      <!-- Legal Documents Dropdown (PC) -->
+      <!-- Desktop Legal Documents Dropdown -->
       <div class="nav-dd">
-        <button type="button" class="nav-link nav-dd-btn" aria-expanded="false" aria-haspopup="true">
+        <button type="button" class="nav-link nav-dd-btn" aria-expanded="false" aria-haspopup="menu" aria-controls="navLegalMenu">
           <span data-i18n="nav.legal">Rechtliches</span>
           <svg class="ico nav-dd-chev" aria-hidden="true"><use href="#i-chev"/></svg>
         </button>
-        <div class="nav-dd-menu nav-dd-menu--right" role="menu">
+        <div class="nav-dd-menu nav-dd-menu--right" id="navLegalMenu" role="menu">
           <a href="impressum.html" class="nav-dd-item" role="menuitem">
             <svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>
             <span><strong data-i18n="footer.link.impressum">Impressum</strong><small>§ 5 DDG</small></span>
@@ -309,14 +361,14 @@
         <svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg>
         <span data-i18n="nav.cta">Festpreis</span>
       </button>
-      <div class="lang-switch" role="group" aria-label="Sprache">
+      <div class="lang-switch" role="group" aria-label="Sprache (Header)">
         <button type="button" data-lang="de" class="active" aria-pressed="true">DE</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
       <button class="icon-btn" id="themeToggle" type="button" aria-label="Farbmodus wechseln">
         <svg class="ico" id="themeIcon" aria-hidden="true"><use href="#i-moon"/></svg>
       </button>
-      <button class="hamburger" id="menuToggle" type="button" aria-controls="mobileMenu" aria-expanded="false" aria-label="Menü">
+      <button class="hamburger" id="menuToggle" type="button" aria-controls="mobileMenu" aria-expanded="false" aria-label="Menü öffnen">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -324,22 +376,23 @@
 </header>
 
 <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+
 <aside class="mobile-menu" id="mobileMenu" aria-label="Mobiles Menü" aria-hidden="true">
   <div class="m-head-row">
     <span class="m-head-brand">Raphis Möbelmontage</span>
-    <div class="lang-switch" role="group" aria-label="Sprache">
+    <div class="lang-switch" role="group" aria-label="Sprache (Mobil)">
       <button type="button" data-lang="de" class="active" aria-pressed="true">DE</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
   </div>
 
-  <!-- Expandable Services List (Mobile) -->
+  <!-- Mobile Expandable Services Accordion -->
   <div class="m-acc">
-    <button type="button" class="m-link m-acc-btn" aria-expanded="false">
+    <button type="button" class="m-link m-acc-btn" aria-expanded="false" aria-controls="mAccServices">
       <span data-i18n="nav.services">Leistungen</span>
       <svg class="ico m-acc-chev" aria-hidden="true"><use href="#i-chev"/></svg>
     </button>
-    <div class="m-acc-panel">
+    <div class="m-acc-panel" id="mAccServices">
       <div>
         <div class="m-sub-list">
           <a href="#leistungen" class="m-sub-link m-sub-link--all">
@@ -383,13 +436,13 @@
   <a href="#ablauf" class="m-link"><span data-i18n="nav.process">Ablauf</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
   <a href="#faq" class="m-link"><span data-i18n="nav.faq">FAQ</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
 
-  <!-- Expandable Legal Documents (Mobile) -->
+  <!-- Mobile Expandable Legal Documents Accordion -->
   <div class="m-acc">
-    <button type="button" class="m-link m-acc-btn" aria-expanded="false">
+    <button type="button" class="m-link m-acc-btn" aria-expanded="false" aria-controls="mAccLegal">
       <span data-i18n="nav.legal">Rechtliches</span>
       <svg class="ico m-acc-chev" aria-hidden="true"><use href="#i-chev"/></svg>
     </button>
-    <div class="m-acc-panel">
+    <div class="m-acc-panel" id="mAccLegal">
       <div>
         <div class="m-sub-list">
           <a href="impressum.html" class="m-sub-link"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg> <span data-i18n="footer.link.impressum">Impressum</span></a>
@@ -415,10 +468,10 @@
 
 <main id="main">
 
-  <!-- ===================================================================
+<!-- ===================================================================
      04 · HERO SECTION
      =================================================================== -->
-<section class="hero section section--hero" id="top">
+<section class="hero section section--hero" id="top" aria-labelledby="heroHeading">
   <div class="container">
     <div class="hero-grid">
 
@@ -430,7 +483,7 @@
           <span class="hero-kicker-live" data-i18n="hero.badgeSlot">Termine frei</span>
         </div>
 
-        <h1 class="reveal" data-i18n="hero.h1">
+        <h1 class="reveal" id="heroHeading" data-i18n="hero.h1">
           Küchen &amp; Möbel.<br />Sauber <span class="accent-word">aufgebaut</span>.
         </h1>
 
@@ -443,7 +496,8 @@
             <svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg>
             <span data-i18n="hero.cta1">Auftragsbon zusammenstellen</span>
           </a>
-          <a href="https://wa.me/491608194018" target="_blank" rel="noopener noreferrer" class="btn btn-ink">
+          <a href="https://wa.me/491608194018?text=Hallo%20Raphael%2C%20ich%20m%C3%B6chte%20einen%20Plan%20oder%20Fotos%20f%C3%BCr%20einen%20Festpreis%20senden."
+             target="_blank" rel="noopener noreferrer" class="btn btn-ink">
             <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>
             <span data-i18n="hero.cta2">Plan per WhatsApp senden</span>
           </a>
@@ -459,6 +513,7 @@
           <span><svg class="ico" aria-hidden="true"><use href="#i-drop"/></svg> <span data-i18n="hero.proofWater">Zertifizierter Wasseranschluss</span></span>
           <span><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg> <span data-i18n="hero.proof2">Bargeldlos (Rechnung, Karte, PayPal)</span></span>
           <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> <span data-i18n="hero.proof3">20 % Steuerbonus (§ 35a EStG)</span></span>
+          <a href="#bewertungen"><svg class="ico" aria-hidden="true"><use href="#i-verified"/></svg> <span>MyHammer · CHECK24</span></a>
         </div>
       </div>
 
@@ -536,7 +591,7 @@
 </section>
 
 <!-- ===================================================================
-     05 · TRUST STRIP (MARQUEE)
+     05 · TRUST STRIP (DECORATIVE MARQUEE)
      =================================================================== -->
 <div class="trust-strip" aria-hidden="true">
   <div class="trust-track">
@@ -548,6 +603,7 @@
     <span class="trust-pill"><svg class="ico"><use href="#i-wood"/></svg> Akustikpaneele &amp; TV-Montage</span>
     <span class="trust-pill trust-pill--accent"><svg class="ico"><use href="#i-shield"/></svg> Rechnung · Kreditkarte · PayPal</span>
     <span class="trust-pill"><svg class="ico"><use href="#i-pin"/></svg> 0 € Anfahrt in Augsburg</span>
+    <span class="trust-pill"><svg class="ico"><use href="#i-verified"/></svg> MyHammer &amp; CHECK24 Profil</span>
     <span class="trust-pill"><svg class="ico"><use href="#i-tool"/></svg> Staubarme Absaugung &amp; Marken-Dübel</span>
     <!-- Seamless loop duplicate -->
     <span class="trust-pill"><svg class="ico"><use href="#i-kitchen"/></svg> Küchenmontage · 200 €/lfm</span>
@@ -558,6 +614,7 @@
     <span class="trust-pill"><svg class="ico"><use href="#i-wood"/></svg> Akustikpaneele &amp; TV-Montage</span>
     <span class="trust-pill trust-pill--accent"><svg class="ico"><use href="#i-shield"/></svg> Rechnung · Kreditkarte · PayPal</span>
     <span class="trust-pill"><svg class="ico"><use href="#i-pin"/></svg> 0 € Anfahrt in Augsburg</span>
+    <span class="trust-pill"><svg class="ico"><use href="#i-verified"/></svg> MyHammer &amp; CHECK24 Profil</span>
     <span class="trust-pill"><svg class="ico"><use href="#i-tool"/></svg> Staubarme Absaugung &amp; Marken-Dübel</span>
   </div>
 </div>
@@ -565,7 +622,7 @@
 <!-- ===================================================================
      06 · FOUNDER CARD
      =================================================================== -->
-<section class="founder">
+<section class="founder" aria-label="Über den Gründer">
   <div class="container">
     <div class="founder-card reveal">
       <div class="founder-id">
@@ -590,7 +647,8 @@
           <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>
           <span data-i18n="founder.badge">1:1 · direkt</span>
         </span>
-        <a href="https://wa.me/491608194018" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+        <a href="https://wa.me/491608194018?text=Hallo%20Raphael%2C%20ich%20habe%20eine%20kurze%20Frage%20zu%20meinem%20Montageprojekt."
+           target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
           <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>
           <span data-i18n="founder.btn">Direkt schreiben</span>
         </a>
@@ -602,11 +660,11 @@
 <!-- ===================================================================
      07 · SERVICES GRID (All 12 cards synced to SCHEMA drawer IDs)
      =================================================================== -->
-<section class="section section--services" id="leistungen">
+<section class="section section--services" id="leistungen" aria-labelledby="svcHeading">
   <div class="container">
     <div class="section-head section-head--center reveal">
       <span class="eyebrow" data-i18n="svc.eyebrow">Leistungen</span>
-      <h2 data-i18n="svc.title">Was ich für Sie montiere – komplett oder einzeln</h2>
+      <h2 id="svcHeading" data-i18n="svc.title">Was ich für Sie montiere – komplett oder einzeln</h2>
       <p class="lead" data-i18n="svc.lead">Vom kompletten Küchenaufbau nach Metern über Sonderzuschnitte bis zu einzelnen Restarbeiten für Selbstaufbauer. Tippen Sie auf einen Bereich, um direkt zu den passenden Optionen &amp; Preisen zu springen.</p>
     </div>
 
@@ -656,14 +714,14 @@
         <h3 data-i18n="svc1.title">Komplette Küchenmontage</h3>
         <p data-i18n="svc1.text">Einbauküchen von IKEA METOD, Nobilia, Nolte, Pino oder gebrauchte Kleinanzeigen-Küchen – transparent pro laufendem Meter berechnet statt offenem Stundenlohn.</p>
         <div class="svc-checklist">
-          <span class="svc-check"><svg class="ico"><use href="#i-kitchen"/></svg> <span data-i18n="svc1.c1">Korpusse, Fronten, Griffe &amp; Sockel</span></span>
-          <span class="svc-check"><svg class="ico"><use href="#i-island"/></svg> <span data-i18n="svc1.c2">Insel, Hochschränke &amp; LeMans-Ecken</span></span>
-          <span class="svc-check"><svg class="ico"><use href="#i-drop"/></svg> <span data-i18n="svc1.c3">Wasser, Geräte &amp; Zuschnitte kombinierbar</span></span>
-          <span class="svc-check svc-check--limit"><svg class="ico"><use href="#i-ban"/></svg> <span data-i18n="svc1.c4">Kein 400V-Starkstromanschluss</span></span>
+          <span class="svc-check"><svg class="ico" aria-hidden="true"><use href="#i-kitchen"/></svg> <span data-i18n="svc1.c1">Korpusse, Fronten, Griffe &amp; Sockel</span></span>
+          <span class="svc-check"><svg class="ico" aria-hidden="true"><use href="#i-island"/></svg> <span data-i18n="svc1.c2">Insel, Hochschränke &amp; LeMans-Ecken</span></span>
+          <span class="svc-check"><svg class="ico" aria-hidden="true"><use href="#i-drop"/></svg> <span data-i18n="svc1.c3">Wasser, Geräte &amp; Zuschnitte kombinierbar</span></span>
+          <span class="svc-check svc-check--limit"><svg class="ico" aria-hidden="true"><use href="#i-ban"/></svg> <span data-i18n="svc1.c4">Kein 400V-Starkstromanschluss</span></span>
         </div>
         <div class="svc-meta">
           <span class="svc-meta-left">
-            <span class="dur"><svg class="ico"><use href="#i-ruler"/></svg> <span data-i18n="svc1.dur">ab 1 Laufmeter</span></span>
+            <span class="dur"><svg class="ico" aria-hidden="true"><use href="#i-ruler"/></svg> <span data-i18n="svc1.dur">ab 1 Laufmeter</span></span>
             <span class="price">200 € / lfm</span>
           </span>
           <span class="svc-go"><span data-i18n="svc.openOpt">Optionen wählen</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
@@ -683,9 +741,9 @@
         <h3 data-i18n="svc2.title">Arbeitsplatten-Tausch &amp; Sonderzuschnitte</h3>
         <p data-i18n="svc2.text">Alte Platte raus, neue Laminat- oder Massivholzplatte rein: Fensterbank-Einlauf, Rohrkasten-Ausklinkung, Eckverbindung, Bora &amp; 35 mm Hahnloch.</p>
         <div class="svc-pills">
-          <span class="svc-pill"><svg class="ico"><use href="#i-window"/></svg> <span data-i18n="svc2.p1">Fensterbank / Rohrkasten</span></span>
-          <span class="svc-pill"><svg class="ico"><use href="#i-target"/></svg> <span data-i18n="svc2.p2">Spüle, Kochfeld &amp; Bora</span></span>
-          <span class="svc-pill svc-pill--warn"><svg class="ico"><use href="#i-ban"/></svg> <span data-i18n="svc2.p3">Kein Stein/Granit</span></span>
+          <span class="svc-pill"><svg class="ico" aria-hidden="true"><use href="#i-window"/></svg> <span data-i18n="svc2.p1">Fensterbank / Rohrkasten</span></span>
+          <span class="svc-pill"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg> <span data-i18n="svc2.p2">Spüle, Kochfeld &amp; Bora</span></span>
+          <span class="svc-pill svc-pill--warn"><svg class="ico" aria-hidden="true"><use href="#i-ban"/></svg> <span data-i18n="svc2.p3">Kein Stein/Granit</span></span>
         </div>
         <div class="svc-meta">
           <span class="svc-meta-left">
@@ -708,9 +766,9 @@
         <h3 data-i18n="svc3.title">Wasser, Silikon &amp; Nischenrückwand</h3>
         <p data-i18n="svc3.text">Dichtheitsgeprüfter Anschluss für Spüle, Armatur, Niederdruck-Boiler, Siphon, Geschirrspüler &amp; Waschmaschine plus Silikonfugen &amp; Rückwände.</p>
         <div class="svc-pills">
-          <span class="svc-pill"><svg class="ico"><use href="#i-faucet"/></svg> <span data-i18n="svc3.p1">Spüle, Boiler &amp; GS</span></span>
-          <span class="svc-pill"><svg class="ico"><use href="#i-bubble"/></svg> <span data-i18n="svc3.p2">Silikon &amp; Wandleiste</span></span>
-          <span class="svc-pill"><svg class="ico"><use href="#i-plug"/></svg> <span data-i18n="svc3.p3">Rückwand + Steckdose</span></span>
+          <span class="svc-pill"><svg class="ico" aria-hidden="true"><use href="#i-faucet"/></svg> <span data-i18n="svc3.p1">Spüle, Boiler &amp; GS</span></span>
+          <span class="svc-pill"><svg class="ico" aria-hidden="true"><use href="#i-bubble"/></svg> <span data-i18n="svc3.p2">Silikon &amp; Wandleiste</span></span>
+          <span class="svc-pill"><svg class="ico" aria-hidden="true"><use href="#i-plug"/></svg> <span data-i18n="svc3.p3">Rückwand + Steckdose</span></span>
         </div>
         <div class="svc-meta">
           <span class="svc-meta-left">
@@ -734,14 +792,14 @@
         <h3 data-i18n="svc4.title">Hängeschränke, Dunstabzug, Geräte &amp; Finish</h3>
         <p data-i18n="svc4.text">Unterschränke schon selbst aufgebaut? Wählen Sie gezielt nur die kniffligen Restarbeiten – nach Schrankbreite, Wandtyp, Haube &amp; Einbaugerät.</p>
         <div class="svc-checklist">
-          <span class="svc-check"><svg class="ico"><use href="#i-hook"/></svg> <span data-i18n="svc4.c1">Hängeschränke 40–100 cm &amp; Klappenschränke</span></span>
-          <span class="svc-check"><svg class="ico"><use href="#i-fan"/></svg> <span data-i18n="svc4.c2">Dunstabzugshaube (Umluft / Abluft-Kanal)</span></span>
-          <span class="svc-check"><svg class="ico"><use href="#i-fridge"/></svg> <span data-i18n="svc4.c3">Kühlschrank (Fest-/Schlepptür) &amp; VÅGLIG-GS</span></span>
-          <span class="svc-check"><svg class="ico"><use href="#i-bulb"/></svg> <span data-i18n="svc4.c4">Griffe bohren, Passblenden &amp; 230V-LED</span></span>
+          <span class="svc-check"><svg class="ico" aria-hidden="true"><use href="#i-hook"/></svg> <span data-i18n="svc4.c1">Hängeschränke 40–100 cm &amp; Klappenschränke</span></span>
+          <span class="svc-check"><svg class="ico" aria-hidden="true"><use href="#i-fan"/></svg> <span data-i18n="svc4.c2">Dunstabzugshaube (Umluft / Abluft-Kanal)</span></span>
+          <span class="svc-check"><svg class="ico" aria-hidden="true"><use href="#i-fridge"/></svg> <span data-i18n="svc4.c3">Kühlschrank (Fest-/Schlepptür) &amp; VÅGLIG-GS</span></span>
+          <span class="svc-check"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg> <span data-i18n="svc4.c4">Griffe bohren, Passblenden &amp; 230V-LED</span></span>
         </div>
         <div class="svc-meta">
           <span class="svc-meta-left">
-            <span class="dur"><svg class="ico"><use href="#i-sparkle"/></svg> <span data-i18n="svc4.dur">Nur was noch fehlt</span></span>
+            <span class="dur"><svg class="ico" aria-hidden="true"><use href="#i-sparkle"/></svg> <span data-i18n="svc4.dur">Nur was noch fehlt</span></span>
             <span class="price"><span data-i18n="svc.from">ab</span> 35 €</span>
           </span>
           <span class="svc-go"><span data-i18n="svc.openOpt">Optionen wählen</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
@@ -761,9 +819,9 @@
         <h3 data-i18n="svc5.title">IKEA &amp; Systemmöbel</h3>
         <p data-i18n="svc5.text">PAX-Kleiderschränke inkl. Schiebetüren, KOMPLEMENT-Innenausbau &amp; Stehend-Aufbau, BESTÅ, MALM, PLATSA, HEMNES &amp; KALLAX.</p>
         <div class="svc-pills">
-          <span class="svc-pill"><svg class="ico"><use href="#i-hanger"/></svg> <span data-i18n="svc5.p1">PAX &amp; Schiebetüren</span></span>
-          <span class="svc-pill"><svg class="ico"><use href="#i-bulb"/></svg> <span data-i18n="svc5.p2">ÖVERSIDAN LED</span></span>
-          <span class="svc-pill"><svg class="ico"><use href="#i-screw"/></svg> <span data-i18n="svc5.p3">Wandanker inkl.</span></span>
+          <span class="svc-pill"><svg class="ico" aria-hidden="true"><use href="#i-hanger"/></svg> <span data-i18n="svc5.p1">PAX &amp; Schiebetüren</span></span>
+          <span class="svc-pill"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg> <span data-i18n="svc5.p2">ÖVERSIDAN LED</span></span>
+          <span class="svc-pill"><svg class="ico" aria-hidden="true"><use href="#i-screw"/></svg> <span data-i18n="svc5.p3">Wandanker inkl.</span></span>
         </div>
         <div class="svc-meta">
           <span class="svc-meta-left">
@@ -786,9 +844,9 @@
         <h3 data-i18n="svc6.title">Betten, Kinder- &amp; Wohnzimmer</h3>
         <p data-i18n="svc6.text">Boxspring- &amp; Stauraumbetten (Gasdruckfeder), Schwebetürenschränke, Hochbetten, Sofas &amp; Wohnwände von XXXLutz, Segmüller, Höffner &amp; Home24.</p>
         <div class="svc-pills">
-          <span class="svc-pill"><svg class="ico"><use href="#i-bed"/></svg> <span data-i18n="svc6.p1">Boxspring &amp; Bettkasten</span></span>
-          <span class="svc-pill"><svg class="ico"><use href="#i-sofa"/></svg> <span data-i18n="svc6.p2">Wohnwand &amp; Sofa</span></span>
-          <span class="svc-pill"><svg class="ico"><use href="#i-tag"/></svg> <span data-i18n="svc6.p3">Alle Möbelhäuser</span></span>
+          <span class="svc-pill"><svg class="ico" aria-hidden="true"><use href="#i-bed"/></svg> <span data-i18n="svc6.p1">Boxspring &amp; Bettkasten</span></span>
+          <span class="svc-pill"><svg class="ico" aria-hidden="true"><use href="#i-sofa"/></svg> <span data-i18n="svc6.p2">Wohnwand &amp; Sofa</span></span>
+          <span class="svc-pill"><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg> <span data-i18n="svc6.p3">Alle Möbelhäuser</span></span>
         </div>
         <div class="svc-meta">
           <span class="svc-meta-left">
@@ -811,9 +869,9 @@
         <h3 data-i18n="svc7.title">TV, Akustikpaneele, Gardinen &amp; Regale</h3>
         <p data-i18n="svc7.text">Schwenkbare TV-Halterungen, Akustik-Holzpaneele inkl. Steckdosenausschnitt, Betondecken-Gardinen, Plissees, Spiegel &amp; Treppenschutzgitter.</p>
         <div class="svc-pills">
-          <span class="svc-pill"><svg class="ico"><use href="#i-wood"/></svg> <span data-i18n="svc7.p1">Akustikpaneele</span></span>
-          <span class="svc-pill"><svg class="ico"><use href="#i-tv"/></svg> <span data-i18n="svc7.p2">TV &amp; Soundbar</span></span>
-          <span class="svc-pill"><svg class="ico"><use href="#i-baby"/></svg> <span data-i18n="svc7.p3">Kippschutz &amp; Gitter</span></span>
+          <span class="svc-pill"><svg class="ico" aria-hidden="true"><use href="#i-wood"/></svg> <span data-i18n="svc7.p1">Akustikpaneele</span></span>
+          <span class="svc-pill"><svg class="ico" aria-hidden="true"><use href="#i-tv"/></svg> <span data-i18n="svc7.p2">TV &amp; Soundbar</span></span>
+          <span class="svc-pill"><svg class="ico" aria-hidden="true"><use href="#i-baby"/></svg> <span data-i18n="svc7.p3">Kippschutz &amp; Gitter</span></span>
         </div>
         <div class="svc-meta">
           <span class="svc-meta-left">
@@ -836,9 +894,9 @@
         <h3 data-i18n="svc8.title">Badmöbel &amp; Spiegelschränke</h3>
         <p data-i18n="svc8.text">Waschtischunterschränke, Hochschränke, Spiegelschränke und Raumsparsiphons – sauber gebohrt in Fliesen oder bohrfrei geklebt für Mietwohnungen.</p>
         <div class="svc-pills">
-          <span class="svc-pill"><svg class="ico"><use href="#i-mirror"/></svg> <span data-i18n="svc8.p1">Waschtisch &amp; Spiegel</span></span>
-          <span class="svc-pill"><svg class="ico"><use href="#i-hook"/></svg> <span data-i18n="svc8.p2">Kleben statt Bohren</span></span>
-          <span class="svc-pill"><svg class="ico"><use href="#i-faucet"/></svg> <span data-i18n="svc8.p3">Raumsparsiphon</span></span>
+          <span class="svc-pill"><svg class="ico" aria-hidden="true"><use href="#i-mirror"/></svg> <span data-i18n="svc8.p1">Waschtisch &amp; Spiegel</span></span>
+          <span class="svc-pill"><svg class="ico" aria-hidden="true"><use href="#i-hook"/></svg> <span data-i18n="svc8.p2">Kleben statt Bohren</span></span>
+          <span class="svc-pill"><svg class="ico" aria-hidden="true"><use href="#i-faucet"/></svg> <span data-i18n="svc8.p3">Raumsparsiphon</span></span>
         </div>
         <div class="svc-meta">
           <span class="svc-meta-left">
@@ -861,9 +919,9 @@
         <h3 data-i18n="svc9.title">Reparatur &amp; Nachjustierung</h3>
         <p data-i18n="svc9.text">Hängende PAX- oder Küchentüren einstellen, ausgerissene Topfbänder mit Metall-Reparaturplatte retten, Schubladenschienen &amp; wackelnde Betten fixen.</p>
         <div class="svc-pills">
-          <span class="svc-pill"><svg class="ico"><use href="#i-screw"/></svg> <span data-i18n="svc9.p1">Scharnier-Rettung</span></span>
-          <span class="svc-pill"><svg class="ico"><use href="#i-door"/></svg> <span data-i18n="svc9.p2">Türen ausrichten</span></span>
-          <span class="svc-pill"><svg class="ico"><use href="#i-sparkle"/></svg> <span data-i18n="svc9.p3">Griffe-Update</span></span>
+          <span class="svc-pill"><svg class="ico" aria-hidden="true"><use href="#i-screw"/></svg> <span data-i18n="svc9.p1">Scharnier-Rettung</span></span>
+          <span class="svc-pill"><svg class="ico" aria-hidden="true"><use href="#i-door"/></svg> <span data-i18n="svc9.p2">Türen ausrichten</span></span>
+          <span class="svc-pill"><svg class="ico" aria-hidden="true"><use href="#i-sparkle"/></svg> <span data-i18n="svc9.p3">Griffe-Update</span></span>
         </div>
         <div class="svc-meta">
           <span class="svc-meta-left">
@@ -886,9 +944,9 @@
         <h3 data-i18n="svc10.title">Möbel- &amp; Küchen-Demontage</h3>
         <p data-i18n="svc10.text">Schonender Abbau vor Ort für Umzug, Kleinanzeigen-Verkauf oder Sperrmüll-Vorbereitung – alle Schrauben sauber sortiert &amp; beschriftet.</p>
         <div class="svc-pills">
-          <span class="svc-pill svc-pill--warn"><svg class="ico"><use href="#i-ban"/></svg> <span data-i18n="svc10.p1">Ohne Transport</span></span>
-          <span class="svc-pill"><svg class="ico"><use href="#i-tag"/></svg> <span data-i18n="svc10.p2">Schrauben beschriftet</span></span>
-          <span class="svc-pill"><svg class="ico"><use href="#i-tool"/></svg> <span data-i18n="svc10.p3">Küche &amp; PAX</span></span>
+          <span class="svc-pill svc-pill--warn"><svg class="ico" aria-hidden="true"><use href="#i-ban"/></svg> <span data-i18n="svc10.p1">Ohne Transport</span></span>
+          <span class="svc-pill"><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg> <span data-i18n="svc10.p2">Schrauben beschriftet</span></span>
+          <span class="svc-pill"><svg class="ico" aria-hidden="true"><use href="#i-tool"/></svg> <span data-i18n="svc10.p3">Küche &amp; PAX</span></span>
         </div>
         <div class="svc-meta">
           <span class="svc-meta-left">
@@ -912,14 +970,14 @@
         <h3 data-i18n="svc11.title">Büro, Homeoffice &amp; Arbeitsplätze</h3>
         <p data-i18n="svc11.text">Elektrische Steh-Sitz-Schreibtische (auch mit Fremd-Tischplatte), Monitorarme, sauberes Kabelmanagement, Kabeldurchlass &amp; Aktenschränke.</p>
         <div class="svc-checklist">
-          <span class="svc-check"><svg class="ico"><use href="#i-arrow-up"/></svg> <span data-i18n="svc11.c1">Elektrische Steh-Sitz-Tische</span></span>
-          <span class="svc-check"><svg class="ico"><use href="#i-monitor"/></svg> <span data-i18n="svc11.c2">Kabelwannen &amp; Monitorarme</span></span>
-          <span class="svc-check"><svg class="ico"><use href="#i-folder"/></svg> <span data-i18n="svc11.c3">Aktenschränke &amp; Whiteboards</span></span>
-          <span class="svc-check"><svg class="ico"><use href="#i-calendar"/></svg> <span data-i18n="svc11.c4">Auch abends oder samstags möglich</span></span>
+          <span class="svc-check"><svg class="ico" aria-hidden="true"><use href="#i-arrow-up"/></svg> <span data-i18n="svc11.c1">Elektrische Steh-Sitz-Tische</span></span>
+          <span class="svc-check"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg> <span data-i18n="svc11.c2">Kabelwannen &amp; Monitorarme</span></span>
+          <span class="svc-check"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg> <span data-i18n="svc11.c3">Aktenschränke &amp; Whiteboards</span></span>
+          <span class="svc-check"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg> <span data-i18n="svc11.c4">Auch abends oder samstags möglich</span></span>
         </div>
         <div class="svc-meta">
           <span class="svc-meta-left">
-            <span class="dur"><svg class="ico"><use href="#i-clock"/></svg> <span data-i18n="svc.min1h">ab 1 Std.</span></span>
+            <span class="dur"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg> <span data-i18n="svc.min1h">ab 1 Std.</span></span>
             <span class="price">95 € / Std.</span>
           </span>
           <span class="svc-go"><span data-i18n="svc.openOpt">Optionen wählen</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
@@ -939,9 +997,9 @@
         <h3 data-i18n="svc12.title">Garten, Gasgrill &amp; Outdoor</h3>
         <p data-i18n="svc12.text">Weber/Napoleon Gasgrills, Terrassen-Lounges, Gerätehäuser, Pavillons, Hochbeete, Balkon-Sichtschutz und Ampelschirme – stabil aufgebaut.</p>
         <div class="svc-pills">
-          <span class="svc-pill"><svg class="ico"><use href="#i-fire"/></svg> <span data-i18n="svc12.p1">Gasgrill-Aufbau</span></span>
-          <span class="svc-pill"><svg class="ico"><use href="#i-house"/></svg> <span data-i18n="svc12.p2">Gerätehäuser &amp; Pavillon</span></span>
-          <span class="svc-pill"><svg class="ico"><use href="#i-tree"/></svg> <span data-i18n="svc12.p3">Lounge &amp; Hochbeet</span></span>
+          <span class="svc-pill"><svg class="ico" aria-hidden="true"><use href="#i-fire"/></svg> <span data-i18n="svc12.p1">Gasgrill-Aufbau</span></span>
+          <span class="svc-pill"><svg class="ico" aria-hidden="true"><use href="#i-house"/></svg> <span data-i18n="svc12.p2">Gerätehäuser &amp; Pavillon</span></span>
+          <span class="svc-pill"><svg class="ico" aria-hidden="true"><use href="#i-tree"/></svg> <span data-i18n="svc12.p3">Lounge &amp; Hochbeet</span></span>
         </div>
         <div class="svc-meta">
           <span class="svc-meta-left">
@@ -977,7 +1035,8 @@
         <p data-i18n="svc.customText">Schicken Sie kurz ein Foto, den IKEA-Plan oder Ihren Warenkorb per WhatsApp – Sie bekommen schnell einen fairen Festpreis.</p>
       </div>
       <div class="svc-custom-actions">
-        <a href="https://wa.me/491608194018" target="_blank" rel="noopener noreferrer" class="btn btn-ink btn-sm">
+        <a href="https://wa.me/491608194018?text=Hallo%20Raphael%2C%20ich%20habe%20ein%20kombiniertes%20Montageprojekt%20und%20schicke%20gleich%20Fotos%20%2F%20Plan%20mit."
+           target="_blank" rel="noopener noreferrer" class="btn btn-ink btn-sm">
           <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>
           <span data-i18n="svc.customWa">Foto per WhatsApp senden</span>
         </a>
@@ -991,16 +1050,14 @@
   </div>
 </section>
 
-  <!-- [QUARTER 3 GOES DIRECTLY BELOW THIS LINE] -->
-
-  <!-- ===================================================================
-     08 · CONFIGURATOR (SUPERMARKET ORDER SHEET & LIVE RECEIPT)
+<!-- ===================================================================
+     08 · CONFIGURATOR (ORDER SHEET & LIVE RECEIPT)
      =================================================================== -->
-<section class="section section--alt section--calc" id="konfigurator">
+<section class="section section--alt section--calc" id="konfigurator" aria-labelledby="mkHeading">
   <div class="container">
     <div class="section-head section-head--center reveal">
       <span class="eyebrow" data-i18n="mk.eyebrow">Auftragsrechner · Einkaufsliste</span>
-      <h2 data-i18n="mk.title">Wählen Sie nur das, was Sie wirklich brauchen</h2>
+      <h2 id="mkHeading" data-i18n="mk.title">Wählen Sie nur das, was Sie wirklich brauchen</h2>
       <p class="lead" data-i18n="mk.lead">Wie im Supermarkt: Nichts ist vorgegeben. Öffnen Sie nur die Schubladen, die zu Ihrem Projekt passen, haken Sie einzelne Aufgaben ab und senden Sie Ihren Auftragsbon direkt per WhatsApp.</p>
     </div>
 
@@ -1012,7 +1069,7 @@
         <div class="mk-toolbar">
           <div class="mk-search">
             <svg class="ico mk-search-ico" aria-hidden="true"><use href="#i-search"/></svg>
-            <input type="search" id="mkSearch" autocomplete="off"
+            <input type="search" id="mkSearch" autocomplete="off" spellcheck="false" enterkeyhint="search"
                    placeholder="Aufgabe sofort finden … (z. B. Fensterbank, Hahnloch, Bora, VÅGLIG, Akustik, PAX, Boiler)"
                    aria-label="Leistung im Rechner suchen" data-i18n-ph="mk.searchPh" />
             <button type="button" class="mk-search-clear" id="mkSearchClear" aria-label="Suche leeren">
@@ -1062,47 +1119,53 @@
 
         <div class="mk-aisle-head">
           <span class="mk-kicker" data-i18n="mk.aisleLbl">01 · Bereich wählen (frei kombinierbar)</span>
-          <span class="mk-aisle-stat" id="mkAisleStat">0 Positionen im Bon</span>
+          <span class="mk-aisle-stat" id="mkAisleStat" aria-live="polite" aria-atomic="true">0 Positionen im Bon</span>
         </div>
 
         <div class="mk-aisles" role="tablist" aria-label="Bereiche im Auftragsrechner">
-          <button type="button" class="mk-aisle-btn" data-mk-aisle="kueche" role="tab" aria-selected="true">
-            <span class="mk-aisle-count" data-aisle-count="kueche">0</span>
+          <button type="button" class="mk-aisle-btn" id="aisle-tab-kueche" data-mk-aisle="kueche"
+                  role="tab" aria-selected="true" aria-controls="mkStage">
+            <span class="mk-aisle-count" data-aisle-count="kueche" aria-hidden="true">0</span>
             <span class="mk-aisle-ico" aria-hidden="true"><svg class="ico"><use href="#i-kitchen"/></svg></span>
             <span class="mk-aisle-name" data-i18n="mk.a.kueche">Küche komplett</span>
             <span class="mk-aisle-sub">200 € / lfm · ab 1 m</span>
           </button>
 
-          <button type="button" class="mk-aisle-btn" data-mk-aisle="platte" role="tab" aria-selected="false">
-            <span class="mk-aisle-count" data-aisle-count="platte">0</span>
+          <button type="button" class="mk-aisle-btn" id="aisle-tab-platte" data-mk-aisle="platte"
+                  role="tab" aria-selected="false" aria-controls="mkStage">
+            <span class="mk-aisle-count" data-aisle-count="platte" aria-hidden="true">0</span>
             <span class="mk-aisle-ico" aria-hidden="true"><svg class="ico"><use href="#i-slab"/></svg></span>
             <span class="mk-aisle-name" data-i18n="mk.a.platte">Arbeitsplatte &amp; Zuschnitt</span>
             <span class="mk-aisle-sub" data-i18n="mk.as.platte">Alt → Neu · Sonderform</span>
           </button>
 
-          <button type="button" class="mk-aisle-btn mk-aisle-btn--trust" data-mk-aisle="wasser" role="tab" aria-selected="false">
-            <span class="mk-aisle-count" data-aisle-count="wasser">0</span>
+          <button type="button" class="mk-aisle-btn mk-aisle-btn--trust" id="aisle-tab-wasser" data-mk-aisle="wasser"
+                  role="tab" aria-selected="false" aria-controls="mkStage">
+            <span class="mk-aisle-count" data-aisle-count="wasser" aria-hidden="true">0</span>
             <span class="mk-aisle-ico" aria-hidden="true"><svg class="ico"><use href="#i-drop"/></svg></span>
             <span class="mk-aisle-name" data-i18n="mk.a.wasser">Wasser, Silikon &amp; Wand</span>
             <span class="mk-aisle-sub" data-i18n="mk.as.wasser">Zertifiziert · Boiler · GS</span>
           </button>
 
-          <button type="button" class="mk-aisle-btn mk-aisle-btn--trust" data-mk-aisle="diy" role="tab" aria-selected="false">
-            <span class="mk-aisle-count" data-aisle-count="diy">0</span>
+          <button type="button" class="mk-aisle-btn mk-aisle-btn--trust" id="aisle-tab-diy" data-mk-aisle="diy"
+                  role="tab" aria-selected="false" aria-controls="mkStage">
+            <span class="mk-aisle-count" data-aisle-count="diy" aria-hidden="true">0</span>
             <span class="mk-aisle-ico" aria-hidden="true"><svg class="ico"><use href="#i-ladder"/></svg></span>
             <span class="mk-aisle-name" data-i18n="mk.a.diy">Schränke, Geräte &amp; DIY</span>
             <span class="mk-aisle-sub" data-i18n="mk.as.diy">Abzug · Kühlschrank · LED</span>
           </button>
 
-          <button type="button" class="mk-aisle-btn" data-mk-aisle="moebel" role="tab" aria-selected="false">
-            <span class="mk-aisle-count" data-aisle-count="moebel">0</span>
+          <button type="button" class="mk-aisle-btn" id="aisle-tab-moebel" data-mk-aisle="moebel"
+                  role="tab" aria-selected="false" aria-controls="mkStage">
+            <span class="mk-aisle-count" data-aisle-count="moebel" aria-hidden="true">0</span>
             <span class="mk-aisle-ico" aria-hidden="true"><svg class="ico"><use href="#i-sofa"/></svg></span>
             <span class="mk-aisle-name" data-i18n="mk.a.moebel">Möbel, PAX, Büro &amp; Garten</span>
             <span class="mk-aisle-sub">95 € / Std. · inkl. Grill</span>
           </button>
 
-          <button type="button" class="mk-aisle-btn mk-aisle-btn--ink" data-mk-aisle="wand" role="tab" aria-selected="false">
-            <span class="mk-aisle-count" data-aisle-count="wand">0</span>
+          <button type="button" class="mk-aisle-btn mk-aisle-btn--ink" id="aisle-tab-wand" data-mk-aisle="wand"
+                  role="tab" aria-selected="false" aria-controls="mkStage">
+            <span class="mk-aisle-count" data-aisle-count="wand" aria-hidden="true">0</span>
             <span class="mk-aisle-ico" aria-hidden="true"><svg class="ico"><use href="#i-tv"/></svg></span>
             <span class="mk-aisle-name" data-i18n="mk.a.wand">TV, Wand, Bad, Rep. &amp; Abbau</span>
             <span class="mk-aisle-sub" data-i18n="mk.as.wand">75–95 € · o. Transport</span>
@@ -1121,8 +1184,8 @@
           <span data-i18n="mk.conflictText"><strong>Tipp (kein Doppelzahlen):</strong> Standard-Hängeschränke, Griffe &amp; Sockel sind bei Ihrer kompletten Küchenmontage (200 €/lfm) schon dabei – wählen Sie hier nur echte Zusatzleistungen wie Geräte, Dunstabzug, Wasser oder Sonderzuschnitte.</span>
         </div>
 
-        <!-- Dynamic stage populated by js/03-configurator.js (with clean initial fallback) -->
-        <div class="mk-stage" id="mkStage" aria-live="polite">
+        <!-- Dynamic stage populated by js/03-configurator.js -->
+        <div class="mk-stage" id="mkStage" role="tabpanel" aria-labelledby="aisle-tab-kueche">
           <div class="mk-aisle-view">
             <div class="mk-aisle-banner">
               <svg class="ico" aria-hidden="true"><use href="#i-ruler"/></svg>
@@ -1136,13 +1199,13 @@
       <!-- 08-B · Right Panel: Sticky Receipt (Bottom Sheet on Mobile) -->
       <div class="mk-sheet-backdrop" id="mkSheetBackdrop" aria-hidden="true"></div>
 
-      <aside class="mk-receipt" id="mkReceipt" aria-live="polite" aria-label="Ihr Auftragsbon">
+      <aside class="mk-receipt" id="mkReceipt" aria-label="Ihr Auftragsbon">
         <div class="mk-sheet-handle" id="mkSheetHandle" aria-hidden="true"></div>
 
         <div class="receipt-head">
           <div class="receipt-head-l">
             <div class="receipt-brand">
-              <svg class="ico" style="display:inline-block;vertical-align:-.18em;margin-right:4px" aria-hidden="true"><use href="#i-receipt"/></svg>Raphis Möbelmontage
+              <svg class="ico ico--inline" aria-hidden="true"><use href="#i-receipt"/></svg>Raphis Möbelmontage
             </div>
             <div class="receipt-sub" data-i18n="mk.receiptSub">AUFTRAGSBON · RM-2026</div>
           </div>
@@ -1159,11 +1222,11 @@
 
         <div class="mk-receipt-scroll receipt-body">
 
-          <div class="receipt-lines" id="mkReceiptLines">
+          <div class="receipt-lines" id="mkReceiptLines" aria-live="polite" aria-atomic="false">
             <div class="receipt-empty" data-i18n="mk.empty">Noch nichts im Bon – öffnen Sie links eine Schublade und tippen Sie bei den gewünschten Aufgaben auf <strong>+</strong>.</div>
           </div>
 
-          <div class="receipt-nudge" id="mkNudge">
+          <div class="receipt-nudge" id="mkNudge" aria-live="polite">
             <span id="mkNudgeText"></span>
             <div class="receipt-nudge-btns" id="mkNudgeBtns"></div>
           </div>
@@ -1174,39 +1237,41 @@
           </div>
 
           <div class="mk-r-block">
-            <span class="mk-r-label" data-i18n="mk.zoneLbl">Anfahrtszone (Hin- &amp; Rückfahrt)</span>
-            <div class="mk-zones" role="radiogroup" aria-label="Anfahrtszone">
+            <span class="mk-r-label" id="mkZoneLabel" data-i18n="mk.zoneLbl">Anfahrtszone (Hin- &amp; Rückfahrt)</span>
+            <div class="mk-zones" role="radiogroup" aria-labelledby="mkZoneLabel">
               <button type="button" class="mk-zone-btn" data-calc-city="augsburg" aria-checked="true" role="radio">
-                <span><svg class="ico" style="width:.9em;height:.9em;vertical-align:-.1em;margin-right:2px" aria-hidden="true"><use href="#i-pin"/></svg>Augsburg</span>
+                <span><svg class="ico ico--xs" aria-hidden="true"><use href="#i-pin"/></svg><span>Augsburg</span></span>
                 <small>0 €</small>
               </button>
               <button type="button" class="mk-zone-btn" data-calc-city="umland" aria-checked="false" role="radio">
-                <span data-i18n="mk.z.umland"><svg class="ico" style="width:.9em;height:.9em;vertical-align:-.1em;margin-right:2px" aria-hidden="true"><use href="#i-route"/></svg>Umland</span>
+                <span><svg class="ico ico--xs" aria-hidden="true"><use href="#i-route"/></svg><span data-i18n="mk.z.umland">Umland</span></span>
                 <small>+25 €</small>
               </button>
               <button type="button" class="mk-zone-btn" data-calc-city="muenchen" aria-checked="false" role="radio">
-                <span data-i18n="mk.z.muc"><svg class="ico" style="width:.9em;height:.9em;vertical-align:-.1em;margin-right:2px" aria-hidden="true"><use href="#i-building"/></svg>München</span>
+                <span><svg class="ico ico--xs" aria-hidden="true"><use href="#i-building"/></svg><span data-i18n="mk.z.muc">München</span></span>
                 <small>+45 €</small>
               </button>
             </div>
           </div>
 
           <div class="mk-r-block">
-            <span class="mk-r-label" data-i18n="mk.extraLbl">Optionale Extras</span>
-            <div class="mk-extras">
+            <span class="mk-r-label" id="mkExtrasLabel" data-i18n="mk.extraLbl">Optionale Extras</span>
+            <div class="mk-extras" role="group" aria-labelledby="mkExtrasLabel">
               <label class="mk-extra">
                 <span class="mk-extra-l">
                   <input type="checkbox" data-calc-extra="entsorgung" />
-                  <span class="mk-extra-chk"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>
-                  <span data-i18n="mk.ex.trash"><svg class="ico" style="width:.95em;height:.95em;vertical-align:-.15em;margin-right:4px" aria-hidden="true"><use href="#i-recycle"/></svg>Verpackungsentsorgung</span>
+                  <span class="mk-extra-chk" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
+                  <svg class="ico ico--sm" aria-hidden="true"><use href="#i-recycle"/></svg>
+                  <span data-i18n="mk.ex.trash">Verpackungsentsorgung</span>
                 </span>
                 <span class="mk-extra-p">+90 €</span>
               </label>
               <label class="mk-extra">
                 <span class="mk-extra-l">
                   <input type="checkbox" data-calc-extra="weekend" />
-                  <span class="mk-extra-chk"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>
-                  <span data-i18n="mk.ex.sat"><svg class="ico" style="width:.95em;height:.95em;vertical-align:-.15em;margin-right:4px" aria-hidden="true"><use href="#i-calendar"/></svg>Samstagstermin</span>
+                  <span class="mk-extra-chk" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
+                  <svg class="ico ico--sm" aria-hidden="true"><use href="#i-calendar"/></svg>
+                  <span data-i18n="mk.ex.sat">Samstagstermin</span>
                 </span>
                 <span class="mk-extra-p">+60 €</span>
               </label>
@@ -1215,7 +1280,10 @@
 
           <div class="mk-r-block">
             <button type="button" class="mk-details-btn" id="mkDetailsBtn" aria-expanded="false" aria-controls="mkDetailsBody">
-              <span data-i18n="mk.detToggle"><svg class="ico" style="width:.95em;height:.95em;vertical-align:-.15em;margin-right:4px" aria-hidden="true"><use href="#i-clipboard"/></svg>Projekt-Details ergänzen (optional)</span>
+              <span>
+                <svg class="ico ico--sm" aria-hidden="true"><use href="#i-clipboard"/></svg>
+                <span data-i18n="mk.detToggle">Projekt-Details ergänzen (optional)</span>
+              </span>
               <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg>
             </button>
 
@@ -1224,17 +1292,23 @@
                 <div class="mk-details-inner">
 
                   <div class="mk-det-row">
-                    <label data-i18n="mk.det.plan">Plan / Fotos vorhanden?</label>
-                    <div class="mk-det-chips" role="group" aria-label="Plan vorhanden">
-                      <button type="button" class="mk-det-chip" data-det-group="plan" data-det-val="IKEA-Plan / PDF vorhanden" aria-pressed="false" data-i18n="mk.det.p1"><svg class="ico" style="width:.9em;height:.9em;vertical-align:-.12em;margin-right:3px" aria-hidden="true"><use href="#i-clipboard"/></svg>IKEA-Plan / PDF</button>
-                      <button type="button" class="mk-det-chip" data-det-group="plan" data-det-val="Fotos vorhanden" aria-pressed="false" data-i18n="mk.det.p2"><svg class="ico" style="width:.9em;height:.9em;vertical-align:-.12em;margin-right:3px" aria-hidden="true"><use href="#i-camera"/></svg>Fotos bereit</button>
+                    <span class="mk-det-label" id="lblDetPlan" data-i18n="mk.det.plan">Plan / Fotos vorhanden?</span>
+                    <div class="mk-det-chips" role="group" aria-labelledby="lblDetPlan">
+                      <button type="button" class="mk-det-chip" data-det-group="plan" data-det-val="IKEA-Plan / PDF vorhanden" aria-pressed="false">
+                        <svg class="ico ico--xs" aria-hidden="true"><use href="#i-clipboard"/></svg>
+                        <span data-i18n="mk.det.p1">IKEA-Plan / PDF</span>
+                      </button>
+                      <button type="button" class="mk-det-chip" data-det-group="plan" data-det-val="Fotos vorhanden" aria-pressed="false">
+                        <svg class="ico ico--xs" aria-hidden="true"><use href="#i-camera"/></svg>
+                        <span data-i18n="mk.det.p2">Fotos bereit</span>
+                      </button>
                       <button type="button" class="mk-det-chip" data-det-group="plan" data-det-val="Noch offen" aria-pressed="false" data-i18n="mk.det.p3">Noch offen</button>
                     </div>
                   </div>
 
                   <div class="mk-det-row">
-                    <label data-i18n="mk.det.floor">Etage &amp; Zugang</label>
-                    <div class="mk-det-chips" role="group" aria-label="Etage">
+                    <span class="mk-det-label" id="lblDetFloor" data-i18n="mk.det.floor">Etage &amp; Zugang</span>
+                    <div class="mk-det-chips" role="group" aria-labelledby="lblDetFloor">
                       <button type="button" class="mk-det-chip" data-det-group="floor" data-det-val="EG" aria-pressed="false">EG</button>
                       <button type="button" class="mk-det-chip" data-det-group="floor" data-det-val="1.–2. OG" aria-pressed="false">1.–2. OG</button>
                       <button type="button" class="mk-det-chip" data-det-group="floor" data-det-val="3.+ OG" aria-pressed="false">3.+ OG</button>
@@ -1242,16 +1316,16 @@
                   </div>
 
                   <div class="mk-det-row">
-                    <label data-i18n="mk.det.elev">Aufzug vorhanden?</label>
-                    <div class="mk-det-chips" role="group" aria-label="Aufzug">
+                    <span class="mk-det-label" id="lblDetElev" data-i18n="mk.det.elev">Aufzug vorhanden?</span>
+                    <div class="mk-det-chips" role="group" aria-labelledby="lblDetElev">
                       <button type="button" class="mk-det-chip" data-det-group="elevator" data-det-val="Ja" aria-pressed="false" data-i18n="mk.det.yes">Ja</button>
                       <button type="button" class="mk-det-chip" data-det-group="elevator" data-det-val="Nein" aria-pressed="false" data-i18n="mk.det.no">Nein</button>
                     </div>
                   </div>
 
                   <div class="mk-det-row">
-                    <label data-i18n="mk.det.time">Wunschzeitraum</label>
-                    <div class="mk-det-chips" role="group" aria-label="Zeitraum">
+                    <span class="mk-det-label" id="lblDetTime" data-i18n="mk.det.time">Wunschzeitraum</span>
+                    <div class="mk-det-chips" role="group" aria-labelledby="lblDetTime">
                       <button type="button" class="mk-det-chip" data-det-group="timing" data-det-val="Diese Woche" aria-pressed="false" data-i18n="mk.det.t1">Diese Woche</button>
                       <button type="button" class="mk-det-chip" data-det-group="timing" data-det-val="Nächste Woche" aria-pressed="false" data-i18n="mk.det.t2">Nächste Woche</button>
                       <button type="button" class="mk-det-chip" data-det-group="timing" data-det-val="Flexibel" aria-pressed="false" data-i18n="mk.det.t3">Flexibel</button>
@@ -1259,8 +1333,8 @@
                   </div>
 
                   <div class="mk-det-row">
-                    <label data-i18n="mk.det.brand">Marke / Hersteller</label>
-                    <div class="mk-det-chips" role="group" aria-label="Marke">
+                    <span class="mk-det-label" id="lblDetBrand" data-i18n="mk.det.brand">Marke / Hersteller</span>
+                    <div class="mk-det-chips" role="group" aria-labelledby="lblDetBrand">
                       <button type="button" class="mk-det-chip" data-det-group="brand" data-det-val="IKEA" aria-pressed="false">IKEA</button>
                       <button type="button" class="mk-det-chip" data-det-group="brand" data-det-val="Nobilia / Nolte" aria-pressed="false">Nobilia / Nolte</button>
                       <button type="button" class="mk-det-chip" data-det-group="brand" data-det-val="XXXLutz / Segmüller" aria-pressed="false">XXXLutz / Segm.</button>
@@ -1271,13 +1345,13 @@
                   <div class="mk-det-row">
                     <label for="mkDetCity" data-i18n="mk.det.city">PLZ / Ort</label>
                     <input type="text" id="mkDetCity" class="mk-det-input" autocomplete="postal-code"
-                           placeholder="z. B. 86150 Augsburg" data-i18n-ph="mk.det.cityPh" />
+                           maxlength="80" placeholder="z. B. 86150 Augsburg" data-i18n-ph="mk.det.cityPh" />
                   </div>
 
                   <div class="mk-det-row">
                     <label for="mkDetNote" data-i18n="mk.det.note">Kurzer Hinweis</label>
-                    <input type="text" id="mkDetNote" class="mk-det-input"
-                           placeholder="z. B. Dienstag ab 14 Uhr, Altbau mit schiefer Wand" data-i18n-ph="mk.det.notePh" />
+                    <input type="text" id="mkDetNote" class="mk-det-input" maxlength="300"
+                           placeholder="z. B. Dienstag ab 18 Uhr, Altbau mit schiefer Wand" data-i18n-ph="mk.det.notePh" />
                   </div>
 
                 </div>
@@ -1289,7 +1363,7 @@
 
           <div class="receipt-total">
             <span class="lbl" data-i18n="mk.totalLbl">Richtpreis</span>
-            <span class="val" id="mkTotalVal">0 €</span>
+            <span class="val" id="mkTotalVal" aria-live="polite" aria-atomic="true">0 €</span>
           </div>
 
           <p class="receipt-note" data-i18n="mk.note">Unverbindlicher Richtwert · Verbindlicher Festpreis nach kurzer Abstimmung · Keine Vorkasse · Rechnung (§ 35a EStG)</p>
@@ -1323,14 +1397,16 @@
   </div>
 </section>
 
+<!-- [PASTE PART 2 DIRECTLY BELOW: Sections 09–16 through </body></html>] -->
+
 <!-- ===================================================================
      09 · COVERAGE AREA (PLZ CHECKER, INTERACTIVE RADAR & 3 ZONES)
      =================================================================== -->
-<section class="section section--coverage" id="gebiet">
+<section class="section section--coverage" id="gebiet" aria-labelledby="covHeading">
   <div class="container">
     <div class="section-head section-head--center reveal">
       <span class="eyebrow" data-i18n="cov.eyebrow">Einsatzgebiet &amp; Anfahrt</span>
-      <h2 data-i18n="cov.title">Ab Augsburg in alle Richtungen – bis München</h2>
+      <h2 id="covHeading" data-i18n="cov.title">Ab Augsburg in alle Richtungen – bis München</h2>
       <p class="lead" data-i18n="cov.lead">In Augsburg und dem direkten Nahbereich (0–10 km) ist die Anfahrt kostenlos. Für das Umland in alle Himmelsrichtungen sowie München gelten faire, feste Pauschalen für Hin- und Rückfahrt.</p>
     </div>
 
@@ -1346,7 +1422,8 @@
         <form class="cov-search-form" id="covCheckForm" novalidate>
           <div class="cov-input-wrap">
             <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
-            <input type="text" id="covSearchInput" autocomplete="postal-code"
+            <input type="text" id="covSearchInput" autocomplete="postal-code" spellcheck="false"
+                   enterkeyhint="search" maxlength="80"
                    placeholder="PLZ oder Ort eingeben (z. B. 86150, München, Landsberg)"
                    aria-label="PLZ oder Ort prüfen" data-i18n-ph="cov.checkPh" />
           </div>
@@ -1362,7 +1439,7 @@
         </div>
 
         <!-- Instant Lookup Result -->
-        <div class="cov-result" id="covResult" aria-live="polite">
+        <div class="cov-result" id="covResult" aria-live="polite" aria-atomic="true">
           <div class="cov-result-top">
             <span class="cov-result-title" id="covResTitle">Zone 1 · Augsburg</span>
             <span class="cov-result-fee" id="covResFee">0 € Anfahrt</span>
@@ -1376,82 +1453,83 @@
             <button type="button" class="btn btn-ghost btn-sm" id="covResCalc">
               <span data-i18n="cov.resCalc">In Rechner übernehmen</span>
             </button>
-            <a href="https://wa.me/491608194018" target="_blank" rel="noopener noreferrer" class="btn btn-ink btn-sm" id="covResWa" style="display:none">
+            <a href="https://wa.me/491608194018?text=Hallo%20Raphael%2C%20ich%20m%C3%B6chte%20die%20Anfahrt%20f%C3%BCr%20meinen%20Ort%20anfragen."
+               target="_blank" rel="noopener noreferrer" class="btn btn-ink btn-sm" id="covResWa" style="display:none">
               <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>
               <span data-i18n="cov.resWa">Per WhatsApp anfragen</span>
             </a>
           </div>
         </div>
 
-        <!-- Interactive 3-Zone SVG Radar Map -->
+        <!-- Interactive 3-Zone SVG Radar Map (role="group" keeps child nodes focusable for AT) -->
         <div class="cov-radar-wrap">
-          <svg class="cov-radar" viewBox="0 0 420 320" role="img" aria-label="Interaktive Einsatzgebiet-Karte ab Augsburg in alle Richtungen bis München">
+          <svg class="cov-radar" viewBox="0 0 420 320" role="group" aria-label="Interaktive Einsatzgebiet-Karte ab Augsburg in alle Richtungen bis München">
             <!-- Crosshair axes -->
-            <line class="radar-axis" x1="185" y1="10" x2="185" y2="310"/>
-            <line class="radar-axis" x1="16" y1="160" x2="404" y2="160"/>
+            <line class="radar-axis" x1="185" y1="10" x2="185" y2="310" aria-hidden="true" />
+            <line class="radar-axis" x1="16" y1="160" x2="404" y2="160" aria-hidden="true" />
 
             <!-- Compass indicators -->
-            <text class="radar-compass" x="185" y="18" text-anchor="middle">N</text>
-            <text class="radar-compass" x="185" y="314" text-anchor="middle">S</text>
-            <text class="radar-compass" x="22" y="154">W</text>
-            <text class="radar-compass" x="396" y="154" text-anchor="end">O</text>
+            <text class="radar-compass" x="185" y="18" text-anchor="middle" aria-hidden="true">N</text>
+            <text class="radar-compass" x="185" y="314" text-anchor="middle" aria-hidden="true">S</text>
+            <text class="radar-compass" x="22" y="154" aria-hidden="true">W</text>
+            <text class="radar-compass" x="396" y="154" text-anchor="end" aria-hidden="true">O</text>
 
             <!-- Clickable Distance Rings (outer to inner) -->
-            <circle class="radar-ring radar-ring--z3" data-radar-zone="muenchen" cx="185" cy="160" r="144" tabindex="0" role="button" aria-label="Zone 3: München &amp; Region, 40–80 km (+45 €)"/>
-            <circle class="radar-ring radar-ring--z2" data-radar-zone="umland" cx="185" cy="160" r="92" tabindex="0" role="button" aria-label="Zone 2: Umland alle Richtungen, 10–40 km (+25 €)"/>
-            <circle class="radar-ring radar-ring--z1 active" data-radar-zone="augsburg" cx="185" cy="160" r="40" tabindex="0" role="button" aria-label="Zone 1: Augsburg &amp; Nahbereich, 0–10 km (0 €)"/>
+            <circle class="radar-ring radar-ring--z3" data-radar-zone="muenchen" cx="185" cy="160" r="144" tabindex="0" role="button" aria-label="Zone 3: München &amp; Region, 40–80 km (+45 €)" />
+            <circle class="radar-ring radar-ring--z2" data-radar-zone="umland" cx="185" cy="160" r="92" tabindex="0" role="button" aria-label="Zone 2: Umland alle Richtungen, 10–40 km (+25 €)" />
+            <circle class="radar-ring radar-ring--z1 active" data-radar-zone="augsburg" cx="185" cy="160" r="40" tabindex="0" role="button" aria-label="Zone 1: Augsburg &amp; Nahbereich, 0–10 km (0 €)" />
 
             <!-- A8 Route Line Augsburg -> Munich -->
-            <path class="radar-route" d="M185,160 Q255,162 320,178"/>
-            <text class="radar-tag" x="248" y="157">A8</text>
+            <path class="radar-route" d="M185,160 Q255,162 320,178" aria-hidden="true" />
+            <text class="radar-tag" x="248" y="157" aria-hidden="true">A8</text>
 
             <!-- Zone 3 Cities -->
             <g class="radar-node radar-node--muc" data-radar-zone="muenchen" tabindex="0" role="button" aria-label="München (+45 €)">
-              <circle cx="320" cy="178" r="6"/>
+              <circle cx="320" cy="178" r="6" />
               <text x="330" y="182">München (+45€)</text>
             </g>
             <g class="radar-node" data-radar-zone="muenchen" tabindex="0" role="button" aria-label="Ingolstadt (+45 €)">
-              <circle cx="286" cy="64" r="4"/>
+              <circle cx="286" cy="64" r="4" />
               <text x="294" y="68">Ingolstadt</text>
             </g>
             <g class="radar-node" data-radar-zone="muenchen" tabindex="0" role="button" aria-label="Ulm (+45 €)">
-              <circle cx="54" cy="170" r="4"/>
+              <circle cx="54" cy="170" r="4" />
               <text x="54" y="186" text-anchor="middle">Ulm</text>
             </g>
 
             <!-- Zone 2 Cities (all 4 directions) -->
             <g class="radar-node" data-radar-zone="umland" tabindex="0" role="button" aria-label="Donauwörth (+25 €)">
-              <circle cx="180" cy="76" r="4.5"/>
+              <circle cx="180" cy="76" r="4.5" />
               <text x="190" y="79">Donauwörth</text>
             </g>
             <g class="radar-node" data-radar-zone="umland" tabindex="0" role="button" aria-label="Aichach (+25 €)">
-              <circle cx="242" cy="112" r="4.5"/>
+              <circle cx="242" cy="112" r="4.5" />
               <text x="251" y="115">Aichach</text>
             </g>
             <g class="radar-node" data-radar-zone="umland" tabindex="0" role="button" aria-label="Dachau &amp; FFB (+25 €)">
-              <circle cx="268" cy="174" r="4.5"/>
+              <circle cx="268" cy="174" r="4.5" />
               <text x="268" y="191" text-anchor="middle">FFB / DAH</text>
             </g>
             <g class="radar-node" data-radar-zone="umland" tabindex="0" role="button" aria-label="Landsberg (+25 €)">
-              <circle cx="178" cy="242" r="4.5"/>
+              <circle cx="178" cy="242" r="4.5" />
               <text x="188" y="246">Landsberg</text>
             </g>
             <g class="radar-node" data-radar-zone="umland" tabindex="0" role="button" aria-label="Burgau (+25 €)">
-              <circle cx="102" cy="152" r="4.5"/>
+              <circle cx="102" cy="152" r="4.5" />
               <text x="102" y="142" text-anchor="middle">Burgau</text>
             </g>
 
             <!-- Zone 1 Center Hub: Augsburg -->
             <g class="radar-node radar-node--hub active" data-radar-zone="augsburg" tabindex="0" role="button" aria-label="Augsburg (0 €)">
-              <circle cx="185" cy="160" r="7.5"/>
+              <circle cx="185" cy="160" r="7.5" />
               <text x="185" y="144" text-anchor="middle">Augsburg · 0€</text>
             </g>
           </svg>
 
           <div class="cov-radar-legend">
-            <span><i class="cov-dot cov-dot--z1"></i> <span data-i18n="cov.leg1">0–10 km · 0 €</span></span>
-            <span><i class="cov-dot cov-dot--z2"></i> <span data-i18n="cov.leg2">10–40 km · +25 €</span></span>
-            <span><i class="cov-dot cov-dot--z3"></i> <span data-i18n="cov.leg3">40–80 km · +45 €</span></span>
+            <span><i class="cov-dot cov-dot--z1" aria-hidden="true"></i> <span data-i18n="cov.leg1">0–10 km · 0 €</span></span>
+            <span><i class="cov-dot cov-dot--z2" aria-hidden="true"></i> <span data-i18n="cov.leg2">10–40 km · +25 €</span></span>
+            <span><i class="cov-dot cov-dot--z3" aria-hidden="true"></i> <span data-i18n="cov.leg3">40–80 km · +45 €</span></span>
           </div>
         </div>
       </div>
@@ -1459,7 +1537,8 @@
       <!-- 09-B · Right: 3 Interactive Zone Cards + Directional Breakdown -->
       <div class="cov-details">
         <div class="coverage-tabs" role="tablist" aria-label="Anfahrtszonen">
-          <button type="button" class="coverage-tab" data-region="augsburg" role="tab" aria-selected="true">
+          <button type="button" class="coverage-tab" id="cov-tab-augsburg" data-region="augsburg"
+                  role="tab" aria-selected="true" aria-controls="cov-panel-augsburg">
             <span class="cov-tab-top">
               <span class="cov-tab-zone">Zone 1</span>
               <span class="cov-tab-price cov-tab-price--free">0 €</span>
@@ -1468,7 +1547,8 @@
             <span class="cov-tab-km" data-i18n="cov.tab1.km">0 – 10 km</span>
           </button>
 
-          <button type="button" class="coverage-tab" data-region="umland" role="tab" aria-selected="false">
+          <button type="button" class="coverage-tab" id="cov-tab-umland" data-region="umland"
+                  role="tab" aria-selected="false" aria-controls="cov-panel-umland">
             <span class="cov-tab-top">
               <span class="cov-tab-zone">Zone 2</span>
               <span class="cov-tab-price">+25 €</span>
@@ -1477,7 +1557,8 @@
             <span class="cov-tab-km" data-i18n="cov.tab2.km">10 – 40 km</span>
           </button>
 
-          <button type="button" class="coverage-tab" data-region="muenchen" role="tab" aria-selected="false">
+          <button type="button" class="coverage-tab" id="cov-tab-muenchen" data-region="muenchen"
+                  role="tab" aria-selected="false" aria-controls="cov-panel-muenchen">
             <span class="cov-tab-top">
               <span class="cov-tab-zone">Zone 3</span>
               <span class="cov-tab-price">+45 €</span>
@@ -1488,7 +1569,8 @@
         </div>
 
         <!-- PANEL 1 · Augsburg (0 €) -->
-        <div class="coverage-panel active" data-panel="augsburg">
+        <div class="coverage-panel active" id="cov-panel-augsburg" data-panel="augsburg"
+             role="tabpanel" aria-labelledby="cov-tab-augsburg">
           <div class="cov-head">
             <div>
               <h4 data-i18n="cov.p1.title">Augsburg &amp; direkter Nahbereich (0 – 10 km)</h4>
@@ -1535,7 +1617,8 @@
         </div>
 
         <!-- PANEL 2 · Umland all directions (+25 €) -->
-        <div class="coverage-panel" data-panel="umland">
+        <div class="coverage-panel" id="cov-panel-umland" data-panel="umland"
+             role="tabpanel" aria-labelledby="cov-tab-umland">
           <div class="cov-head">
             <div>
               <h4 data-i18n="cov.p2.title">Umland · Alle Himmelsrichtungen (10 – 40 km)</h4>
@@ -1582,7 +1665,8 @@
         </div>
 
         <!-- PANEL 3 · Munich & Region (+45 €) -->
-        <div class="coverage-panel" data-panel="muenchen">
+        <div class="coverage-panel" id="cov-panel-muenchen" data-panel="muenchen"
+             role="tabpanel" aria-labelledby="cov-tab-muenchen">
           <div class="cov-head">
             <div>
               <h4 data-i18n="cov.p3.title">München &amp; Metropolregion (40 – 80 km)</h4>
@@ -1662,11 +1746,11 @@
 <!-- ===================================================================
      10 · CRAFT ARCHITECTURE (EQUIPMENT, CERTIFIED WATER & STANDARDS)
      =================================================================== -->
-<section class="section section--alt" id="standard">
+<section class="section section--alt" id="standard" aria-labelledby="craftHeading">
   <div class="container">
     <div class="section-head section-head--center reveal">
       <span class="eyebrow" data-i18n="craft.eyebrow">Arbeitsweise</span>
-      <h2 data-i18n="craft.title">Durchdacht vorbereitet, sauber übergeben</h2>
+      <h2 id="craftHeading" data-i18n="craft.title">Durchdacht vorbereitet, sauber übergeben</h2>
       <p class="lead" data-i18n="craft.lead">Fünf Dinge, die bei meinem Einsatz selbstverständlich dazugehören – realistisch, transparent und ohne böse Überraschungen.</p>
     </div>
 
@@ -1676,7 +1760,10 @@
       <article class="cb-card cb-card--hero">
         <div class="cb-top">
           <span class="cb-kicker" data-i18n="craft.c1k">01 · Ausrüstung</span>
-          <span class="cb-kit-pill"><span class="emj" aria-hidden="true">🧰</span> <span data-i18n="craft.c1b">Alles an Bord</span></span>
+          <span class="cb-kit-pill">
+            <svg class="ico ico--xs" aria-hidden="true"><use href="#i-toolbox"/></svg>
+            <span data-i18n="craft.c1b">Alles an Bord</span>
+          </span>
         </div>
 
         <div class="cb-tray" aria-hidden="true">
@@ -1791,9 +1878,9 @@
     <!-- Honest Scope Reminder Strip -->
     <div class="craft-strip reveal">
       <div class="craft-strip-items">
-        <span><span class="emj" aria-hidden="true">✅</span> <span data-i18n="craft.b1">Laminat &amp; Massivholz</span></span>
-        <span><span class="emj" aria-hidden="true">✅</span> <span data-i18n="craft.b2">Zertifiziertes Wasser &amp; 230V</span></span>
-        <span><span class="emj" aria-hidden="true">🚫</span> <span data-i18n="craft.b3">Kein 400V-Starkstrom · Kein Stein/Granit · Keine Kernbohrung · Kein Transport</span></span>
+        <span><svg class="ico ico--xs" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="craft.b1">Laminat &amp; Massivholz</span></span>
+        <span><svg class="ico ico--xs" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="craft.b2">Zertifiziertes Wasser &amp; 230V</span></span>
+        <span><svg class="ico ico--xs" aria-hidden="true"><use href="#i-ban"/></svg><span data-i18n="craft.b3">Kein 400V-Starkstrom · Kein Stein/Granit · Keine Kernbohrung · Kein Transport</span></span>
       </div>
       <a href="#konfigurator" class="btn btn-ghost btn-sm" data-i18n="craft.cta">Zum Auftragsrechner</a>
     </div>
@@ -1802,47 +1889,83 @@
 </section>
 
 <!-- ===================================================================
-     10-B · PROJECT GALLERY (FILTERABLE + MOBILE SWIPE + LIGHTBOX)
+     10-B · MODERN EDITORIAL BENTO GALLERY (ALBUMS, COUNTS & LIGHTBOX)
      =================================================================== -->
-<section class="section section--gallery" id="projekte">
+<section class="section section--gallery" id="projekte" aria-labelledby="galHeading">
   <div class="container">
     <div class="section-head section-head--center reveal">
       <span class="eyebrow" data-i18n="gal.eyebrow">Einblicke &amp; Projekte</span>
-      <h2 data-i18n="gal.title">Echte Montagen aus Augsburg &amp; Umgebung</h2>
-      <p class="lead" data-i18n="gal.lead">Saubere Fugen, präzise Zuschnitte und ausgerichtete Fronten – ein Auszug aus fertigen Küchen-, Arbeitsplatten- und Möbelprojekten.</p>
+      <h2 id="galHeading" data-i18n="gal.title">Echte Montagen aus Augsburg &amp; Umgebung</h2>
+      <p class="lead" data-i18n="gal.lead">Saubere Fugen, präzise Zuschnitte und ausgerichtete Fronten – ein Auszug aus fertigen Küchen-, Möbel-, Wand- und Outdoor-Projekten.</p>
     </div>
 
     <div class="gal-controls reveal">
-      <div class="filter-bar" role="group" aria-label="Projekte filtern">
+      <div class="filter-bar gal-filters" role="group" aria-label="Projekte filtern">
         <button type="button" class="filter-chip" data-gal-filter="all" aria-pressed="true">
           <svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg>
           <span data-i18n="gal.f.all">Alle</span>
+          <span class="f-num" data-gal-count="all">0</span>
         </button>
         <button type="button" class="filter-chip" data-gal-filter="kueche" aria-pressed="false">
           <svg class="ico" aria-hidden="true"><use href="#i-kitchen"/></svg>
           <span data-i18n="gal.f.kueche">Küchen</span>
-        </button>
-        <button type="button" class="filter-chip" data-gal-filter="platte" aria-pressed="false">
-          <svg class="ico" aria-hidden="true"><use href="#i-slab"/></svg>
-          <span data-i18n="gal.f.platte">Arbeitsplatten</span>
+          <span class="f-num" data-gal-count="kueche">0</span>
         </button>
         <button type="button" class="filter-chip" data-gal-filter="moebel" aria-pressed="false">
           <svg class="ico" aria-hidden="true"><use href="#i-door"/></svg>
           <span data-i18n="gal.f.moebel">PAX &amp; Möbel</span>
+          <span class="f-num" data-gal-count="moebel">0</span>
         </button>
         <button type="button" class="filter-chip" data-gal-filter="wand" aria-pressed="false">
           <svg class="ico" aria-hidden="true"><use href="#i-tv"/></svg>
-          <span data-i18n="gal.f.wand">Wand &amp; Bad</span>
+          <span data-i18n="gal.f.wand">Wand &amp; Büro</span>
+          <span class="f-num" data-gal-count="wand">0</span>
+        </button>
+        <button type="button" class="filter-chip" data-gal-filter="garten" aria-pressed="false">
+          <svg class="ico" aria-hidden="true"><use href="#i-house"/></svg>
+          <span data-i18n="gal.f.garten">Garten &amp; Outdoor</span>
+          <span class="f-num" data-gal-count="garten">0</span>
         </button>
       </div>
-      <p class="gal-hint" data-i18n="gal.swipeHint">Tippen zum Vergrößern</p>
+
+      <div class="gal-status-bar">
+        <span class="gal-count" id="galStatus" aria-live="polite" aria-atomic="true"></span>
+        <span class="gal-hint" data-i18n="gal.swipeHint">Tippen zum Vergrößern</span>
+      </div>
     </div>
 
-    <div class="gal-grid reveal" id="galleryGrid" aria-live="polite"></div>
+    <!-- Populated dynamically from App.PORTFOLIO in js/01-config.js -->
+    <div class="gal-grid is-mosaic reveal" id="galleryGrid"></div>
+
+    <!-- Mobile swipe progress bar & arrows (visible <= 680px) -->
+    <div class="gal-mob-nav" id="galMobNav" hidden>
+      <div class="gal-mob-track" aria-hidden="true"><span id="galMobBar"></span></div>
+      <div class="gal-mob-btns">
+        <span class="gal-mob-counter" id="galMobCounter" aria-live="polite" aria-atomic="true">1 / 1</span>
+        <button type="button" class="gal-mob-arrow" id="galSlidePrev" aria-label="Zurück">
+          <svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+        </button>
+        <button type="button" class="gal-mob-arrow" id="galSlideNext" aria-label="Weiter">
+          <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expand / Collapse Toggle (when > 8 projects in "Alle") -->
+    <div class="gal-more-wrap reveal" id="galMoreWrap" hidden>
+      <button type="button" class="btn btn-ghost" id="galMoreBtn" aria-expanded="false" aria-controls="galleryGrid">
+        <span id="galMoreLbl">Weitere Projekte anzeigen</span>
+        <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg>
+      </button>
+    </div>
 
     <div class="gal-cta reveal">
-      <p data-i18n="gal.ctaText">Ähnliches Projekt geplant? Schicken Sie kurz Ihren Plan oder ein Foto – Sie bekommen schnell einen klaren Festpreis.</p>
-      <a href="https://wa.me/491608194018" target="_blank" rel="noopener noreferrer" class="btn btn-ink btn-sm">
+      <div class="gal-cta-copy">
+        <strong data-i18n="gal.ctaTitle">Ähnliches Projekt geplant?</strong>
+        <p data-i18n="gal.ctaText">Schicken Sie kurz Ihren Plan oder ein Foto – Sie bekommen schnell einen klaren Festpreis vorab.</p>
+      </div>
+      <a href="https://wa.me/491608194018?text=Hallo%20Raphael%2C%20ich%20plane%20ein%20%C3%A4hnliches%20Projekt%20wie%20in%20Ihrer%20Galerie."
+         target="_blank" rel="noopener noreferrer" class="btn btn-ink btn-sm">
         <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>
         <span data-i18n="gal.ctaBtn">Eigenes Projekt anfragen</span>
       </a>
@@ -1853,11 +1976,11 @@
 <!-- ===================================================================
      11 · PROCESS TIMELINE & PRE-APPOINTMENT CHECKLIST
      =================================================================== -->
-<section class="section section--process" id="ablauf">
+<section class="section section--alt section--process" id="ablauf" aria-labelledby="procHeading">
   <div class="container">
     <div class="section-head section-head--center reveal">
       <span class="eyebrow" data-i18n="process.eyebrow">Ablauf</span>
-      <h2 data-i18n="process.title">In drei Schritten zur fertigen Montage</h2>
+      <h2 id="procHeading" data-i18n="process.title">In drei Schritten zur fertigen Montage</h2>
       <p class="lead" data-i18n="process.lead">Klar, persönlich und planbar – von Ihrer ersten Nachricht bis zur gemeinsamen Abnahme.</p>
     </div>
 
@@ -1869,7 +1992,7 @@
         </div>
         <h3 data-i18n="process1.title">Auftragsbon oder Foto senden</h3>
         <p data-i18n="process1.text">Stellen Sie oben Ihre Aufgaben zusammen oder schicken Sie einfach den IKEA-Plan bzw. Fotos per WhatsApp. Sie erhalten schnell ein klares Festpreis-Angebot.</p>
-        <div class="step-foot"><span class="emj" aria-hidden="true">💬</span> <span data-i18n="process1.foot">Verbindlicher Festpreis vorab</span></div>
+        <div class="step-foot"><svg class="ico ico--xs" aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="process1.foot">Verbindlicher Festpreis vorab</span></div>
       </article>
 
       <article class="step">
@@ -1879,7 +2002,7 @@
         </div>
         <h3 data-i18n="process2.title">Saubere Montage vor Ort</h3>
         <p data-i18n="process2.text">Ich komme pünktlich mit komplettem Profi-Werkzeug, bohre staubarm mit Absaugung, justiere alle Türen &amp; Auszüge und prüfe Wasseranschlüsse auf Dichtheit.</p>
-        <div class="step-foot"><span class="emj" aria-hidden="true">🛠️</span> <span data-i18n="process2.foot">1:1 persönlich vom Gründer</span></div>
+        <div class="step-foot"><svg class="ico ico--xs" aria-hidden="true"><use href="#i-tool"/></svg><span data-i18n="process2.foot">1:1 persönlich vom Gründer</span></div>
       </article>
 
       <article class="step">
@@ -1889,40 +2012,43 @@
         </div>
         <h3 data-i18n="process3.title">Abnahme &amp; Rechnung</h3>
         <p data-i18n="process3.text">Wir prüfen gemeinsam alle Türen, Auszüge und Anschlüsse. Erst wenn alles sitzt, erhalten Sie Ihre ordentliche Rechnung (§ 35a EStG) – ohne Anzahlung.</p>
-        <div class="step-foot"><span class="emj" aria-hidden="true">🧾</span> <span data-i18n="process3.foot">Kostenlose Nachjustierung bei Bedarf</span></div>
+        <div class="step-foot"><svg class="ico ico--xs" aria-hidden="true"><use href="#i-receipt"/></svg><span data-i18n="process3.foot">Kostenlose Nachjustierung bei Bedarf</span></div>
       </article>
     </div>
 
     <!-- Interactive Pre-Appointment Preparation Checklist -->
     <div class="prep-card reveal">
       <div class="prep-head">
-        <h4><span class="emj" aria-hidden="true">📋</span> <span data-i18n="prep.title">Kurz-Check vor dem Termin (optional abhaken)</span></h4>
-        <span class="prep-progress" id="prepProgress">0 / 4 bereit</span>
+        <h4 id="prepTitle">
+          <svg class="ico ico--sm" aria-hidden="true"><use href="#i-clipboard"/></svg>
+          <span data-i18n="prep.title">Kurz-Check vor dem Termin (optional abhaken)</span>
+        </h4>
+        <span class="prep-progress" id="prepProgress" aria-live="polite" aria-atomic="true">0 / 4 bereit</span>
       </div>
-      <div class="prep-grid" id="prepGrid">
+      <div class="prep-grid" id="prepGrid" role="group" aria-labelledby="prepTitle">
         <button type="button" class="prep-item" aria-pressed="false">
-          <span class="prep-box"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>
+          <span class="prep-box" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
           <span>
             <strong data-i18n="prep.i1t">Freie Arbeitsfläche</strong>
             <small data-i18n="prep.i1d">Raum zugänglich &amp; Platz zum Auslegen der Pakete.</small>
           </span>
         </button>
         <button type="button" class="prep-item" aria-pressed="false">
-          <span class="prep-box"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>
+          <span class="prep-box" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
           <span>
             <strong data-i18n="prep.i2t">230V Strom &amp; Licht</strong>
             <small data-i18n="prep.i2d">Steckdose für Säge, Sauger &amp; Ladegerät vorhanden.</small>
           </span>
         </button>
         <button type="button" class="prep-item" aria-pressed="false">
-          <span class="prep-box"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>
+          <span class="prep-box" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
           <span>
             <strong data-i18n="prep.i3t">Pakete &amp; Plan da</strong>
             <small data-i18n="prep.i3d">Lieferung komplett im Raum (IKEA-Plan griffbereit).</small>
           </span>
         </button>
         <button type="button" class="prep-item" aria-pressed="false">
-          <span class="prep-box"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>
+          <span class="prep-box" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
           <span>
             <strong data-i18n="prep.i4t">Eckventile erreichbar</strong>
             <small data-i18n="prep.i4d">Bei Wasseranschluss: Eckventile &amp; Abfluss frei.</small>
@@ -1934,17 +2060,15 @@
   </div>
 </section>
 
-  <!-- [QUARTER 4 GOES DIRECTLY BELOW THIS LINE] -->
-
-  <!-- ===================================================================
+<!-- ===================================================================
      12 · QUALITY PROMISES & LIVE § 35a EStG TAX CALCULATOR
      =================================================================== -->
-<section class="section section--alt section--quality" id="qualitaet">
+<section class="section section--quality" id="qualitaet" aria-labelledby="qualHeading">
   <div class="container">
     <div class="section-head section-head--center reveal">
       <span class="eyebrow" data-i18n="qual.eyebrow">Qualitätsversprechen</span>
-      <h2 data-i18n="qual.title">Worauf Sie sich verlassen können</h2>
-      <p class="lead" data-i18n="qual.lead">Keine erfundenen Bewertungszahlen – sondern vier verbindliche Zusagen und echte Steuerersparnis auf jeder Rechnung.</p>
+      <h2 id="qualHeading" data-i18n="qual.title">Worauf Sie sich verlassen können</h2>
+      <p class="lead" data-i18n="qual.lead">Vier verbindliche Zusagen und echte Steuerersparnis auf jeder Rechnung – ergänzt durch verifizierte Kundenstimmen auf MyHammer &amp; CHECK24.</p>
     </div>
 
     <div class="qual-arch reveal">
@@ -1954,7 +2078,7 @@
         <div class="quality-card">
           <div class="quality-top">
             <div class="quality-num"><span class="counter" data-target="100">0</span><span class="unit">%</span></div>
-            <span class="quality-ico emj" aria-hidden="true">🤝</span>
+            <span class="quality-ico" aria-hidden="true"><svg class="ico"><use href="#i-verified"/></svg></span>
           </div>
           <h4 data-i18n="qual1.title">Festpreis vorab</h4>
           <p data-i18n="qual1.text">Angebot = Endpreis. Keine Nachforderungen bei korrekt beschriebener Leistung.</p>
@@ -1963,7 +2087,7 @@
         <div class="quality-card quality-card--trust">
           <div class="quality-top">
             <div class="quality-num"><span class="counter" data-target="0">0</span><span class="unit">€</span></div>
-            <span class="quality-ico emj" aria-hidden="true">🛡️</span>
+            <span class="quality-ico" aria-hidden="true"><svg class="ico"><use href="#i-shield"/></svg></span>
           </div>
           <h4 data-i18n="qual2.title">Keine Vorkasse</h4>
           <p data-i18n="qual2.text">Rechnung erst nach gemeinsamer Abnahme. Keine Anzahlung, kein Risiko.</p>
@@ -1972,7 +2096,7 @@
         <div class="quality-card quality-card--trust">
           <div class="quality-top">
             <div class="quality-num"><span class="counter" data-target="24">0</span><span class="unit">h</span></div>
-            <span class="quality-ico emj" aria-hidden="true">⚡</span>
+            <span class="quality-ico" aria-hidden="true"><svg class="ico"><use href="#i-bolt"/></svg></span>
           </div>
           <h4 data-i18n="qual3.title">Schnelle Antwort</h4>
           <p data-i18n="qual3.text">In der Regel melde ich mich am selben Tag mit einem konkreten Vorschlag.</p>
@@ -1981,7 +2105,7 @@
         <div class="quality-card">
           <div class="quality-top">
             <div class="quality-num"><span class="counter" data-target="1">0</span><span class="unit">:1</span></div>
-            <span class="quality-ico emj" aria-hidden="true">👷</span>
+            <span class="quality-ico" aria-hidden="true"><svg class="ico"><use href="#i-tool"/></svg></span>
           </div>
           <h4 data-i18n="qual4.title">Ein Ansprechpartner</h4>
           <p data-i18n="qual4.text">Von Ihrer WhatsApp-Nachricht bis zur fertigen Montage – kein Callcenter.</p>
@@ -1993,7 +2117,7 @@
         <div>
           <div class="tax-head">
             <span class="tax-pill">§ 35a EStG · Steuer-Tipp</span>
-            <span class="emj" aria-hidden="true">💶</span>
+            <svg class="ico" aria-hidden="true"><use href="#i-receipt"/></svg>
           </div>
           <h3 class="tax-title" data-i18n="tax.title">20 % direkt über die Steuer zurück</h3>
           <p data-i18n="tax.text">Als Privatperson können Sie 20 % der Arbeits- &amp; Anfahrtskosten von der Einkommensteuer absetzen – ganz einfach mit meiner ordentlichen Rechnung per Überweisung.</p>
@@ -2001,25 +2125,26 @@
 
         <div class="tax-calc-box">
           <div class="tax-row">
-            <span data-i18n="tax.inputLbl">Beispiel-Auftrag (Arbeit + Anfahrt)</span>
-            <strong id="taxAmountVal">500 €</strong>
+            <label for="taxRange" data-i18n="tax.inputLbl">Beispiel-Auftrag (Arbeit + Anfahrt)</label>
+            <strong id="taxAmountVal" aria-live="polite" aria-atomic="true">500 €</strong>
           </div>
-          <input type="range" class="range" id="taxRange" min="100" max="2500" step="50" value="500" aria-label="Auftragswert für Steuervorteil" />
+          <input type="range" class="range" id="taxRange" min="100" max="2500" step="50" value="500"
+                 aria-describedby="taxSaveVal taxEffVal" />
           <div class="tax-presets" role="group" aria-label="Beispielbeträge">
-            <button type="button" class="tax-preset" data-tax-val="250">250 €</button>
-            <button type="button" class="tax-preset active" data-tax-val="500">500 €</button>
-            <button type="button" class="tax-preset" data-tax-val="900">900 €</button>
-            <button type="button" class="tax-preset" data-tax-val="1500">1.500 €</button>
+            <button type="button" class="tax-preset" data-tax-val="250" aria-pressed="false">250 €</button>
+            <button type="button" class="tax-preset active" data-tax-val="500" aria-pressed="true">500 €</button>
+            <button type="button" class="tax-preset" data-tax-val="900" aria-pressed="false">900 €</button>
+            <button type="button" class="tax-preset" data-tax-val="1500" aria-pressed="false">1.500 €</button>
           </div>
 
           <div class="tax-result">
             <div>
               <small data-i18n="tax.resLbl">Möglicher Steuervorteil (20 %)</small>
-              <strong id="taxSaveVal">100 €</strong>
+              <strong id="taxSaveVal" aria-live="polite" aria-atomic="true">100 €</strong>
             </div>
             <div class="tax-eff">
               <span data-i18n="tax.effLbl">Effektiv nur ca.</span>
-              <strong id="taxEffVal">400 €</strong>
+              <strong id="taxEffVal" aria-live="polite" aria-atomic="true">400 €</strong>
             </div>
           </div>
         </div>
@@ -2034,11 +2159,11 @@
 <!-- ===================================================================
      12-B · VERIFIED PROFILES, REVIEWS & LEAVE-A-REVIEW HUB
      =================================================================== -->
-<section class="section section--reviews" id="bewertungen">
+<section class="section section--alt section--reviews" id="bewertungen" aria-labelledby="revHeading">
   <div class="container">
     <div class="section-head section-head--center reveal">
       <span class="eyebrow" data-i18n="rev.eyebrow">Kundenstimmen &amp; Profile</span>
-      <h2 data-i18n="rev.title">Unabhängig bewertet auf MyHammer &amp; CHECK24</h2>
+      <h2 id="revHeading" data-i18n="rev.title">Unabhängig bewertet auf MyHammer &amp; CHECK24</h2>
       <p class="lead" data-i18n="rev.lead">Alle öffentlichen Kundenbewertungen finden Sie direkt auf meinen verifizierten Handwerkerprofilen – transparent und ohne Selbstzensur.</p>
     </div>
 
@@ -2115,7 +2240,8 @@
           <svg class="ico" aria-hidden="true"><use href="#i-star"/></svg>
           <span data-i18n="rev.btnC24">Auf CHECK24 bewerten</span>
         </a>
-        <a href="https://wa.me/491608194018?text=Hallo%20Raphael%2C%20kurzes%20Feedback%20zu%20unserer%20Montage%3A%20" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+        <a href="https://wa.me/491608194018?text=Hallo%20Raphael%2C%20kurzes%20Feedback%20zu%20unserer%20Montage%3A%20"
+           target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
           <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>
           <span data-i18n="rev.btnWa">Direkt-Feedback</span>
         </a>
@@ -2128,7 +2254,7 @@
 <!-- ===================================================================
      13 · FAQ HUB (SEARCH, FILTER TABS & ACCORDION)
      =================================================================== -->
-<section class="section section--faq" id="faq">
+<section class="section section--faq" id="faq" aria-labelledby="faqHeading">
   <div class="container">
     <div class="faq-layout">
 
@@ -2136,7 +2262,7 @@
       <div class="faq-intro reveal">
         <div class="section-head">
           <span class="eyebrow" data-i18n="faq.eyebrow">Häufige Fragen</span>
-          <h2 data-i18n="faq.title">Klare Antworten vor dem Start</h2>
+          <h2 id="faqHeading" data-i18n="faq.title">Klare Antworten vor dem Start</h2>
           <p class="lead" data-i18n="faq.lead">Alles zu Festpreis, Arbeitsplatten, zertifiziertem Wasseranschluss, IKEA-Systemen und Rechnung – ohne Kleingedrucktes.</p>
         </div>
       </div>
@@ -2153,12 +2279,13 @@
           </div>
           <p data-i18n="faq.cardText">Schicken Sie mir kurz ein Foto vom Raum, vom Möbelstück oder Ihren IKEA-Plan – ich sage Ihnen direkt, was möglich ist und was es kostet.</p>
           <div class="faq-concierge-actions">
-            <a href="https://wa.me/491608194018" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm btn-full">
+            <a href="https://wa.me/491608194018?text=Hallo%20Raphael%2C%20ich%20habe%20eine%20kurze%20Frage%20vorab%3A%20"
+               target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm btn-full">
               <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>
               <span data-i18n="faq.cardWa">Kurz per WhatsApp fragen</span>
             </a>
             <a href="#konfigurator" class="btn btn-ghost btn-sm btn-full">
-              <span class="emj" aria-hidden="true">🛒</span>
+              <svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg>
               <span data-i18n="faq.cardCalc">Zum Auftragsrechner</span>
             </a>
           </div>
@@ -2174,7 +2301,10 @@
 
         <div class="faq-search">
           <svg class="ico search-ico" aria-hidden="true"><use href="#i-search"/></svg>
-          <input type="search" id="faqSearch" placeholder="Stichwort suchen … (z. B. Arbeitsplatte, Wasser, VÅGLIG, Steuer, Abbau)" aria-label="FAQ durchsuchen" data-i18n-ph="faq.search" />
+          <input type="search" id="faqSearch" autocomplete="off" spellcheck="false"
+                 enterkeyhint="search" maxlength="100"
+                 placeholder="Stichwort suchen … (z. B. Arbeitsplatte, Wasser, VÅGLIG, Steuer, Abbau)"
+                 aria-label="FAQ durchsuchen" data-i18n-ph="faq.search" />
           <button type="button" class="faq-clear" id="faqClear" aria-label="Suche leeren">
             <svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>
           </button>
@@ -2210,7 +2340,7 @@
         </div>
 
         <div class="faq-meta-bar">
-          <span id="faqCount" aria-live="polite">10 Antworten</span>
+          <span id="faqCount" aria-live="polite" aria-atomic="true">10 Antworten</span>
           <button type="button" class="faq-toggle-all" id="faqToggleAll" data-expanded="false" data-i18n="faq.expandAll">Alle öffnen</button>
         </div>
 
@@ -2218,7 +2348,7 @@
 
           <!-- 01 · Preise & Anfahrt -->
           <div class="faq-item open" data-cat="preise" data-keywords="festpreis preis kosten angebot meterpreis stundenlohn anfahrt augsburg umland münchen mindestauftrag">
-            <button class="faq-q" type="button" aria-expanded="true">
+            <button class="faq-q" id="faq-q-1" type="button" aria-expanded="true" aria-controls="faq-a-1">
               <span class="faq-num">01</span>
               <span class="faq-q-body">
                 <span class="faq-cat-pill" data-i18n="faq.cat.preise">Preise &amp; Rechnung</span>
@@ -2226,10 +2356,10 @@
               </span>
               <span class="fi" aria-hidden="true"><svg class="ico"><use href="#i-chev"/></svg></span>
             </button>
-            <div class="faq-a">
+            <div class="faq-a" id="faq-a-1" role="region" aria-labelledby="faq-q-1">
               <div>
                 <div class="faq-a-inner">
-                  <p data-i18n="faq.a1">Komplette Küchen rechne ich transparent nach Laufmetern (<strong>200 € / lfm</strong>), Möbel &amp; Wandmontagen nach klarem Richtwert (<strong>95 € / Std.</strong>, Reparatur <strong>75 € / Std.</strong>, reiner Abbau <strong>85 € / Std.</strong>; Mindestauftrag 95 €). Nach Ihrem Auftragsbon oder Foto erhalten Sie einen <strong>verbindlichen Festpreis vorab</strong>. Die Anfahrt (Hin- &amp; Rückfahrt) beträgt in <strong>Augsburg 0 €</strong>, im <strong>Umland (15–45 km) +25 €</strong> und in <strong>München &amp; Region +45 €</strong>.</p>
+                  <p data-i18n="faq.a1">Komplette Küchen rechne ich transparent nach Laufmetern (<strong>200 € / lfm</strong>), Möbel &amp; Wandmontagen nach klarem Richtwert (<strong>95 € / Std.</strong>, Reparatur <strong>75 € / Std.</strong>, reiner Abbau <strong>85 € / Std.</strong>; Mindestauftrag 95 €). Nach Ihrem Auftragsbon oder Foto erhalten Sie einen <strong>verbindlichen Festpreis vorab</strong>. Die Anfahrt (Hin- &amp; Rückfahrt) beträgt in <strong>Augsburg 0 €</strong>, im <strong>Umland (10–40 km) +25 €</strong> und in <strong>München &amp; Region +45 €</strong>.</p>
                   <a href="#konfigurator" class="faq-a-action">
                     <span data-i18n="faq.a1Link">Jetzt im Auftragsrechner zusammenstellen</span>
                     <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg>
@@ -2239,9 +2369,9 @@
             </div>
           </div>
 
-          <!-- 02 · Zahlung & Steuer § 35a (synced to 100% cashless policy) -->
+          <!-- 02 · Zahlung & Steuer § 35a -->
           <div class="faq-item" data-cat="preise" data-keywords="zahlung bezahlen rechnung vorkasse überweisung kreditkarte paypal bargeldlos steuer 35a handwerkerleistung absetzbar">
-            <button class="faq-q" type="button" aria-expanded="false">
+            <button class="faq-q" id="faq-q-2" type="button" aria-expanded="false" aria-controls="faq-a-2">
               <span class="faq-num">02</span>
               <span class="faq-q-body">
                 <span class="faq-cat-pill" data-i18n="faq.cat.preise">Preise &amp; Rechnung</span>
@@ -2249,7 +2379,7 @@
               </span>
               <span class="fi" aria-hidden="true"><svg class="ico"><use href="#i-chev"/></svg></span>
             </button>
-            <div class="faq-a">
+            <div class="faq-a" id="faq-a-2" role="region" aria-labelledby="faq-q-2">
               <div>
                 <div class="faq-a-inner">
                   <p data-i18n="faq.a2">Bezahlt wird <strong>erst nach gemeinsamer Abnahme</strong> – keine Vorkasse, keine Anzahlung. Sie erhalten eine ordentliche Rechnung und zahlen bequem <strong>bargeldlos per Überweisung, Kreditkarte oder PayPal</strong> (keine Barzahlung).</p>
@@ -2261,7 +2391,7 @@
 
           <!-- 03 · Werkzeug, Dübel & Rigips/Altbau -->
           <div class="faq-item" data-cat="preise" data-keywords="dübel wandbefestigung werkzeug schrauben rigips trockenbau altbau beton inklusive preis">
-            <button class="faq-q" type="button" aria-expanded="false">
+            <button class="faq-q" id="faq-q-3" type="button" aria-expanded="false" aria-controls="faq-a-3">
               <span class="faq-num">03</span>
               <span class="faq-q-body">
                 <span class="faq-cat-pill" data-i18n="faq.cat.preise">Preise &amp; Rechnung</span>
@@ -2269,7 +2399,7 @@
               </span>
               <span class="fi" aria-hidden="true"><svg class="ico"><use href="#i-chev"/></svg></span>
             </button>
-            <div class="faq-a">
+            <div class="faq-a" id="faq-a-3" role="region" aria-labelledby="faq-q-3">
               <div>
                 <div class="faq-a-inner">
                   <p data-i18n="faq.a3">Ja. Ich bringe mein komplettes Profi-Werkzeug, Leitungssucher, Laser und Marken-Dübel für Beton &amp; Ziegel mit. Die sichere Wandverankerung bei PAX, Hängeschränken und TV-Halterungen ist direkt dabei. Nur bei Rigips/Trockenbau-Hohlraumdübeln (bei Hängeschränken +15 € Pauschale) oder sehr bröckeligem Altbau-Putz stimmen wir das Spezialmaterial vorab transparent ab.</p>
@@ -2280,7 +2410,7 @@
 
           <!-- 04 · Marken & IKEA-Spezialitäten -->
           <div class="faq-item" data-cat="montage" data-keywords="ikea pax metod bestå malm kallax vaglig geschirrspüler nobilia nolte xxxlutz segmüller marken möbel">
-            <button class="faq-q" type="button" aria-expanded="false">
+            <button class="faq-q" id="faq-q-4" type="button" aria-expanded="false" aria-controls="faq-a-4">
               <span class="faq-num">04</span>
               <span class="faq-q-body">
                 <span class="faq-cat-pill" data-i18n="faq.cat.montage">Küche &amp; Montage</span>
@@ -2288,7 +2418,7 @@
               </span>
               <span class="fi" aria-hidden="true"><svg class="ico"><use href="#i-chev"/></svg></span>
             </button>
-            <div class="faq-a">
+            <div class="faq-a" id="faq-a-4" role="region" aria-labelledby="faq-q-4">
               <div>
                 <div class="faq-a-inner">
                   <p data-i18n="faq.a4">Herstellerunabhängig: <strong>IKEA</strong> (METOD, PAX inkl. Schiebetüren &amp; Stehend-Aufbau, BESTÅ, PLATSA, MALM, HEMNES), Küchen von <strong>Nobilia, Nolte, Pino</strong> sowie Möbel von <strong>XXXLutz, Segmüller, Höffner, Home24 &amp; Westwing</strong>. Auch knifflige Kombinationen wie ein <strong>Fremd-Geschirrspüler in IKEA METOD (VÅGLIG / Gleitscharnier)</strong> oder ungebohrte IKEA-Griffe setze ich sauber um.</p>
@@ -2299,7 +2429,7 @@
 
           <!-- 05 · Arbeitsplatten, Wasser & klare Grenzen -->
           <div class="faq-item" data-cat="montage" data-keywords="küche arbeitsplatte ausschnitt fensterbank bora spüle armatur boiler wasser zertifiziert starkstrom 400v granit stein kernbohrung">
-            <button class="faq-q" type="button" aria-expanded="false">
+            <button class="faq-q" id="faq-q-5" type="button" aria-expanded="false" aria-controls="faq-a-5">
               <span class="faq-num">05</span>
               <span class="faq-q-body">
                 <span class="faq-cat-pill" data-i18n="faq.cat.montage">Küche &amp; Montage</span>
@@ -2307,7 +2437,7 @@
               </span>
               <span class="fi" aria-hidden="true"><svg class="ico"><use href="#i-chev"/></svg></span>
             </button>
-            <div class="faq-a">
+            <div class="faq-a" id="faq-a-5" role="region" aria-labelledby="faq-q-5">
               <div>
                 <div class="faq-a-inner">
                   <p data-i18n="faq.a5">Ja – ich übernehme den Zuschnitt von <strong>Laminat- &amp; Massivholzplatten</strong> (Alt → Neu, Fensterbank-Einlauf, Ausklinkungen, Spüle, Kochfeld, Bora, 35 mm Hahnloch), den <strong>zertifizierten Wasseranschluss mit Dichtheitstest</strong> (Spüle, Armatur, Niederdruck-Boiler, Siphon, Geschirrspüler, Waschmaschine) sowie <strong>steckerfertige 230V-Geräte</strong>.</p>
@@ -2323,7 +2453,7 @@
 
           <!-- 06 · Sauberkeit & Verpackung -->
           <div class="faq-item" data-cat="montage" data-keywords="staub staubarm sauger sauber besenrein verpackung karton entsorgung 90 abbau transport">
-            <button class="faq-q" type="button" aria-expanded="false">
+            <button class="faq-q" id="faq-q-6" type="button" aria-expanded="false" aria-controls="faq-a-6">
               <span class="faq-num">06</span>
               <span class="faq-q-body">
                 <span class="faq-cat-pill" data-i18n="faq.cat.montage">Küche &amp; Montage</span>
@@ -2331,7 +2461,7 @@
               </span>
               <span class="fi" aria-hidden="true"><svg class="ico"><use href="#i-chev"/></svg></span>
             </button>
-            <div class="faq-a">
+            <div class="faq-a" id="faq-a-6" role="region" aria-labelledby="faq-q-6">
               <div>
                 <div class="faq-a-inner">
                   <p data-i18n="faq.a6">Beim Bohren und Sägen arbeite ich mit <strong>direkter Staubabsaugung (staubarm)</strong> und übergebe Ihren Raum besenrein. Alle Kartonagen falte ich ordentlich zusammen. Auf Wunsch können Sie die <strong>Verpackungs- &amp; Kartonentsorgung (+90 €)</strong> direkt im Auftragsrechner dazubuchen. <strong>Hinweis:</strong> Reiner Möbel-/Küchen-Abbau (85 € / Std.) erfolgt immer ohne Altmöbel-Abfuhr und ohne Umzugstransport.</p>
@@ -2342,7 +2472,7 @@
 
           <!-- 07 · Termin & Samstag -->
           <div class="faq-item" data-cat="ablauf" data-keywords="termin schnell wartezeit samstag wochenende abend uhrzeit 60">
-            <button class="faq-q" type="button" aria-expanded="false">
+            <button class="faq-q" id="faq-q-7" type="button" aria-expanded="false" aria-controls="faq-a-7">
               <span class="faq-num">07</span>
               <span class="faq-q-body">
                 <span class="faq-cat-pill" data-i18n="faq.cat.ablauf">Termin &amp; Ablauf</span>
@@ -2350,7 +2480,7 @@
               </span>
               <span class="fi" aria-hidden="true"><svg class="ico"><use href="#i-chev"/></svg></span>
             </button>
-            <div class="faq-a">
+            <div class="faq-a" id="faq-a-7" role="region" aria-labelledby="faq-q-7">
               <div>
                 <div class="faq-a-inner">
                   <p data-i18n="faq.a7">Sie erhalten meist innerhalb von 24 Stunden ein Angebot mit konkreten Terminvorschlägen – kleinere Montagen klappen in Augsburg oft noch <strong>in derselben Woche</strong>. Regulär montiere ich Mo–Fr von 18:00 bis 20:00 Uhr; <strong>Samstagstermine</strong> sind auf Wunsch mit Wochenend-Pauschale (<strong>+60 €</strong>) möglich.</p>
@@ -2361,7 +2491,7 @@
 
           <!-- 08 · Vorbereitung & Verspätung -->
           <div class="faq-item" data-cat="ablauf" data-keywords="vorbereitung parken strom verspätung lieferung verschieben storno">
-            <button class="faq-q" type="button" aria-expanded="false">
+            <button class="faq-q" id="faq-q-8" type="button" aria-expanded="false" aria-controls="faq-a-8">
               <span class="faq-num">08</span>
               <span class="faq-q-body">
                 <span class="faq-cat-pill" data-i18n="faq.cat.ablauf">Termin &amp; Ablauf</span>
@@ -2369,7 +2499,7 @@
               </span>
               <span class="fi" aria-hidden="true"><svg class="ico"><use href="#i-chev"/></svg></span>
             </button>
-            <div class="faq-a">
+            <div class="faq-a" id="faq-a-8" role="region" aria-labelledby="faq-q-8">
               <div>
                 <div class="faq-a-inner">
                   <p data-i18n="faq.a8">Bitte sorgen Sie für freien Zugang, ausreichend Fläche zum Auslegen der Pakete, eine 230V-Steckdose und idealerweise eine Parkmöglichkeit in der Nähe. <strong>Lieferung verzögert sich?</strong> Kein Problem – bis 24 Stunden vor dem Termin verschieben wir kostenlos auf ein neues Datum.</p>
@@ -2380,7 +2510,7 @@
 
           <!-- 09 · Fehlteile / Transportschaden -->
           <div class="faq-item" data-cat="garantie" data-keywords="teil fehlt beschädigt hersteller reklamation ikea spedition schaden">
-            <button class="faq-q" type="button" aria-expanded="false">
+            <button class="faq-q" id="faq-q-9" type="button" aria-expanded="false" aria-controls="faq-a-9">
               <span class="faq-num">09</span>
               <span class="faq-q-body">
                 <span class="faq-cat-pill" data-i18n="faq.cat.garantie">Sicherheit &amp; Garantie</span>
@@ -2388,7 +2518,7 @@
               </span>
               <span class="fi" aria-hidden="true"><svg class="ico"><use href="#i-chev"/></svg></span>
             </button>
-            <div class="faq-a">
+            <div class="faq-a" id="faq-a-9" role="region" aria-labelledby="faq-q-9">
               <div>
                 <div class="faq-a-inner">
                   <p data-i18n="faq.a9">Ich dokumentiere den Mangel sofort per Foto für Ihre Reklamation beim Händler und baue alles auf, was ohne das Fehlteil sicher möglich ist. Sobald das Ersatzteil geliefert wurde, vereinbaren wir unkompliziert einen kurzen Nachtermin zur Fertigstellung.</p>
@@ -2399,7 +2529,7 @@
 
           <!-- 10 · Abnahme & Nachbesserung -->
           <div class="faq-item" data-cat="garantie" data-keywords="beanstandung garantie nachbesserung nachjustieren tür klemmt schublade">
-            <button class="faq-q" type="button" aria-expanded="false">
+            <button class="faq-q" id="faq-q-10" type="button" aria-expanded="false" aria-controls="faq-a-10">
               <span class="faq-num">10</span>
               <span class="faq-q-body">
                 <span class="faq-cat-pill" data-i18n="faq.cat.garantie">Sicherheit &amp; Garantie</span>
@@ -2407,7 +2537,7 @@
               </span>
               <span class="fi" aria-hidden="true"><svg class="ico"><use href="#i-chev"/></svg></span>
             </button>
-            <div class="faq-a">
+            <div class="faq-a" id="faq-a-10" role="region" aria-labelledby="faq-q-10">
               <div>
                 <div class="faq-a-inner">
                   <p data-i18n="faq.a10">Am Ende prüfen wir gemeinsam alle Türen, Auszüge, Befestigungen und Wasseranschlüsse. Sollte sich danach bei meiner Montageleistung noch etwas setzen oder klemmen, komme ich <strong>kostenlos nach und justiere nach</strong>. Die Gewährleistung gilt für die Montageleistung, nicht für Material- oder Herstellerfehler.</p>
@@ -2436,21 +2566,22 @@
 <!-- ===================================================================
      14 · CLOSING CONVERSION BANNER (CTA)
      =================================================================== -->
-<section class="section section--cta" style="padding-top: 0;">
+<section class="section section--cta" style="padding-top: 0;" aria-labelledby="ctaHeading">
   <div class="container">
     <div class="cta-block reveal">
       <div class="cta-kicker">
         <span class="cta-kicker-dot" aria-hidden="true"></span>
         <span data-i18n="cta.kicker">Augsburg · Umland · München · Termine frei</span>
       </div>
-      <h2 data-i18n="cta.title">Bereit für eine Montage, die sitzt?</h2>
+      <h2 id="ctaHeading" data-i18n="cta.title">Bereit für eine Montage, die sitzt?</h2>
       <p data-i18n="cta.text">Stellen Sie Ihre Aufgaben wie auf einer Einkaufsliste zusammen oder schicken Sie einfach Ihren IKEA-Plan per WhatsApp – schnell, fair und ohne Vorkasse.</p>
       <div class="cta-actions">
         <a href="#konfigurator" class="btn btn-primary btn-magnetic">
-          <span class="emj" aria-hidden="true">🛒</span>
+          <svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg>
           <span data-i18n="cta.btn1">Auftragsbon zusammenstellen</span>
         </a>
-        <a href="https://wa.me/491608194018" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+        <a href="https://wa.me/491608194018?text=Hallo%20Raphael%2C%20ich%20m%C3%B6chte%20meinen%20Plan%20f%C3%BCr%20ein%20Festpreis-Angebot%20senden."
+           target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
           <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>
           <span data-i18n="cta.btn2">Plan per WhatsApp senden</span>
         </a>
@@ -2460,10 +2591,10 @@
         </a>
       </div>
       <div class="cta-trust-row">
-        <span>✓ <span data-i18n="cta.t1">Festpreis vorab</span></span>
-        <span>✓ <span data-i18n="cta.t2">Keine Vorkasse</span></span>
-        <span>✓ <span data-i18n="cta.t3">Rechnung (§ 35a EStG)</span></span>
-        <span>✓ <span data-i18n="cta.t4">Direkt mit Raphael</span></span>
+        <span><svg class="ico ico--xs" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="cta.t1">Festpreis vorab</span></span>
+        <span><svg class="ico ico--xs" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="cta.t2">Keine Vorkasse</span></span>
+        <span><svg class="ico ico--xs" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="cta.t3">Rechnung (§ 35a EStG)</span></span>
+        <span><svg class="ico ico--xs" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="cta.t4">Direkt mit Raphael</span></span>
       </div>
     </div>
   </div>
@@ -2481,7 +2612,7 @@
     <div class="container">
       <div class="f-brands-head">
         <span class="f-brands-kicker">
-          <span class="emj" aria-hidden="true">🏷️</span>
+          <svg class="ico ico--xs" aria-hidden="true"><use href="#i-tag"/></svg>
           <span data-i18n="footer.brandsKicker">Herstellerunabhängige Montage · Erfahrung mit allen gängigen Marken</span>
         </span>
         <span class="f-brands-count" data-i18n="footer.brandsCount">25+ Möbel- &amp; Küchensysteme</span>
@@ -2576,12 +2707,12 @@
         <div class="f-card-head">
           <div class="footer-brand">
             <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
-              <rect width="48" height="48" rx="13" fill="url(#rmGrad)"/>
-              <g stroke="#F6F4EF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
-                <path d="M11 12 V36"/>
-                <path d="M11 12 H17.5 Q21.5 12 21.5 17 Q21.5 21.5 17.5 21.5 H11"/>
-                <path d="M17.5 21.5 L21.5 36"/>
-                <path d="M26.5 36 V12 L32.5 25 L38.5 12 V36"/>
+              <rect width="48" height="48" rx="13" fill="url(#rmGrad)" />
+              <g stroke="var(--accent-on)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <path d="M11 12 V36" />
+                <path d="M11 12 H17.5 Q21.5 12 21.5 17 Q21.5 21.5 17.5 21.5 H11" />
+                <path d="M17.5 21.5 L21.5 36" />
+                <path d="M26.5 36 V12 L32.5 25 L38.5 12 V36" />
               </g>
             </svg>
             <span class="brand-text">
@@ -2589,7 +2720,7 @@
               <span class="brand-sub">Möbelmontage</span>
             </span>
           </div>
-          <span class="f-status" id="footerLiveStatus">
+          <span class="f-status" id="footerLiveStatus" aria-live="polite">
             <span class="f-status-dot" aria-hidden="true"></span>
             <span id="footerLiveLabel" data-i18n="footer.statusOpen">Jetzt erreichbar</span>
           </span>
@@ -2600,23 +2731,29 @@
         <div class="f-pay-box">
           <div class="f-pay-top">
             <span class="f-pay-title" data-i18n="footer.payTitle">Bezahlung nach Abnahme</span>
-            <span class="f-no-cash" data-i18n="footer.noCash">🚫 Keine Barzahlung</span>
+            <span class="f-no-cash">
+              <svg class="ico ico--xs" aria-hidden="true"><use href="#i-ban"/></svg>
+              <span data-i18n="footer.noCash">Keine Barzahlung</span>
+            </span>
           </div>
           <div class="f-pay-badges" aria-label="Akzeptierte Zahlungsarten: Rechnung, Kreditkarte, PayPal">
             <span class="f-pay-badge">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 3h16v18l-3-2-3 2-2-2-2 2-3-2-3 2V3z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true" focusable="false"><path d="M4 3h16v18l-3-2-3 2-2-2-2 2-3-2-3 2V3z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
               <span data-i18n="footer.payBill">Rechnung (Überweisung)</span>
             </span>
             <span class="f-pay-badge">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></svg>
               <span data-i18n="footer.payCard">Kreditkarte</span>
             </span>
             <span class="f-pay-badge">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 19 9.5 5h6a4 4 0 0 1 0 8h-3.5l-1 6H7z"/><path d="M11 19l1.2-7h3.3a3.5 3.5 0 0 1 0 7H11z"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true" focusable="false"><path d="M7 19 9.5 5h6a4 4 0 0 1 0 8h-3.5l-1 6H7z"/><path d="M11 19l1.2-7h3.3a3.5 3.5 0 0 1 0 7H11z"/></svg>
               <span>PayPal</span>
             </span>
           </div>
-          <span class="f-pay-tax" data-i18n="footer.payTax">✓ 100 % bargeldlos &amp; mit ordentlicher Rechnung – direkt steuerlich absetzbar (§ 35a EStG).</span>
+          <span class="f-pay-tax">
+            <svg class="ico ico--xs" aria-hidden="true"><use href="#i-check"/></svg>
+            <span data-i18n="footer.payTax">100 % bargeldlos &amp; mit ordentlicher Rechnung – direkt steuerlich absetzbar (§ 35a EStG).</span>
+          </span>
         </div>
       </div>
 
@@ -2629,14 +2766,16 @@
 
         <div class="f-contact-list">
           <div class="f-contact-row">
-            <a href="https://wa.me/491608194018" target="_blank" rel="noopener noreferrer" class="f-contact-link">
+            <a href="https://wa.me/491608194018?text=Hallo%20Raphael%2C%20ich%20habe%20eine%20Anfrage%20zu%20einer%20Montage."
+               target="_blank" rel="noopener noreferrer" class="f-contact-link">
               <svg class="ico" style="color:#25D366" aria-hidden="true"><use href="#i-wa"/></svg>
               <span class="f-contact-text">
                 WhatsApp
                 <small data-i18n="footer.waSub">Schnellster Weg · Fotos &amp; IKEA-Plan senden</small>
               </span>
             </a>
-            <a href="https://wa.me/491608194018" target="_blank" rel="noopener noreferrer" class="f-copy-btn" aria-label="WhatsApp öffnen">
+            <a href="https://wa.me/491608194018?text=Hallo%20Raphael%2C%20ich%20habe%20eine%20Anfrage%20zu%20einer%20Montage."
+               target="_blank" rel="noopener noreferrer" class="f-copy-btn" aria-label="WhatsApp öffnen">
               <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg>
             </a>
           </div>
@@ -2690,7 +2829,7 @@
             <span class="f-area-fee" data-i18n="footer.freeTravel">0 € Anfahrt</span>
           </button>
           <button type="button" class="f-area-pill" data-select-zone="umland" data-footer-zone-scroll>
-            <span><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg> <span data-i18n="footer.z2Label">Umland (15–45 km · alle R.)</span></span>
+            <span><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg> <span data-i18n="footer.z2Label">Umland (10–40 km · alle R.)</span></span>
             <span class="f-area-fee f-area-fee--plus">+25 €</span>
           </button>
           <button type="button" class="f-area-pill" data-select-zone="muenchen" data-footer-zone-scroll>
@@ -2706,16 +2845,16 @@
 
     </div>
 
-    <!-- 15-C · 4-Column Navigation & German Legal Hub (Fixed drawer deep-links) -->
+    <!-- 15-C · 4-Column Navigation & German Legal Hub -->
     <div class="footer-links-grid">
 
       <!-- Column 1 · Direct Deep-Links into Configurator -->
       <div class="f-group">
-        <button type="button" class="f-group-btn" aria-expanded="false">
+        <button type="button" class="f-group-btn" aria-expanded="false" aria-controls="fGroup1">
           <span data-i18n="footer.col1">Leistungen &amp; Preise</span>
           <span class="f-chev" aria-hidden="true"><svg class="ico"><use href="#i-chev"/></svg></span>
         </button>
-        <div class="f-group-panel">
+        <div class="f-group-panel" id="fGroup1">
           <div class="f-group-inner">
             <div class="f-link-list">
               <a href="#konfigurator?aisle=kueche&amp;drawer=k_main" data-open-aisle="kueche" data-open-drawer="k_main">
@@ -2757,33 +2896,34 @@
 
       <!-- Column 2 · Page Navigation -->
       <div class="f-group">
-        <button type="button" class="f-group-btn" aria-expanded="false">
+        <button type="button" class="f-group-btn" aria-expanded="false" aria-controls="fGroup2">
           <span data-i18n="footer.col2">Übersicht</span>
           <span class="f-chev" aria-hidden="true"><svg class="ico"><use href="#i-chev"/></svg></span>
         </button>
-        <div class="f-group-panel">
+        <div class="f-group-panel" id="fGroup2">
           <div class="f-group-inner">
             <nav class="f-link-list" aria-label="Footer-Navigation">
               <a href="#leistungen" data-i18n="nav.services">Leistungen</a>
               <a href="#konfigurator" data-i18n="footer.link.calc">Auftragsrechner</a>
               <a href="#gebiet" data-i18n="footer.link.coverage">Einsatzgebiet &amp; Anfahrt</a>
               <a href="#standard" data-i18n="footer.link.ba">Arbeitsweise &amp; Standard</a>
+              <a href="#projekte" data-i18n="nav.gallery">Projekte</a>
               <a href="#ablauf" data-i18n="footer.link.process">Ablauf &amp; Vorbereitung</a>
               <a href="#qualitaet" data-i18n="footer.link.quality">Qualität &amp; § 35a Steuer-Tipp</a>
-              <a href="#faq" data-i18n="footer.link.faq">Häufige Fragen (FAQ)</a>
-              </nav><a href="#projekte" data-i18n="nav.gallery">Projekte</a>
               <a href="#bewertungen" data-i18n="nav.reviews">Bewertungen</a>
+              <a href="#faq" data-i18n="footer.link.faq">Häufige Fragen (FAQ)</a>
+            </nav>
           </div>
         </div>
       </div>
 
       <!-- Column 3 · Boundaries & Local Privacy Control -->
       <div class="f-group">
-        <button type="button" class="f-group-btn" aria-expanded="false">
+        <button type="button" class="f-group-btn" aria-expanded="false" aria-controls="fGroup3">
           <span data-i18n="footer.colScope">Klare Grenzen &amp; Datenschutz</span>
           <span class="f-chev" aria-hidden="true"><svg class="ico"><use href="#i-chev"/></svg></span>
         </button>
-        <div class="f-group-panel">
+        <div class="f-group-panel" id="fGroup3">
           <div class="f-group-inner">
             <div class="f-privacy-box" style="margin-top:0">
               <strong data-i18n="footer.boundsTitle">Leistungsgrenzen</strong>
@@ -2791,10 +2931,13 @@
             </div>
 
             <div class="f-privacy-box">
-              <strong data-i18n="footer.privTitle">🔒 Kein Tracking · 100 % lokal</strong>
+              <strong>
+                <svg class="ico ico--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                <span data-i18n="footer.privTitle">Kein Tracking · 100 % lokal</span>
+              </strong>
               <span data-i18n="footer.privText">Diese Website setzt keine Werbe-Cookies. Ihr Auftragsbon wird nur lokal auf Ihrem Gerät gespeichert.</span>
               <button type="button" class="f-reset-local" id="footerResetStorage">
-                <span class="emj" aria-hidden="true">🗑️</span>
+                <svg class="ico ico--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>
                 <span data-i18n="footer.resetLocal">Lokale Browser-Daten löschen</span>
               </button>
             </div>
@@ -2804,11 +2947,11 @@
 
       <!-- Column 4 · German Legal Pages -->
       <div class="f-group">
-        <button type="button" class="f-group-btn" aria-expanded="false">
+        <button type="button" class="f-group-btn" aria-expanded="false" aria-controls="fGroup4">
           <span data-i18n="footer.colLegal">Rechtliches (DE)</span>
           <span class="f-chev" aria-hidden="true"><svg class="ico"><use href="#i-chev"/></svg></span>
         </button>
-        <div class="f-group-panel">
+        <div class="f-group-panel" id="fGroup4">
           <div class="f-group-inner">
             <nav class="f-link-list" aria-label="Rechtliche Pflichtseiten">
               <a href="impressum.html">
@@ -2857,7 +3000,7 @@
         </nav>
 
         <div class="footer-toggles">
-          <div class="lang-switch" role="group" aria-label="Sprache">
+          <div class="lang-switch" role="group" aria-label="Sprache (Footer)">
             <button type="button" data-lang="de" class="active" aria-pressed="true">DE</button>
             <button type="button" data-lang="en" aria-pressed="false">EN</button>
           </div>
@@ -2879,13 +3022,14 @@
 </footer>
 
 <!-- ===================================================================
-     16 · GLOBAL OVERLAYS, MODALS & FLOATING RECEIPT BARS
+     16 · GLOBAL OVERLAYS, MODALS, LIGHTBOX & FLOATING RECEIPT BARS
           (Placed outside <main> so background inert never blocks them)
      =================================================================== -->
 
 <!-- 16-A · Service Preview Modal -->
 <div class="svc-modal-backdrop" id="svcModalBackdrop" hidden aria-hidden="true">
-  <div class="svc-modal" id="svcModal" role="dialog" aria-modal="true" aria-labelledby="svcModalTitle">
+  <div class="svc-modal" id="svcModal" role="dialog" aria-modal="true"
+       aria-labelledby="svcModalTitle" aria-describedby="svcModalDesc">
     <div class="svc-modal-head">
       <div class="svc-modal-icon" aria-hidden="true">
         <svg class="ico"><use href="#i-kitchen"/></svg>
@@ -2895,13 +3039,13 @@
         <h3 class="svc-modal-title" id="svcModalTitle">Komplette Küchenmontage</h3>
       </div>
       <button type="button" class="svc-modal-close" id="svcModalClose" aria-label="Schließen">
-        <svg class="ico"><use href="#i-x"/></svg>
+        <svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>
       </button>
     </div>
     <div class="svc-modal-body">
       <p class="svc-modal-desc" id="svcModalDesc"></p>
       <div class="svc-modal-hint" id="svcModalHint" hidden>
-        <svg class="ico"><use href="#i-info"/></svg>
+        <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
         <span id="svcModalHintText"></span>
       </div>
       <div class="svc-modal-list" id="svcModalList"></div>
@@ -2909,7 +3053,7 @@
     <div class="svc-modal-foot">
       <div class="svc-modal-total">
         <span class="svc-modal-total-lbl">Zwischensumme</span>
-        <span class="svc-modal-total-val" id="svcModalTotal">0 €</span>
+        <span class="svc-modal-total-val" id="svcModalTotal" aria-live="polite" aria-atomic="true">0 €</span>
       </div>
       <div class="svc-modal-actions">
         <button type="button" class="btn btn-ghost btn-sm" id="svcModalCalc">Zum Rechner</button>
@@ -2922,9 +3066,10 @@
   </div>
 </div>
 
-<!-- 16-B · WhatsApp Message Preview Modal (newly restored) -->
+<!-- 16-B · WhatsApp Message Preview Modal -->
 <div class="mk-preview-backdrop" id="mkPreviewBackdrop" aria-hidden="true">
-  <div class="mk-preview-modal" role="dialog" aria-modal="true" aria-labelledby="mkPreviewTitle">
+  <div class="mk-preview-modal" role="dialog" aria-modal="true"
+       aria-labelledby="mkPreviewTitle" aria-describedby="mkPreviewText">
     <div class="mk-preview-head">
       <h3 id="mkPreviewTitle" data-i18n="mk.previewTitle">Nachrichten-Vorschau</h3>
       <button type="button" class="drawer-close" id="mkPreviewClose" aria-label="Vorschau schließen">
@@ -2947,18 +3092,57 @@
   </div>
 </div>
 
-<!-- 16-C · Floating Receipt Pill (Desktop > 960px) -->
-<button type="button" class="receipt-float" id="receiptFloat" aria-label="Auftragsbon öffnen">
-  <span class="receipt-float-icon"><svg class="ico" aria-hidden="true"><use href="#i-receipt"/></svg></span>
+<!-- 16-C · Project Gallery Cinema Lightbox (Filmstrip + WhatsApp Inquiry) -->
+<div class="lb-backdrop" id="galleryLightbox" hidden aria-hidden="true">
+  <div class="lb-dialog" role="dialog" aria-modal="true" aria-labelledby="lbTitle" aria-describedby="lbDesc">
+    <div class="lb-topbar">
+      <span class="lb-counter" id="lbCounter" aria-live="polite" aria-atomic="true">1 / 1</span>
+      <span class="lb-tag" id="lbTag"></span>
+      <button type="button" class="lb-close" id="lbClose" aria-label="Schließen">
+        <svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+
+    <div class="lb-stage">
+      <button type="button" class="lb-nav lb-nav--prev" id="lbPrev" aria-label="Vorheriges Bild">
+        <svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+      </button>
+      <div class="lb-media">
+        <!-- 1x1 transparent GIF avoids extra HTTP request on initial page load -->
+        <img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" decoding="async" />
+      </div>
+      <button type="button" class="lb-nav lb-nav--next" id="lbNext" aria-label="Nächstes Bild">
+        <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+      </button>
+    </div>
+
+    <div class="lb-footer">
+      <div class="lb-copy">
+        <h3 id="lbTitle" aria-live="polite"></h3>
+        <p id="lbDesc"></p>
+      </div>
+      <a href="https://wa.me/491608194018" id="lbWaBtn" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm lb-wa">
+        <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>
+        <span data-i18n="gal.askSimilar">Ähnliches Projekt anfragen</span>
+      </a>
+    </div>
+
+    <div class="lb-thumbs" id="lbThumbs" role="tablist" aria-label="Weitere Projektfotos"></div>
+  </div>
+</div>
+
+<!-- 16-D · Floating Receipt Pill (Desktop > 960px) -->
+<button type="button" class="receipt-float" id="receiptFloat" aria-controls="mkReceipt" aria-label="Auftragsbon öffnen">
+  <span class="receipt-float-icon" aria-hidden="true"><svg class="ico"><use href="#i-receipt"/></svg></span>
   <span class="receipt-float-count" id="receiptFloatCount">0</span>
-  <span class="receipt-float-label">Positionen</span>
+  <span class="receipt-float-label" data-i18n="float.label">Positionen</span>
   <span class="receipt-float-total" id="receiptFloatTotal">0 €</span>
 </button>
 
-<!-- 16-D · Mobile Floating Cart Bar (<= 960px, opens Receipt Bottom Sheet) -->
+<!-- 16-E · Mobile Floating Cart Bar (<= 960px, opens Receipt Bottom Sheet) -->
 <button type="button" class="mk-mob-bar" id="mkMobBar" aria-controls="mkReceipt" aria-expanded="false" aria-label="Auftragsbon öffnen">
   <span class="mk-mob-bar-l">
-    <span class="mk-mob-bar-icon"><svg class="ico" aria-hidden="true"><use href="#i-receipt"/></svg></span>
+    <span class="mk-mob-bar-icon" aria-hidden="true"><svg class="ico"><use href="#i-receipt"/></svg></span>
     <span>
       <span class="mk-mob-bar-count" id="mkMobCount">0</span>
       <span class="mk-mob-bar-label" data-i18n="float.label">Positionen</span>
@@ -2970,36 +3154,8 @@
   </span>
 </button>
 
-<!-- 16-E · Global Toast Notification -->
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<!-- 16-F · Global Toast Notification -->
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-<!-- 16-F · Project Gallery Lightbox -->
-<div class="lb-backdrop" id="galleryLightbox" hidden aria-hidden="true">
-  <div class="lb-dialog" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
-    <button type="button" class="lb-close" id="lbClose" aria-label="Schließen">
-      <svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>
-    </button>
-    <button type="button" class="lb-nav lb-nav--prev" id="lbPrev" aria-label="Vorheriges Bild">
-      <svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg>
-    </button>
-    <figure class="lb-figure">
-      <div class="lb-media">
-        <img id="lbImg" src="" alt="" decoding="async" />
-      </div>
-      <figcaption class="lb-caption">
-        <div class="lb-meta">
-          <span class="lb-tag" id="lbTag"></span>
-          <span class="lb-counter" id="lbCounter">1 / 1</span>
-        </div>
-        <h3 id="lbTitle"></h3>
-        <p id="lbDesc"></p>
-      </figcaption>
-    </figure>
-    <button type="button" class="lb-nav lb-nav--next" id="lbNext" aria-label="Nächstes Bild">
-      <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-    </button>
-  </div>
-</div>
 </body>
 </html>
-
